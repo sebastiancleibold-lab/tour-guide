@@ -125,3 +125,13 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 14px -14px; }
 .adr span { flex: 1; }
 .startmini { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
 .startmini span { flex: 1; }
+.thumb { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--line); }
+.thumb.ph { display: grid; place-items: center; font-size: 22px; }
+.typ { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; white-space: nowrap; }
+.tap { cursor: pointer; }
+.pv { margin-top: 8px; }
+.pv .photo { margin: 0 0 8px; border-radius: 10px; }
+.tl li { grid-template-columns: 52px 26px minmax(0, 1fr) auto; }
+.chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips .chip { flex: 0 0 auto; white-space: nowrap; }
