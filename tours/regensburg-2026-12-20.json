@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "tour": {
+    "id": "regensburg-2026-12-20",
+    "titel": "Regensburg am 4. Advent",
+    "untertitel": "Weihnachtsmärkte und Altstadt mit Kindern",
+    "entwurf": "Entwurf: Stationen und Zeiten bitte mit dem eigenen Plan abgleichen.",
+    "datum": "2026-12-20",
+    "personen": "Familie mit zwei kleinen Kindern",
+    "wetter": "1–3 °C, Niesel möglich",
+    "tempo_m_pro_min": 55,
+    "start": {
+      "name": "Parkhaus Petersweg",
+      "lat": 49.01538,
+      "lon": 12.09673,
+      "zeit": "14:10"
+    },
+    "kontakt": {
+      "name": "Bruder",
+      "telefon": "",
+      "text": "Hallo! Wir treffen uns am Eingang zum Weihnachtsmarkt im Schloss Thurn und Taxis (Emmeramsplatz)."
+    }
+  },
+  "fixpunkte": [
+    {
+      "zeit": "14:50",
+      "station": "schloss",
+      "text": "Treffen mit dem Bruder"
+    },
+    {
+      "zeit": "18:00",
+      "station": "hacker-pschorr",
+      "text": "Tisch reserviert"
+    }
+  ],
+  "stationen": [
+    {
+      "id": "schloss",
+      "name": "Weihnachtsmarkt Schloss Thurn und Taxis",
+      "icon": "🏰",
+      "lat": 49.01462,
+      "lon": 12.09352,
+      "adresse": "Emmeramsplatz 5, 93047 Regensburg",
+      "oeffnung": "So 14–21 Uhr (bis 23.12.)",
+      "dauer_min": 75,
+      "text": "Romantischer Weihnachtsmarkt im Hof des Fürstenschlosses, das im ehemaligen Kloster St. Emmeram liegt. Feuerschalen, Kunsthandwerk und Lichterketten zwischen den Schlossmauern. Der Eintritt kostet Geld.",
+      "kindertipp": "Feuerschalen und Lichter anschauen, warmen Kinderpunsch holen.",
+      "quellen": [
+        {
+          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
+          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+        },
+        {
+          "titel": "Weihnachten in Regensburg (Tourismus Regensburg)",
+          "url": "https://tourismus.regensburg.de/en/events-and-tickets/christmas-in-regensburg"
+        }
+      ],
+      "weiter": [
+        {
+          "ziel": "dom",
+          "etikett": "Plan",
+          "gehzeit_min": 10
+        },
+        {
+          "ziel": "neupfarrplatz",
+          "etikett": "Abkürzung",
+          "gehzeit_min": 7
+        },
+        {
+          "ziel": "hacker-pschorr",
+          "etikett": "Aufwärmen / Essen",
+          "gehzeit_min": 7
+        }
+      ]
+    },
+    {
+      "id": "dom",
+      "name": "Dom St. Peter",
+      "icon": "⛪",
+      "lat": 49.01949,
+      "lon": 12.0983,
+      "adresse": "Domplatz 1, 93047 Regensburg",
+      "oeffnung": "So 13–18 Uhr (Besichtigung)",
+      "dauer_min": 20,
+      "text": "Gotische Kathedrale, begonnen im 13. Jahrhundert, die Türme wurden erst im 19. Jahrhundert fertig. Berühmt für die mittelalterlichen Glasfenster und den „Lachenden Engel“ an einem Pfeiler.",
+      "kindertipp": "Den Lachenden Engel suchen und bunte Glasfenster zählen.",
+      "quellen": [],
+      "weiter": [
+        {
+          "ziel": "porta-praetoria",
+          "etikett": "Plan",
+          "gehzeit_min": 2
+        },
+        {
+          "ziel": "neupfarrplatz",
+          "etikett": "Abkürzung bei Kälte",
+          "gehzeit_min": 4
+        }
+      ]
+    },
+    {
+      "id": "porta-praetoria",
+      "name": "Porta Praetoria",
+      "icon": "🏛️",
+      "lat": 49.02063,
+      "lon": 12.09938,
+      "adresse": "Unter den Schwibbögen, 93047 Regensburg",
+      "oeffnung": "Immer zugänglich (draußen)",
+      "dauer_min": 5,
+      "text": "Reste des Nordtors des römischen Legionslagers Castra Regina aus dem Jahr 179 n. Chr. Eines der ältesten Bauwerke Deutschlands, eingebaut in ein späteres Haus.",
+      "kindertipp": "Die riesigen Römersteine anfassen: über 1800 Jahre alt.",
+      "quellen": [],
+      "weiter": [
+        {
+          "ziel": "bruecke",
+          "etikett": "Plan",
+          "gehzeit_min": 5
+        },
+        {
+          "ziel": "neupfarrplatz",
+          "etikett": "Abkürzung",
+          "gehzeit_min": 5
+        }
+      ]
+    },
+    {
+      "id": "bruecke",
+      "name": "Steinerne Brücke und Wurstkuchl",
+      "icon": "🌉",
+      "lat": 49.02238,
+      "lon": 12.09725,
+      "adresse": "Thundorferstraße 3, 93047 Regensburg",
+      "oeffnung": "Brücke immer offen",
+      "dauer_min": 20,
+      "text": "Die Steinerne Brücke wurde im 12. Jahrhundert gebaut und ist eines der ältesten erhaltenen Brückenbauwerke Deutschlands. Direkt daneben die Historische Wurstkuchl, eine der ältesten Garküchen der Welt.",
+      "kindertipp": "Das Brückmandl oben auf der Brücke suchen und Schiffe auf der Donau anschauen.",
+      "quellen": [],
+      "weiter": [
+        {
+          "ziel": "haidplatz",
+          "etikett": "Plan",
+          "gehzeit_min": 6
+        },
+        {
+          "ziel": "katharinenspital",
+          "etikett": "Über die Brücke",
+          "gehzeit_min": 6
+        },
+        {
+          "ziel": "hacker-pschorr",
+          "etikett": "Abkürzung zum Essen",
+          "gehzeit_min": 8
+        }
+      ]
+    },
+    {
+      "id": "haidplatz",
+      "name": "Lucreziamarkt am Haidplatz",
+      "icon": "🎁",
+      "lat": 49.0199,
+      "lon": 12.0923,
+      "adresse": "Haidplatz, 93047 Regensburg",
+      "oeffnung": "So 11–20 Uhr (bis 23.12.)",
+      "dauer_min": 25,
+      "text": "Kunsthandwerker-Weihnachtsmarkt auf dem Haidplatz und dem Kohlenmarkt, mitten zwischen den mittelalterlichen Patrizierhäusern.",
+      "kindertipp": "Holzspielzeug und Kerzenzieher anschauen.",
+      "quellen": [
+        {
+          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
+          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+        }
+      ],
+      "weiter": [
+        {
+          "ziel": "neupfarrplatz",
+          "etikett": "Plan",
+          "gehzeit_min": 5
+        },
+        {
+          "ziel": "hacker-pschorr",
+          "etikett": "Direkt zum Essen",
+          "gehzeit_min": 5
+        }
+      ]
+    },
+    {
+      "id": "neupfarrplatz",
+      "name": "Christkindlmarkt Neupfarrplatz",
+      "icon": "🎄",
+      "lat": 49.01838,
+      "lon": 12.0964,
+      "adresse": "Neupfarrplatz, 93047 Regensburg",
+      "oeffnung": "So 10–20 Uhr (bis 23.12.)",
+      "dauer_min": 15,
+      "text": "Der klassische Regensburger Christkindlmarkt rund um die Neupfarrkirche, mit Buden, Glühwein und Lebkuchen.",
+      "kindertipp": "Eine Runde Kinderkarussell, falls es eins gibt, und gebrannte Mandeln.",
+      "quellen": [
+        {
+          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
+          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+        }
+      ],
+      "weiter": [
+        {
+          "ziel": "hacker-pschorr",
+          "etikett": "Plan",
+          "gehzeit_min": 2
+        }
+      ]
+    },
+    {
+      "id": "hacker-pschorr",
+      "name": "Hacker-Pschorr Wirtshaus",
+      "icon": "🍺",
+      "lat": 49.01819,
+      "lon": 12.09534,
+      "adresse": "Neupfarrplatz 15, 93047 Regensburg",
+      "oeffnung": "Tisch um 18:00",
+      "dauer_min": 90,
+      "text": "Bayerisches Wirtshaus im alten Augustinerkloster am Neupfarrplatz. Abschluss des Tages.",
+      "kindertipp": "Nach dem Essen noch einmal über den Christkindlmarkt nebenan.",
+      "quellen": [
+        {
+          "titel": "Wanderlog: Hacker-Pschorr Wirtshaus Regensburg",
+          "url": "https://wanderlog.com/place/details/1266465/hacker-pschorr-wirtshaus-regensburg-im-alten-augustiner-kloster"
+        }
+      ],
+      "weiter": [
+        {
+          "ziel": "start",
+          "etikett": "Zurück zum Auto",
+          "gehzeit_min": 8
+        }
+      ]
+    },
+    {
+      "id": "katharinenspital",
+      "nur_alternative": true,
+      "name": "Adventsmarkt im Katharinenspital",
+      "icon": "🕯️",
+      "lat": 49.02405,
+      "lon": 12.09745,
+      "adresse": "Am Brückenfuß 1, 93059 Regensburg (Stadtamhof)",
+      "oeffnung": "So 11–21 Uhr (bis 23.12.)",
+      "dauer_min": 25,
+      "text": "Kleiner Adventsmarkt im Innenhof des historischen Spitals am anderen Ende der Steinernen Brücke.",
+      "kindertipp": "Auf dem Weg über die Brücke die Donau rauschen hören.",
+      "quellen": [
+        {
+          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
+          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+        }
+      ],
+      "weiter": [
+        {
+          "ziel": "haidplatz",
+          "etikett": "Plan",
+          "gehzeit_min": 10
+        },
+        {
+          "ziel": "hacker-pschorr",
+          "etikett": "Direkt zum Essen",
+          "gehzeit_min": 12
+        }
+      ]
+    }
+  ]
+}
