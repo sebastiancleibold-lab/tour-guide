@@ -120,3 +120,8 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
 hr.sep { border: 0; border-top: 1px solid var(--line); margin: 14px -14px; }
 .mk.sugm { background: #ffd84a; color: #1f2522; border-color: #1f2522; width: 34px; height: 34px; font-size: 15px; }
 .sug { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: #ffd84a; color: #1f2522; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.startbox .st-name { margin-bottom: 4px; }
+.adr { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; -webkit-user-select: text; user-select: text; }
+.adr span { flex: 1; }
+.startmini { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+.startmini span { flex: 1; }
