@@ -310,7 +310,7 @@ function renderNow(rows) {
   el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = activeFilter === b.dataset.filter ? null : b.dataset.filter; renderNow(schedule()); $('#tab-jetzt').scrollTop = 0; });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const z = b.dataset.go; activeFilter = null; moveFirst(z); $('#tab-jetzt').scrollTop = 0; toast('Als Nächstes: ' + S[z].name); });
   $('#b-done').onclick = () => markDone(st.id);
-  el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+  el.querySelectorAll('.opt[data-ziel]').forEach(b => b.onclick = () => {
     if (b.dataset.first === '1') { toast('Bleibt beim Plan'); return; }
     const z = b.dataset.ziel;
     const rest = previewOrder(z, prog.order.slice(1));
@@ -322,6 +322,24 @@ function renderNow(rows) {
     toast('Danach: ' + S[z].name + (skipped.length ? ' · ' + skipped.length + ' übersprungen' : ''));
   });
   const wa = $('#b-wa'); if (wa) wa.onclick = sendWa;
+  drawSuggestions(st);
+}
+function drawSuggestions(st) {
+  if (!map) return;
+  if (!sugLayer) sugLayer = L.layerGroup().addTo(map);
+  sugLayer.clearLayers();
+  if (!suggestions.length) { drawSuggestions.shown = false; return; }
+  const from = me && isTourDay() ? me : st;
+  suggestions.forEach(sg => {
+    L.polyline([[from.lat, from.lon], [sg.o.lat, sg.o.lon]], { color: '#e0a800', weight: 3, dashArray: '2 7', interactive: false }).addTo(sugLayer);
+    L.marker([sg.o.lat, sg.o.lon], { icon: L.divIcon({ className: '', html: '<div class="mk sugm">' + sg.label + '</div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 3000 })
+      .bindPopup('<b>' + sg.label + ': ' + esc(sg.o.name) + '</b><br><a href="#" data-pop-first="' + esc(sg.o.id) + '">als Nächstes</a> · <a href="' + gmaps(sg.o) + '" target="_blank" rel="noopener">Hinlaufen</a>').addTo(sugLayer);
+  });
+  const key = activeFilter + suggestions.map(x => x.o.id).join();
+  if (drawSuggestions.key !== key) {
+    drawSuggestions.key = key;
+    map.fitBounds([[from.lat, from.lon], ...suggestions.map(x => [x.o.lat, x.o.lon])], { padding: [40, 40], maxZoom: 17 });
+  }
 }
 // Reihenfolge, wenn nach der aktuellen Station "ziel" kommt (Stationen davor werden übersprungen, Fixpunkte bleiben)
 function previewOrder(ziel, rest) {
@@ -332,10 +350,11 @@ function previewOrder(ziel, rest) {
   return [ziel, ...keepFix, ...rest.slice(k + 1)];
 }
 
-let activeFilter = null;
+let activeFilter = null, suggestions = [], sugLayer = null;
 function filterBox(st, r) {
   let h = '<div id="filterbox" class="kicker" style="margin-bottom:6px">Was brauchen wir gerade?</div><div class="chips">' + tour.filter.map(f => '<button class="chip' + (activeFilter === f.id ? ' on' : '') + '" data-filter="' + esc(f.id) + '">' + esc(f.label) + '</button>').join('') + '</div>';
   const f = tour.filter.find(x => x.id === activeFilter);
+  suggestions = [];
   if (!f) return h + '<hr class="sep">';
   const from = me && isTourDay() ? me : st;
   const t0 = isTourDay() ? new Date() : r.arr;
@@ -348,10 +367,11 @@ function filterBox(st, r) {
     const zu = closedNote(o, arr, new Date(arr.getTime() + (o.dauer_min || 15) * 60000));
     return { o, plus, minus, w, zu };
   }).filter(c => c.plus > 0 && c.minus === 0 && !/hat dann zu/.test(c.zu)).sort((a, b) => (b.plus - a.plus) || (a.w - b.w)).slice(0, 5);
+  suggestions = cands.map((c, i) => ({ o: c.o, label: 'ABCDE'[i] }));
   if (!cands.length) return h + '<p class="hint">Gerade nichts Passendes offen.</p><hr class="sep">';
-  h += '<div class="opts">' + cands.map(c => '<button class="opt" data-go="' + esc(c.o.id) + '"><span class="lbl">' + (c.o.icon || '📍') + '</span><span class="nm">' + esc(c.o.name) +
+  h += '<div class="opts">' + cands.map((c, i) => '<button class="opt" data-go="' + esc(c.o.id) + '"><span class="sug">' + 'ABCDE'[i] + '</span><span class="lbl">' + (c.o.icon || '📍') + '</span><span class="nm">' + esc(c.o.name) +
     '<br><span class="why">' + esc(c.o.text || '').slice(0, 90) + (c.zu ? ' · ' + esc(c.zu) : '') + '</span></span><span class="tm">' + c.w + ' min</span></button>').join('') + '</div>';
-  return h + '<p class="hint">Antippen = als nächste Station einplanen. Der Rest des Plans bleibt.</p><hr class="sep">';
+  return h + '<p class="hint">Auf der Karte gelb markiert (A–' + 'ABCDE'[cands.length - 1] + '). Antippen = als nächste Station einplanen, der Rest des Plans bleibt.</p><hr class="sep">';
 }
 function kontaktBox(rows) {
   const k = tour.tour.kontakt;
