@@ -257,7 +257,8 @@ function renderNow(rows) {
   const r = rows[0], st = r.st, fix = r.fix;
   const here = me ? dist(me, st) : null;
   const atSt = r.here || (here != null && here < 70);
-  let h = '<div class="kicker">' + (atSt ? 'Du bist da' : 'Nächste Station') + (fix ? ' · ' + esc(fix.text) + ' ' + esc(fix.zeit) : '') + '</div>';
+  let h = (tour.filter && tour.filter.length) ? filterBox(st, r) : '';
+  h += '<div class="kicker">' + (atSt ? 'Du bist da' : 'Nächste Station') + (fix ? ' · ' + esc(fix.text) + ' ' + esc(fix.zeit) : '') + '</div>';
   h += '<div class="st-name">' + esc(st.name) + '</div>';
   h += stationPhoto(st);
   h += '<div class="dist">';
@@ -304,10 +305,9 @@ function renderNow(rows) {
     });
     h += '</div><p class="hint">Antippen legt fest, wohin es nach dieser Station geht. Der Zeitplan rechnet sofort neu.</p>';
   }
-  if (tour.filter && tour.filter.length) h += filterBox(st, r);
   if (tour.tour.kontakt) h += kontaktBox(rows);
   el.innerHTML = h;
-  el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = activeFilter === b.dataset.filter ? null : b.dataset.filter; renderNow(schedule()); const fb = $('#filterbox'); if (fb) fb.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = activeFilter === b.dataset.filter ? null : b.dataset.filter; renderNow(schedule()); $('#tab-jetzt').scrollTop = 0; });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const z = b.dataset.go; activeFilter = null; moveFirst(z); $('#tab-jetzt').scrollTop = 0; toast('Als Nächstes: ' + S[z].name); });
   $('#b-done').onclick = () => markDone(st.id);
   el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
@@ -334,9 +334,9 @@ function previewOrder(ziel, rest) {
 
 let activeFilter = null;
 function filterBox(st, r) {
-  let h = '<h3 id="filterbox">Was brauchen wir gerade?</h3><div class="chips">' + tour.filter.map(f => '<button class="chip' + (activeFilter === f.id ? ' on' : '') + '" data-filter="' + esc(f.id) + '">' + esc(f.label) + '</button>').join('') + '</div>';
+  let h = '<div id="filterbox" class="kicker" style="margin-bottom:6px">Was brauchen wir gerade?</div><div class="chips">' + tour.filter.map(f => '<button class="chip' + (activeFilter === f.id ? ' on' : '') + '" data-filter="' + esc(f.id) + '">' + esc(f.label) + '</button>').join('') + '</div>';
   const f = tour.filter.find(x => x.id === activeFilter);
-  if (!f) return h;
+  if (!f) return h + '<hr class="sep">';
   const from = me && isTourDay() ? me : st;
   const t0 = isTourDay() ? new Date() : r.arr;
   const cands = tour.stationen.filter(o => !prog.done.includes(o.id) && o.typ !== 'parken').map(o => {
@@ -348,10 +348,10 @@ function filterBox(st, r) {
     const zu = closedNote(o, arr, new Date(arr.getTime() + (o.dauer_min || 15) * 60000));
     return { o, plus, minus, w, zu };
   }).filter(c => c.plus > 0 && c.minus === 0 && !/hat dann zu/.test(c.zu)).sort((a, b) => (b.plus - a.plus) || (a.w - b.w)).slice(0, 5);
-  if (!cands.length) return h + '<p class="hint">Gerade nichts Passendes offen.</p>';
+  if (!cands.length) return h + '<p class="hint">Gerade nichts Passendes offen.</p><hr class="sep">';
   h += '<div class="opts">' + cands.map(c => '<button class="opt" data-go="' + esc(c.o.id) + '"><span class="lbl">' + (c.o.icon || '📍') + '</span><span class="nm">' + esc(c.o.name) +
     '<br><span class="why">' + esc(c.o.text || '').slice(0, 90) + (c.zu ? ' · ' + esc(c.zu) : '') + '</span></span><span class="tm">' + c.w + ' min</span></button>').join('') + '</div>';
-  return h + '<p class="hint">Antippen = als nächste Station einplanen. Der Rest des Plans bleibt.</p>';
+  return h + '<p class="hint">Antippen = als nächste Station einplanen. Der Rest des Plans bleibt.</p><hr class="sep">';
 }
 function kontaktBox(rows) {
   const k = tour.tour.kontakt;

@@ -116,3 +116,5 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 14.5px; font-weight: 600; }
 .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+.chips .chip { padding: 7px 11px; font-size: 14px; }
+hr.sep { border: 0; border-top: 1px solid var(--line); margin: 14px -14px; }
