@@ -34,6 +34,24 @@ function atTime(hhmm) { const [h, m] = String(hhmm).split(':').map(Number); cons
 function isTourDay() { const d = new Date(); const s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return s === tour.tour.datum; }
 function fixFor(id) { return (tour.fixpunkte || []).find(f => f.station === id); }
 function gmaps(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lon + '&travelmode=walking'; }
+function gdrive(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(st.adresse || (st.lat + ',' + st.lon)) + '&travelmode=driving'; }
+function adrive(st) { return 'https://maps.apple.com/?daddr=' + encodeURIComponent(st.adresse || (st.lat + ',' + st.lon)) + '&dirflg=d'; }
+function startBox(full) {
+  const s0 = S.start; const isPark = s0.typ === 'parken' || /park|garage/i.test(s0.name || '');
+  if (!full) return '<div class="startmini"><span>' + (isPark ? '🅿️' : '📍') + ' ' + esc(s0.name) + (s0.adresse ? ' · ' + esc(s0.adresse) : '') + '</span><button class="btn small" id="b-startopen">Details</button></div>';
+  let h = '<div class="startbox"><div class="kicker">' + (isPark ? 'Anfahrt · Parken' : 'Start') + ' · ' + esc(tour.tour.start.zeit) + ' Uhr</div><div class="st-name">' + esc(s0.name) + '</div>';
+  if (s0.adresse) h += '<div class="adr"><span>' + esc(s0.adresse) + '</span><button class="btn small" id="b-copyadr">Kopieren</button></div>';
+  if (s0.text) h += '<p class="hint" style="margin:6px 0">' + esc(s0.text) + '</p>';
+  h += '<div class="btnrow"><a class="btn primary" href="' + gdrive(s0) + '" target="_blank" rel="noopener">🚗 Google Maps</a><a class="btn" href="' + adrive(s0) + '" target="_blank" rel="noopener">Apple Karten</a></div>';
+  if (s0.telefon) h += '<p class="hint" style="margin:0 0 8px">Telefon: <a href="tel:' + esc(String(s0.telefon).replace(/[^\d+]/g, '')) + '">' + esc(s0.telefon) + '</a></p>';
+  h += '<div class="btnrow" style="margin-top:0"><button class="btn small" id="b-arrived">✓ Angekommen' + (isPark ? ', geparkt' : '') + '</button></div></div><hr class="sep">';
+  return h;
+}
+function bindStartBox() {
+  const c = $('#b-copyadr'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(S.start.adresse); toast('Adresse kopiert'); } catch (e) { toast(S.start.adresse); } };
+  const a = $('#b-arrived'); if (a) a.onclick = () => { prog.started = true; save(); renderLight(); };
+  const o = $('#b-startopen'); if (o) o.onclick = () => { prog.started = false; save(); renderLight(); $('#tab-jetzt').scrollTop = 0; };
+}
 function amaps(st) { return 'https://maps.apple.com/?daddr=' + st.lat + ',' + st.lon + '&dirflg=w&q=' + encodeURIComponent(st.name); }
 
 /* ---------- Format tour-guide/1.0 (Ort-Pool + Plan + Alternativen) in das App-Format umwandeln ---------- */
@@ -71,7 +89,7 @@ function normalize(t) {
     tour: {
       id: T.id, titel: T.titel, untertitel: T.stadt, datum: T.datum, personen: T.personen, wetter: T.wetter,
       tempo_m_pro_min: Math.round(kmh * 1000 / 60), umweg_faktor: T.umweg_faktor || 1.25,
-      start: { name: startO.name || 'Start', lat: startO.lat, lon: startO.lon, zeit: startP.an || startP.zeit },
+      start: { name: startO.name || 'Start', lat: startO.lat, lon: startO.lon, zeit: startP.an || startP.zeit, adresse: startO.adresse, text: startO.text, telefon: startO.telefon, typ: startO.typ },
       kontakt: T.kontakt, hinweise: t.hinweise, entwurf: T.entwurf
     },
     filter: t.filter || [],
@@ -126,7 +144,7 @@ async function openTour(id) {
   const errs = validate(t);
   if (errs.length) { toast('Tour fehlerhaft: ' + errs[0]); return false; }
   tour = t; tour.tour.id = tourId(t);
-  S = { start: { id: 'start', name: tour.tour.start.name, lat: tour.tour.start.lat, lon: tour.tour.start.lon, nur_alternative: true, dauer_min: 0, weiter: [] } };
+  S = { start: Object.assign({}, tour.tour.start, { id: 'start', nur_alternative: true, dauer_min: 0, weiter: [] }) };
   tour.stationen.forEach(st => S[st.id] = st);
   prog = LS.get('tg:prog:' + tour.tour.id, null);
   if (!prog || !Array.isArray(prog.order)) prog = { done: [], skipped: [], order: planIds() };
@@ -249,7 +267,7 @@ function renderNow(rows) {
   const el = $('#tab-jetzt');
   if (!rows.length) {
     el.innerHTML = '<div class="kicker">Geschafft</div><div class="st-name">Alle Stationen erledigt 🎉</div>' +
-      '<div class="btnrow"><a class="btn dark" href="' + gmaps(S.start) + '" target="_blank" rel="noopener">Zurück zum Start (' + esc(S.start.name) + ')</a></div>' +
+      '<div class="btnrow"><a class="btn dark" href="' + gmaps(S.start) + '" target="_blank" rel="noopener">🚶 Zurück zum Start (' + esc(S.start.name) + ')</a></div>' + (S.start.adresse ? '<p class="hint">' + esc(S.start.adresse) + '</p>' : '') +
       '<div class="btnrow"><button class="btn small" id="b-reset2">Tour neu beginnen</button></div>';
     $('#b-reset2').onclick = () => { if (confirmReset()) resetProg(); };
     return;
@@ -257,7 +275,9 @@ function renderNow(rows) {
   const r = rows[0], st = r.st, fix = r.fix;
   const here = me ? dist(me, st) : null;
   const atSt = r.here || (here != null && here < 70);
-  let h = (tour.filter && tour.filter.length) ? filterBox(st, r) : '';
+  const showStart = !prog.started && !prog.done.length;
+  let h = showStart ? startBox(true) : '';
+  h += (tour.filter && tour.filter.length) ? filterBox(st, r) : '';
   h += '<div class="kicker">' + (atSt ? 'Du bist da' : 'Nächste Station') + (fix ? ' · ' + esc(fix.text) + ' ' + esc(fix.zeit) : '') + '</div>';
   h += '<div class="st-name">' + esc(st.name) + '</div>';
   h += stationPhoto(st);
@@ -306,7 +326,9 @@ function renderNow(rows) {
     h += '</div><p class="hint">Antippen legt fest, wohin es nach dieser Station geht. Der Zeitplan rechnet sofort neu.</p>';
   }
   if (tour.tour.kontakt) h += kontaktBox(rows);
+  if (!showStart) h += '<h3>Auto / Start</h3>' + startBox(false);
   el.innerHTML = h;
+  bindStartBox();
   el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = activeFilter === b.dataset.filter ? null : b.dataset.filter; renderNow(schedule()); $('#tab-jetzt').scrollTop = 0; });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const z = b.dataset.go; activeFilter = null; moveFirst(z); $('#tab-jetzt').scrollTop = 0; toast('Als Nächstes: ' + S[z].name); });
   $('#b-done').onclick = () => markDone(st.id);
@@ -391,7 +413,7 @@ function sendWa() {
 function renderPlan(rows) {
   const el = $('#tab-plan');
   let h = '<ol class="tl">';
-  h += '<li class="done"><span class="time">' + esc(tour.tour.start.zeit) + '</span><span class="dot">▶</span><span><span class="nm">Start: ' + esc(S.start.name) + '</span></span><span></span></li>';
+  h += '<li><span class="time">' + esc(tour.tour.start.zeit) + '</span><span class="dot">▶</span><span><span class="nm">Start: ' + esc(S.start.name) + '</span>' + (S.start.adresse ? '<br><span class="meta">' + esc(S.start.adresse) + '</span>' : '') + '</span><span class="act"><a class="btn small" href="' + gdrive(S.start) + '" target="_blank" rel="noopener">Navi</a></span></li>';
   prog.done.forEach(id => {
     h += '<li class="done"><span class="time">✓</span><span class="dot">' + (planIds().indexOf(id) + 1 || '•') + '</span><span><span class="nm">' + esc(S[id].name) + '</span></span><span class="act"><button class="btn small" data-undo="' + esc(id) + '">zurück</button></span></li>';
   });
