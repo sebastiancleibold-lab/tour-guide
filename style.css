@@ -118,3 +118,5 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
 .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
 .chips .chip { padding: 7px 11px; font-size: 14px; }
 hr.sep { border: 0; border-top: 1px solid var(--line); margin: 14px -14px; }
+.mk.sugm { background: #ffd84a; color: #1f2522; border-color: #1f2522; width: 34px; height: 34px; font-size: 15px; }
+.sug { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: #ffd84a; color: #1f2522; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
