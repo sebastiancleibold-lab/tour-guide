@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tour-Guide</title>
+<meta name="theme-color" content="#1e3a34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tour-Guide">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="titles">
+    <h1 id="t-title">Tour-Guide</h1>
+    <div id="t-sub" class="sub"></div>
+  </div>
+  <div id="clock" class="clock"></div>
+</header>
+<div id="banner" class="banner hidden"></div>
+
+<div id="map"></div>
+<div class="mapbtns">
+  <button id="b-me" title="Mein Standort">◎</button>
+  <button id="b-all" title="Ganze Tour">⤢</button>
+</div>
+
+<section id="sheet">
+  <nav class="tabs">
+    <button data-tab="jetzt" class="on">Jetzt</button>
+    <button data-tab="plan">Plan</button>
+    <button data-tab="touren">Touren</button>
+  </nav>
+  <div id="tab-jetzt" class="tab"></div>
+  <div id="tab-plan" class="tab hidden"></div>
+  <div id="tab-touren" class="tab hidden"></div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
