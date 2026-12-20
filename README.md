@@ -9,6 +9,13 @@ Web-App (PWA), die unterwegs durch einen Ausflug oder Stadtrundgang führt: Kart
 
 ## Tour-Datei
 
+Die App liest zwei Formate:
+
+1. **`tour-guide/1.0`** (so erzeugt Claude die Touren): `tour`, `orte[]` als Pool mit `typ`, `tags`, `oeffnung` je Wochentag (`{"so": "10:00-20:00"}`), `bild`, `plan[]` (`ort`, `an`, optional `fix`, `fix_text`), `alternativen{ort-id: [{ziel, etikett, grund}]}` und `filter[]` (`label`, `bevorzugt`, `meidet` als Tags). Die App wandelt es beim Laden um. Erster Plan-Eintrag = Start; taucht der Start am Ende wieder auf, gibt es „Zurück zum Auto“. Filter erscheinen als Knöpfe („Mir ist kalt“ …) und schlagen offene, passende Orte in der Nähe vor. Öffnungszeiten werden gegen die geplante Ankunft geprüft.
+2. Das einfache App-Format unten.
+
+### Einfaches App-Format
+
 Beispiel: `tours/regensburg-2026-12-20.json`. Pflicht: `tour.titel`, `tour.datum` (JJJJ-MM-TT), `tour.start` (`name`, `lat`, `lon`, `zeit`), `stationen[]` mit `id`, `name`, `lat`, `lon`.
 
 | Feld | Bedeutung |

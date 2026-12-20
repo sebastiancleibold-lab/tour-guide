@@ -1,268 +1,1688 @@
 {
-  "format": 1,
+  "format": "tour-guide/1.0",
+  "erstellt": "2026-12-20",
+  "erstellt_von": "Claude",
   "tour": {
-    "id": "regensburg-2026-12-20",
     "titel": "Regensburg am 4. Advent",
-    "untertitel": "Weihnachtsmärkte und Altstadt mit Kindern",
-    "entwurf": "Entwurf: Stationen und Zeiten bitte mit dem eigenen Plan abgleichen.",
+    "stadt": "Regensburg",
     "datum": "2026-12-20",
-    "personen": "Familie mit zwei kleinen Kindern",
-    "wetter": "1–3 °C, Niesel möglich",
-    "tempo_m_pro_min": 55,
-    "start": {
-      "name": "Parkhaus Petersweg",
-      "lat": 49.01538,
-      "lon": 12.09673,
-      "zeit": "14:10"
+    "wochentag": "so",
+    "personen": "Familie mit zwei kleinen Kindern, später der Bruder",
+    "wetter": "1–3 °C, bewölkt, nachmittags ca. 40 % Risiko für Nieselregen, Sonnenuntergang ca. 16:20",
+    "gehtempo_kmh": 3.0,
+    "umweg_faktor": 1.3,
+    "karte": {
+      "zentrum": [
+        49.0185,
+        12.0955
+      ],
+      "zoom": 16
     },
+    "id": "regensburg-2026-12-20",
     "kontakt": {
       "name": "Bruder",
       "telefon": "",
-      "text": "Hallo! Wir treffen uns am Eingang zum Weihnachtsmarkt im Schloss Thurn und Taxis (Emmeramsplatz)."
+      "text": "Hallo! Treffpunkt: Eingang zum Weihnachtsmarkt im Schloss Thurn und Taxis (Emmeramsplatz 5)."
     }
   },
-  "fixpunkte": [
+  "filter": [
     {
-      "zeit": "14:50",
-      "station": "schloss",
-      "text": "Treffen mit dem Bruder"
+      "id": "kalt",
+      "label": "Mir ist kalt",
+      "bevorzugt": [
+        "drinnen",
+        "warm"
+      ],
+      "meidet": [
+        "windig"
+      ]
     },
     {
-      "zeit": "18:00",
-      "station": "hacker-pschorr",
-      "text": "Tisch reserviert"
+      "id": "muede",
+      "label": "Kinder müde",
+      "bevorzugt": [
+        "kurz",
+        "drinnen",
+        "cafe"
+      ],
+      "meidet": [
+        "weit",
+        "treppen"
+      ]
+    },
+    {
+      "id": "unruhig",
+      "label": "Kinder wollen toben",
+      "bevorzugt": [
+        "spielplatz",
+        "kinder"
+      ]
+    },
+    {
+      "id": "hunger",
+      "label": "Hunger",
+      "bevorzugt": [
+        "essen"
+      ]
+    },
+    {
+      "id": "toilette",
+      "label": "Toilette/Wickeln",
+      "bevorzugt": [
+        "toilette",
+        "wickeln"
+      ]
+    },
+    {
+      "id": "gratis",
+      "label": "Ohne Eintritt",
+      "bevorzugt": [
+        "gratis"
+      ],
+      "meidet": [
+        "eintritt"
+      ]
     }
   ],
-  "stationen": [
+  "tags_legende": {
+    "drinnen": "Innenraum",
+    "warm": "geheizt",
+    "windgeschuetzt": "drinnen, aber ungeheizt",
+    "draussen": "im Freien",
+    "windig": "exponiert, z. B. Brücke",
+    "kinder": "für Kinder interessant",
+    "kinderwagen": "gut mit Kinderwagen",
+    "treppen": "nicht kinderwagentauglich",
+    "toilette": "Toilette vorhanden",
+    "wickeln": "Wickelmöglichkeit",
+    "essen": "Essen/Trinken",
+    "abendessen": "warme Küche abends",
+    "mittag": "Mittagstisch",
+    "snack": "Imbiss",
+    "eintritt": "kostet Eintritt",
+    "gratis": "kostenlos",
+    "weit": "über 10 Min. von der Route",
+    "kurz": "unter 10 Min. Aufenthalt",
+    "bargeld": "evtl. nur Barzahlung",
+    "feuerstelle": "Feuerstellen zum Aufwärmen"
+  },
+  "orte": [
     {
-      "id": "schloss",
-      "name": "Weihnachtsmarkt Schloss Thurn und Taxis",
-      "icon": "🏰",
-      "lat": 49.01462,
-      "lon": 12.09352,
-      "adresse": "Emmeramsplatz 5, 93047 Regensburg",
-      "oeffnung": "So 14–21 Uhr (bis 23.12.)",
-      "dauer_min": 75,
-      "text": "Romantischer Weihnachtsmarkt im Hof des Fürstenschlosses, das im ehemaligen Kloster St. Emmeram liegt. Feuerschalen, Kunsthandwerk und Lichterketten zwischen den Schlossmauern. Der Eintritt kostet Geld.",
-      "kindertipp": "Feuerschalen und Lichter anschauen, warmen Kinderpunsch holen.",
+      "id": "parkhaus-petersweg",
+      "name": "Parkhaus Petersweg",
+      "typ": "parken",
+      "lat": 49.01538,
+      "lon": 12.09673,
+      "adresse": "St.-Peters-Weg 15, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 0,
+      "tags": [
+        "parken",
+        "kinderwagen"
+      ],
+      "text": "Großes Parkhaus mit breiten Stellplätzen, gut für große Autos. Vor der Ausfahrt am Automaten im Erdgeschoss zahlen.",
+      "telefon": "0941 53346",
       "quellen": [
         {
-          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
-          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
-        },
-        {
-          "titel": "Weihnachten in Regensburg (Tourismus Regensburg)",
-          "url": "https://tourismus.regensburg.de/en/events-and-tickets/christmas-in-regensburg"
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01538,12.09673"
         }
       ],
-      "weiter": [
+      "bild": null
+    },
+    {
+      "id": "tg-theater",
+      "name": "Tiefgarage am Theater (Bismarckplatz)",
+      "typ": "parken",
+      "lat": 49.01862,
+      "lon": 12.08907,
+      "adresse": "Bismarckplatz 10, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 0,
+      "tags": [
+        "parken"
+      ],
+      "text": "Sehr zentral im Westen der Altstadt, oft voll.",
+      "telefon": "0941 57064",
+      "quellen": [
         {
-          "ziel": "dom",
-          "etikett": "Plan",
-          "gehzeit_min": 10
-        },
-        {
-          "ziel": "neupfarrplatz",
-          "etikett": "Abkürzung",
-          "gehzeit_min": 7
-        },
-        {
-          "ziel": "hacker-pschorr",
-          "etikett": "Aufwärmen / Essen",
-          "gehzeit_min": 7
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01862,12.08907"
         }
-      ]
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R-bismarckplatz02.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:R-bismarckplatz02.jpg",
+        "urheber": "Nikater",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Bismarckplatz"
+      }
+    },
+    {
+      "id": "ph-dachauplatz",
+      "name": "Parkhaus Dachauplatz",
+      "typ": "parken",
+      "lat": 49.017,
+      "lon": 12.1014,
+      "adresse": "Dachauplatz 2, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 0,
+      "tags": [
+        "parken"
+      ],
+      "text": "Nah am Dom, aber enge und niedrige Stellplätze.",
+      "telefon": "0941 5861340",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.017,12.1014"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Historisches_Museum_Dachauplatz_2-4_Regensburg_2.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Historisches_Museum_Dachauplatz_2-4_Regensburg_2.JPG",
+        "urheber": "Dr. Bernd Gross",
+        "lizenz": "CC BY-SA 3.0 de",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Dachauplatz"
+      }
+    },
+    {
+      "id": "hbf",
+      "name": "Regensburg Hauptbahnhof",
+      "typ": "verkehr",
+      "lat": 49.01212,
+      "lon": 12.09969,
+      "adresse": "Bahnhofstraße 18, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 0,
+      "tags": [
+        "verkehr",
+        "drinnen",
+        "toilette"
+      ],
+      "text": "Ankunft des Bruders um 14:40. Zum Schloss sind es ca. 10 Minuten zu Fuß.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01212,12.09969"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Clp_20140328_0934_Bf_Regensburg_Hbf_EG.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Clp_20140328_0934_Bf_Regensburg_Hbf_EG.jpg",
+        "urheber": "Christian Liebscher (Platte)",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "schloss-tut",
+      "name": "Romantischer Weihnachtsmarkt Schloss Thurn und Taxis",
+      "typ": "markt",
+      "lat": 49.01574,
+      "lon": 12.09239,
+      "adresse": "Emmeramsplatz 5, 93047 Regensburg",
+      "oeffnung": {
+        "so": "12:00-22:00"
+      },
+      "dauer_min": 75,
+      "tags": [
+        "draussen",
+        "weihnachtsmarkt",
+        "kinder",
+        "essen",
+        "feuerstelle",
+        "eintritt"
+      ],
+      "text": "Weihnachtsmarkt im Schlosshof von St. Emmeram mit Kunsthandwerk, Feuerstellen und Kinderzauberwald.",
+      "kindertipp": "Kinderzauberwald mit Puppentheater und Tieren. Für die Kleine ist die Trage besser als der Wagen.",
+      "kosten": "Eintritt, Tickets online oder vor Ort",
+      "quellen": [
+        {
+          "titel": "tourispo – Öffnungszeiten 2026",
+          "url": "https://tourispo.de/attraktion/weihnachtsmarkt-auf-schloss-thurn-und-taxis_preise-und-oeffnungszeiten.html"
+        },
+        {
+          "titel": "festivalsindeutschland.de – Romantischer Weihnachtsmarkt 2026",
+          "url": "https://www.festivalsindeutschland.de/festival/romantischer-weihnachtsmarkt-thurn-und-taxis-regensburg"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Weihnachtsbaum_am_Weihnachtsmarkt_beim_Schloss_Thurn_und_Taxis_in_Regensburg.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Weihnachtsbaum_am_Weihnachtsmarkt_beim_Schloss_Thurn_und_Taxis_in_Regensburg.JPG",
+        "urheber": "Usien",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "christkindlmarkt",
+      "name": "Christkindlmarkt Neupfarrplatz",
+      "typ": "markt",
+      "lat": 49.01857,
+      "lon": 12.09641,
+      "adresse": "Neupfarrplatz, 93047 Regensburg",
+      "oeffnung": {
+        "so": "10:00-20:00"
+      },
+      "dauer_min": 20,
+      "tags": [
+        "draussen",
+        "weihnachtsmarkt",
+        "kinder",
+        "essen",
+        "gratis"
+      ],
+      "text": "Der älteste und größte Weihnachtsmarkt der Stadt, Eintritt frei.",
+      "kindertipp": "Kinderpunsch und Karussell.",
+      "quellen": [
+        {
+          "titel": "festivalsindeutschland.de – Regensburger Christkindlmarkt 2026",
+          "url": "https://www.festivalsindeutschland.de/festival/regensburger-christkindlmarkt"
+        },
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=Weihnachtsmarkt+Neupfarrplatz+Regensburg"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neupfarrplatz_Christmas_Market%2C_Regensburg.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Neupfarrplatz_Christmas_Market%2C_Regensburg.jpg",
+        "urheber": "Thephphero",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "lucrezia",
+      "name": "Lucrezia-Markt (Haidplatz / Kohlenmarkt)",
+      "typ": "markt",
+      "lat": 49.01971,
+      "lon": 12.0929,
+      "adresse": "Haidplatz, 93047 Regensburg",
+      "oeffnung": {
+        "so": "11:00-20:00"
+      },
+      "dauer_min": 15,
+      "tags": [
+        "draussen",
+        "weihnachtsmarkt",
+        "gratis",
+        "bio",
+        "vegetarisch"
+      ],
+      "text": "Reiner Kunsthandwerkermarkt auf einem der schönsten Plätze der Stadt, mit Bio-Gastronomie.",
+      "quellen": [
+        {
+          "titel": "festivalsindeutschland.de – Lucrezia-Markt 2026",
+          "url": "https://www.festivalsindeutschland.de/festival/lucrezia-markt-regensburg"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Haidplatz_1_Regensburg_2.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Haidplatz_1_Regensburg_2.JPG",
+        "urheber": "Dr. Bernd Gross",
+        "lizenz": "CC BY-SA 3.0 de",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Der Haidplatz, auf dem der Markt stattfindet"
+      }
+    },
+    {
+      "id": "katharinenspital",
+      "name": "Adventsmarkt im St. Katharinenspital (Stadtamhof)",
+      "typ": "markt",
+      "lat": 49.02386,
+      "lon": 12.09631,
+      "adresse": "Am Brückenfuß, 93059 Regensburg",
+      "oeffnung": {
+        "so": "11:00-21:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "draussen",
+        "weihnachtsmarkt",
+        "essen",
+        "gratis"
+      ],
+      "text": "Kleiner, ruhigerer Adventsmarkt jenseits der Steinernen Brücke im Hof des historischen Spitals.",
+      "kindertipp": "Über die Brücke laufen ist für Kinder schon ein Erlebnis.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02386,12.09631"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Katharinenspital_-_Regensburg_002.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Katharinenspital_-_Regensburg_002.jpg",
+        "urheber": "DALIBRI",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "graeflicher-markt",
+      "name": "Der zauberhafte gräfliche Christkindlmarkt",
+      "typ": "markt",
+      "lat": 49.01535,
+      "lon": 12.08381,
+      "adresse": "Hoppestraße 3A, 93049 Regensburg",
+      "oeffnung": {
+        "so": "14:00-21:00"
+      },
+      "dauer_min": 40,
+      "tags": [
+        "draussen",
+        "weihnachtsmarkt",
+        "kinder",
+        "weit"
+      ],
+      "text": "Weihnachtsmarkt westlich der Altstadt, ca. 15 Gehminuten vom Schloss. Laut Veranstalter mit Kinderrallye und Märchenerzählerin.",
+      "quellen": [
+        {
+          "titel": "bahn.de – Weihnachtsmärkte Regensburg",
+          "url": "https://microsites.bahn.de/regional-de/regionen/bayern/ausflugstipps/weihnachtsmaerkte-uebersicht/weihnachtsmarkt_regensburg"
+        },
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=Hoppestraße+3A+Regensburg"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%B6rnberg_Palais_%28Regensburg%29.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:D%C3%B6rnberg_Palais_%28Regensburg%29.JPG",
+        "urheber": "Johanning",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Dörnberg-Palais"
+      }
     },
     {
       "id": "dom",
       "name": "Dom St. Peter",
-      "icon": "⛪",
+      "typ": "sehenswuerdigkeit",
       "lat": 49.01949,
       "lon": 12.0983,
       "adresse": "Domplatz 1, 93047 Regensburg",
-      "oeffnung": "So 13–18 Uhr (Besichtigung)",
+      "oeffnung": {
+        "so": "13:00-18:00"
+      },
       "dauer_min": 20,
-      "text": "Gotische Kathedrale, begonnen im 13. Jahrhundert, die Türme wurden erst im 19. Jahrhundert fertig. Berühmt für die mittelalterlichen Glasfenster und den „Lachenden Engel“ an einem Pfeiler.",
-      "kindertipp": "Den Lachenden Engel suchen und bunte Glasfenster zählen.",
-      "quellen": [],
-      "weiter": [
+      "tags": [
+        "drinnen",
+        "windgeschuetzt",
+        "gratis",
+        "kinderwagen"
+      ],
+      "text": "Gotische Kathedrale, Baubeginn 1273, Türme erst im 19. Jahrhundert vollendet. Berühmte mittelalterliche Glasfenster.",
+      "kindertipp": "Glasfenster zählen und den Lachenden Engel suchen.",
+      "hinweis": "Drinnen nicht geheizt.",
+      "quellen": [
         {
-          "ziel": "porta-praetoria",
-          "etikett": "Plan",
-          "gehzeit_min": 2
-        },
-        {
-          "ziel": "neupfarrplatz",
-          "etikett": "Abkürzung bei Kälte",
-          "gehzeit_min": 4
+          "titel": "tourispo – Dom Öffnungszeiten",
+          "url": "https://tourispo.de/sehenswuerdigkeit/regensburger-dom_preise-und-oeffnungszeiten.html"
         }
-      ]
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_Dom_160910.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_Dom_160910.jpg",
+        "urheber": "Hpschaefer",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "domschatz",
+      "name": "Domschatzmuseum",
+      "typ": "museum",
+      "lat": 49.0196,
+      "lon": 12.0977,
+      "adresse": "Krauterermarkt 3, 93047 Regensburg",
+      "oeffnung": {
+        "so": "12:00-17:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "eintritt"
+      ],
+      "text": "Schatzkammer des Doms mit Goldschmiedekunst aus vielen Jahrhunderten.",
+      "hinweis": "Koordinaten ungefähr.",
+      "quellen": [
+        {
+          "titel": "Regensburger Nachrichten – Domschatz",
+          "url": "https://www.regensburger-nachrichten.de/touristen-information-kultur/94178-domschatz"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/GER_%E2%80%94_BY_%E2%80%94_Oberpfalz_%E2%80%94_Regensburg_%E2%80%94_Krauterermarkt_3_%E2%80%94_1._OG_%28Domschatz_%C2%B7_Reliquienkreuz_%C2%B7_S%C3%BCddeutsch_%C2%B7_1250er_%C2%B7_Vorderseite%29_Mattes_2024-01-24.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:GER_%E2%80%94_BY_%E2%80%94_Oberpfalz_%E2%80%94_Regensburg_%E2%80%94_Krauterermarkt_3_%E2%80%94_1._OG_%28Domschatz_%C2%B7_Reliquienkreuz_%C2%B7_S%C3%BCddeutsch_%C2%B7_1250er_%C2%B7_Vorderseite%29_Mattes_2024-01-24.jpg",
+        "urheber": "Mateus2019",
+        "lizenz": "Public domain",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Exponat aus dem Domschatz"
+      }
     },
     {
       "id": "porta-praetoria",
       "name": "Porta Praetoria",
-      "icon": "🏛️",
-      "lat": 49.02063,
-      "lon": 12.09938,
-      "adresse": "Unter den Schwibbögen, 93047 Regensburg",
-      "oeffnung": "Immer zugänglich (draußen)",
+      "typ": "sehenswuerdigkeit",
+      "lat": 49.02012,
+      "lon": 12.09874,
+      "adresse": "Unter den Schwibbögen 2, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
       "dauer_min": 5,
-      "text": "Reste des Nordtors des römischen Legionslagers Castra Regina aus dem Jahr 179 n. Chr. Eines der ältesten Bauwerke Deutschlands, eingebaut in ein späteres Haus.",
-      "kindertipp": "Die riesigen Römersteine anfassen: über 1800 Jahre alt.",
-      "quellen": [],
-      "weiter": [
+      "tags": [
+        "draussen",
+        "gratis",
+        "kurz"
+      ],
+      "text": "Rest des Nordtors des römischen Legionslagers aus dem Jahr 179 n. Chr.",
+      "quellen": [
         {
-          "ziel": "bruecke",
-          "etikett": "Plan",
-          "gehzeit_min": 5
-        },
-        {
-          "ziel": "neupfarrplatz",
-          "etikett": "Abkürzung",
-          "gehzeit_min": 5
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02012,12.09874"
         }
-      ]
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_-_Porta_Pretoria.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_-_Porta_Pretoria.jpg",
+        "urheber": "Hytrion",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
     },
     {
-      "id": "bruecke",
-      "name": "Steinerne Brücke und Wurstkuchl",
-      "icon": "🌉",
-      "lat": 49.02238,
+      "id": "steinerne-bruecke",
+      "name": "Steinerne Brücke",
+      "typ": "sehenswuerdigkeit",
+      "lat": 49.02266,
       "lon": 12.09725,
-      "adresse": "Thundorferstraße 3, 93047 Regensburg",
-      "oeffnung": "Brücke immer offen",
-      "dauer_min": 20,
-      "text": "Die Steinerne Brücke wurde im 12. Jahrhundert gebaut und ist eines der ältesten erhaltenen Brückenbauwerke Deutschlands. Direkt daneben die Historische Wurstkuchl, eine der ältesten Garküchen der Welt.",
-      "kindertipp": "Das Brückmandl oben auf der Brücke suchen und Schiffe auf der Donau anschauen.",
-      "quellen": [],
-      "weiter": [
+      "adresse": "Steinerne Brücke, 93059 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 15,
+      "tags": [
+        "draussen",
+        "gratis",
+        "aussicht",
+        "windig"
+      ],
+      "text": "Brücke aus dem 12. Jahrhundert mit dem schönsten Blick auf Dom und Altstadt.",
+      "kindertipp": "Das Brückmandl suchen, eine kleine Steinfigur auf der Brücke.",
+      "quellen": [
         {
-          "ziel": "haidplatz",
-          "etikett": "Plan",
-          "gehzeit_min": 6
-        },
-        {
-          "ziel": "katharinenspital",
-          "etikett": "Über die Brücke",
-          "gehzeit_min": 6
-        },
-        {
-          "ziel": "hacker-pschorr",
-          "etikett": "Abkürzung zum Essen",
-          "gehzeit_min": 8
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02266,12.09725"
         }
-      ]
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_-_Steinerne_Bruecke_ohne_Dom.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_-_Steinerne_Bruecke_ohne_Dom.jpg",
+        "urheber": "Hytrion",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "wurstkuchl",
+      "name": "Historische Wurstkuchl",
+      "typ": "essen",
+      "lat": 49.02109,
+      "lon": 12.09717,
+      "adresse": "Thundorferstraße 3, 93047 Regensburg",
+      "oeffnung": {
+        "so": "prüfen"
+      },
+      "dauer_min": 20,
+      "tags": [
+        "essen",
+        "snack",
+        "draussen",
+        "bargeld"
+      ],
+      "text": "Eine der ältesten Garküchen der Welt, Bratwürste mit Kraut und süßem Senf.",
+      "hinweis": "Öffnungszeiten am Sonntag vorher prüfen, eventuell nur Barzahlung. Koordinaten ungefähr.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02109,12.09717"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_Historische_Wurstkuchl.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_Historische_Wurstkuchl.jpg",
+        "urheber": "Manuel Strehl",
+        "lizenz": "CC BY-SA 2.5",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "welterbe-besucherzentrum",
+      "name": "UNESCO Besucherzentrum Welterbe",
+      "typ": "museum",
+      "lat": 49.02107,
+      "lon": 12.09732,
+      "adresse": "Weiße-Lamm-Gasse 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "10:00-18:00"
+      },
+      "dauer_min": 20,
+      "tags": [
+        "drinnen",
+        "warm",
+        "toilette",
+        "kinder"
+      ],
+      "text": "Interaktive Ausstellung zur Altstadt im Salzstadel am Brückenkopf. Ideal zum Aufwärmen direkt an der Brücke.",
+      "kindertipp": "Viele Modelle und Dinge zum Anfassen.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02107,12.09732"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Historischer_Salzstadel%2C_Regensburg.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Historischer_Salzstadel%2C_Regensburg.jpg",
+        "urheber": "Rosa-Maria Rinkl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Der Salzstadel, in dem das Besucherzentrum liegt"
+      }
+    },
+    {
+      "id": "brueckturm",
+      "name": "Brückturm-Museum",
+      "typ": "museum",
+      "lat": 49.02106,
+      "lon": 12.09709,
+      "adresse": "Weiße-Lamm-Gasse 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "10:00-18:00"
+      },
+      "dauer_min": 15,
+      "tags": [
+        "drinnen",
+        "aussicht",
+        "eintritt",
+        "treppen"
+      ],
+      "text": "Mittelalterlicher Brückturm mit Ausstellung und Blick über die Dächer.",
+      "hinweis": "Treppen, nichts für den Kinderwagen.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02106,12.09709"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/BrueckturmR.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:BrueckturmR.JPG",
+        "urheber": "L.Kenzel",
+        "lizenz": "CC BY 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "altes-rathaus",
+      "name": "Altes Rathaus und Reichstagsmuseum",
+      "typ": "sehenswuerdigkeit",
+      "lat": 49.02027,
+      "lon": 12.09472,
+      "adresse": "Rathausplatz 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "nur Führungen"
+      },
+      "dauer_min": 10,
+      "tags": [
+        "draussen",
+        "drinnen-mit-fuehrung"
+      ],
+      "text": "Hier tagte von 1663 bis 1806 der Immerwährende Reichstag. Innen nur mit Führung zu sehen.",
+      "hinweis": "Führungszeiten am Sonntag vorher prüfen.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02027,12.09472"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2018_Altes_Rathaus_1.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:2018_Altes_Rathaus_1.jpg",
+        "urheber": "Bärwinkel,Klaus",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "goliathhaus",
+      "name": "Goliathhaus",
+      "typ": "sehenswuerdigkeit",
+      "lat": 49.02014,
+      "lon": 12.09668,
+      "adresse": "Goliathstraße, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 3,
+      "tags": [
+        "draussen",
+        "gratis",
+        "kurz",
+        "kinder"
+      ],
+      "text": "Patrizierhaus mit riesigem Wandbild von David und Goliath.",
+      "kindertipp": "Den Riesen Goliath an der Hauswand finden.",
+      "hinweis": "Koordinaten ungefähr.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02014,12.09668"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_238.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_238.jpg",
+        "urheber": "Biso",
+        "lizenz": "CC BY 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "dackelmuseum",
+      "name": "Dackelmuseum",
+      "typ": "museum",
+      "lat": 49.02035,
+      "lon": 12.09792,
+      "adresse": "Goldene-Bären-Straße, 93047 Regensburg",
+      "oeffnung": {
+        "so": "prüfen"
+      },
+      "dauer_min": 20,
+      "tags": [
+        "drinnen",
+        "kinder",
+        "eintritt"
+      ],
+      "text": "Kurioses Museum rund um den Dackel, für Kinder lustig.",
+      "hinweis": "Sonntagsöffnung vorher prüfen. Koordinaten ungefähr.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02035,12.09792"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dackelmuseum_Regensburg.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Dackelmuseum_Regensburg.jpg",
+        "urheber": "Orgelputzer",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons"
+      }
     },
     {
       "id": "haidplatz",
-      "name": "Lucreziamarkt am Haidplatz",
-      "icon": "🎁",
-      "lat": 49.0199,
-      "lon": 12.0923,
+      "name": "Haidplatz",
+      "typ": "sehenswuerdigkeit",
+      "lat": 49.01971,
+      "lon": 12.0929,
       "adresse": "Haidplatz, 93047 Regensburg",
-      "oeffnung": "So 11–20 Uhr (bis 23.12.)",
-      "dauer_min": 25,
-      "text": "Kunsthandwerker-Weihnachtsmarkt auf dem Haidplatz und dem Kohlenmarkt, mitten zwischen den mittelalterlichen Patrizierhäusern.",
-      "kindertipp": "Holzspielzeug und Kerzenzieher anschauen.",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 10,
+      "tags": [
+        "draussen",
+        "gratis"
+      ],
+      "text": "Einer der ältesten Plätze der Stadt, früher Schauplatz von Ritterturnieren.",
       "quellen": [
         {
-          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
-          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01971,12.0929"
         }
       ],
-      "weiter": [
-        {
-          "ziel": "neupfarrplatz",
-          "etikett": "Plan",
-          "gehzeit_min": 5
-        },
-        {
-          "ziel": "hacker-pschorr",
-          "etikett": "Direkt zum Essen",
-          "gehzeit_min": 5
-        }
-      ]
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Haidplatz_1_Regensburg_2.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Haidplatz_1_Regensburg_2.JPG",
+        "urheber": "Dr. Bernd Gross",
+        "lizenz": "CC BY-SA 3.0 de",
+        "quelle": "Wikimedia Commons"
+      }
     },
     {
       "id": "neupfarrplatz",
-      "name": "Christkindlmarkt Neupfarrplatz",
-      "icon": "🎄",
-      "lat": 49.01838,
-      "lon": 12.0964,
+      "name": "Neupfarrplatz",
+      "typ": "sehenswuerdigkeit",
+      "lat": 49.01865,
+      "lon": 12.096,
       "adresse": "Neupfarrplatz, 93047 Regensburg",
-      "oeffnung": "So 10–20 Uhr (bis 23.12.)",
-      "dauer_min": 15,
-      "text": "Der klassische Regensburger Christkindlmarkt rund um die Neupfarrkirche, mit Buden, Glühwein und Lebkuchen.",
-      "kindertipp": "Eine Runde Kinderkarussell, falls es eins gibt, und gebrannte Mandeln.",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 10,
+      "tags": [
+        "draussen",
+        "gratis"
+      ],
+      "text": "Zentraler Platz mit Neupfarrkirche, im Advent Ort des Christkindlmarkts.",
       "quellen": [
         {
-          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
-          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01865,12.096"
         }
       ],
-      "weiter": [
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_Neupfarrplatz_06_2006.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_Neupfarrplatz_06_2006.jpg",
+        "urheber": "Grizurgbg",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "museum-bay-geschichte",
+      "name": "Haus der Bayerischen Geschichte – Museum",
+      "typ": "museum",
+      "lat": 49.02012,
+      "lon": 12.10233,
+      "adresse": "Donaumarkt 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-18:00"
+      },
+      "dauer_min": 60,
+      "tags": [
+        "drinnen",
+        "warm",
+        "toilette",
+        "wickeln",
+        "kinderwagen",
+        "cafe",
+        "eintritt"
+      ],
+      "text": "Großes, modernes Museum an der Donau. Die beste Schlechtwetter-Alternative für eine längere Pause.",
+      "quellen": [
         {
-          "ziel": "hacker-pschorr",
-          "etikett": "Plan",
-          "gehzeit_min": 2
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02012,12.10233"
         }
-      ]
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museum_der_Bayerischen_Geschichte_Regensburg.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Museum_der_Bayerischen_Geschichte_Regensburg.jpg",
+        "urheber": "Burkhard Mücke",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "historisches-museum",
+      "name": "Historisches Museum Regensburg",
+      "typ": "museum",
+      "lat": 49.01784,
+      "lon": 12.10207,
+      "adresse": "Dachauplatz 2, 93047 Regensburg",
+      "oeffnung": {
+        "so": "10:00-16:00"
+      },
+      "dauer_min": 45,
+      "tags": [
+        "drinnen",
+        "warm",
+        "eintritt"
+      ],
+      "text": "Stadtmuseum im ehemaligen Minoritenkloster.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01784,12.10207"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Historisches_Museum_Dachauplatz_2-4_Regensburg_2.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Historisches_Museum_Dachauplatz_2-4_Regensburg_2.JPG",
+        "urheber": "Dr. Bernd Gross",
+        "lizenz": "CC BY-SA 3.0 de",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "schatzkammer-marstall",
+      "name": "Fürstliche Schatzkammer und Marstall",
+      "typ": "museum",
+      "lat": 49.0155,
+      "lon": 12.09221,
+      "adresse": "Emmeramsplatz 6, 93047 Regensburg",
+      "oeffnung": {
+        "so": "11:00-16:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "kinder",
+        "eintritt"
+      ],
+      "text": "Kutschen und Schlitten der Fürsten von Thurn und Taxis, direkt neben dem Weihnachtsmarkt.",
+      "kindertipp": "Prunkkutschen und Schlitten anschauen.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0155,12.09221"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Marstall_Schloss_St._Emmeram_3-3.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Marstall_Schloss_St._Emmeram_3-3.JPG",
+        "urheber": "GentryGraves",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "cafe-prinzess",
+      "name": "PRINZESS Confiserie & Café",
+      "typ": "cafe",
+      "lat": 49.0201,
+      "lon": 12.09485,
+      "adresse": "Rathausplatz 2, 93047 Regensburg",
+      "oeffnung": {
+        "so": "12:00-18:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "toilette",
+        "kinder"
+      ],
+      "text": "Gilt als ältestes Kaffeehaus Deutschlands, Geschichte bis 1686. Heiße Schokolade, Kuchen und Pralinen.",
+      "telefon": "0941 595310",
+      "quellen": [
+        {
+          "titel": "desired.de – Café Prinzess",
+          "url": "https://www.desired.de/lifestyle/kaffee-kuchen-und-geschichte-dieses-cafe-ist-deutschlands-aeltestes-und-ein-echtes-schmuckstueck--01M8Y2KM7R54G4NNCRXG0WM6A6"
+        },
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=Prinzess+Rathausplatz+2+Regensburg"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_2014_Mattes_%2817%29.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_2014_Mattes_%2817%29.JPG",
+        "urheber": "Mattes",
+        "lizenz": "CC BY 2.0 de",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "kaffeehaus",
+      "name": "kaffeehaus Regensburg",
+      "typ": "cafe",
+      "lat": 49.01985,
+      "lon": 12.09571,
+      "adresse": "Kramgasse 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-24:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "toilette"
+      ],
+      "text": "Gemütliches Café zwischen Dom und Rathaus, lange geöffnet.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01985,12.09571"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2018_Altes_Rathaus_1.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:2018_Altes_Rathaus_1.jpg",
+        "urheber": "Bärwinkel,Klaus",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Altes Rathaus"
+      }
+    },
+    {
+      "id": "anna",
+      "name": "ANNA liebt Brot und Kaffee",
+      "typ": "cafe",
+      "lat": 49.01831,
+      "lon": 12.09305,
+      "adresse": "Gesandtenstraße 5, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:30-19:00"
+      },
+      "dauer_min": 25,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen"
+      ],
+      "text": "Bäckerei-Café zwischen Haidplatz und Neupfarrplatz.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01831,12.09305"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Haidplatz_1_Regensburg_2.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Haidplatz_1_Regensburg_2.JPG",
+        "urheber": "Dr. Bernd Gross",
+        "lizenz": "CC BY-SA 3.0 de",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Haidplatz"
+      }
+    },
+    {
+      "id": "cafe-anton",
+      "name": "Café anton",
+      "typ": "cafe",
+      "lat": 49.01813,
+      "lon": 12.0894,
+      "adresse": "Bismarckplatz 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:30-20:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen"
+      ],
+      "text": "Café am Bismarckplatz, praktisch auf dem Weg zum Kneitinger.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01813,12.0894"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R-bismarckplatz02.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:R-bismarckplatz02.jpg",
+        "urheber": "Nikater",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Bismarckplatz"
+      }
+    },
+    {
+      "id": "rinaldi",
+      "name": "Caffè Rinaldi",
+      "typ": "cafe",
+      "lat": 49.01931,
+      "lon": 12.10024,
+      "adresse": "Alter Kornmarkt 3A, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-16:00"
+      },
+      "dauer_min": 20,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen"
+      ],
+      "text": "Italienisches Café am Alten Kornmarkt hinter dem Dom, sonntags nur bis 16 Uhr.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01931,12.10024"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alte_Kapelle_Regensburg_20151121.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Alte_Kapelle_Regensburg_20151121.jpg",
+        "urheber": "Gomera-b",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Alte Kapelle am Alten Kornmarkt"
+      }
+    },
+    {
+      "id": "museumscafe",
+      "name": "Museumscafé im Historischen Museum",
+      "typ": "cafe",
+      "lat": 49.0178,
+      "lon": 12.10238,
+      "adresse": "Dachauplatz 4, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-18:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen"
+      ],
+      "text": "Café am Historischen Museum.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0178,12.10238"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Historisches_Museum_Dachauplatz_2-4_Regensburg_2.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Historisches_Museum_Dachauplatz_2-4_Regensburg_2.JPG",
+        "urheber": "Dr. Bernd Gross",
+        "lizenz": "CC BY-SA 3.0 de",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Gebäude des Historischen Museums"
+      }
+    },
+    {
+      "id": "kuchenbar",
+      "name": "Kuchenbar",
+      "typ": "cafe",
+      "lat": 49.02609,
+      "lon": 12.0971,
+      "adresse": "Am Protzenweiher 1, 93059 Regensburg",
+      "oeffnung": {
+        "so": "11:00-18:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "weit"
+      ],
+      "text": "Café in Stadtamhof, gut kombinierbar mit dem Adventsmarkt im Katharinenspital.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02609,12.0971"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Katharinenspital_-_Regensburg_002.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Katharinenspital_-_Regensburg_002.jpg",
+        "urheber": "DALIBRI",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Katharinenspital in Stadtamhof"
+      }
+    },
+    {
+      "id": "spielplatz-scheugaesschen",
+      "name": "Spielplatz Scheugässchen",
+      "typ": "spielplatz",
+      "lat": 49.02094,
+      "lon": 12.09317,
+      "adresse": "Scheugäßchen 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-20:00"
+      },
+      "dauer_min": 15,
+      "tags": [
+        "draussen",
+        "kinder",
+        "spielplatz",
+        "gratis"
+      ],
+      "text": "Kleiner Altstadt-Spielplatz nahe dem Rathaus.",
+      "kindertipp": "Kurz austoben zwischen zwei Stationen.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02094,12.09317"
+        }
+      ],
+      "bild": null
+    },
+    {
+      "id": "spielplatz-kassian",
+      "name": "Spielplatz St.-Kassians-Platz",
+      "typ": "spielplatz",
+      "lat": 49.01736,
+      "lon": 12.0975,
+      "adresse": "St.-Kassians-Platz 7, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 15,
+      "tags": [
+        "draussen",
+        "kinder",
+        "spielplatz",
+        "gratis"
+      ],
+      "text": "Spielplatz wenige Schritte vom Neupfarrplatz, ideal kurz vor dem Abendessen.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01736,12.0975"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg_Neupfarrplatz_06_2006.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg_Neupfarrplatz_06_2006.jpg",
+        "urheber": "Grizurgbg",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Neupfarrplatz"
+      }
+    },
+    {
+      "id": "spielplatz-ostenallee",
+      "name": "Spielplatz Ostenallee",
+      "typ": "spielplatz",
+      "lat": 49.01574,
+      "lon": 12.1048,
+      "adresse": "Gabelsbergerstraße 14B, 93047 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 20,
+      "tags": [
+        "draussen",
+        "kinder",
+        "spielplatz",
+        "gratis"
+      ],
+      "text": "Größerer Spielplatz im Grüngürtel östlich der Altstadt.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01574,12.1048"
+        }
+      ],
+      "bild": null
+    },
+    {
+      "id": "spielplatz-grieser-spitz",
+      "name": "Spielplatz Grieser Spitz",
+      "typ": "spielplatz",
+      "lat": 49.0244,
+      "lon": 12.10404,
+      "adresse": "Am Gries 36, 93059 Regensburg",
+      "oeffnung": {
+        "so": "00:00-24:00"
+      },
+      "dauer_min": 20,
+      "tags": [
+        "draussen",
+        "kinder",
+        "spielplatz",
+        "gratis",
+        "weit"
+      ],
+      "text": "Spielplatz auf der Donauinsel in Stadtamhof.",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0244,12.10404"
+        }
+      ],
+      "bild": null
     },
     {
       "id": "hacker-pschorr",
-      "name": "Hacker-Pschorr Wirtshaus",
-      "icon": "🍺",
+      "name": "Hacker-Pschorr Wirtshaus im alten Augustinerkloster",
+      "typ": "wirtshaus",
       "lat": 49.01819,
-      "lon": 12.09534,
+      "lon": 12.09533,
       "adresse": "Neupfarrplatz 15, 93047 Regensburg",
-      "oeffnung": "Tisch um 18:00",
+      "oeffnung": {
+        "so": "11:00-22:00"
+      },
       "dauer_min": 90,
-      "text": "Bayerisches Wirtshaus im alten Augustinerkloster am Neupfarrplatz. Abschluss des Tages.",
-      "kindertipp": "Nach dem Essen noch einmal über den Christkindlmarkt nebenan.",
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "abendessen",
+        "kinder",
+        "toilette"
+      ],
+      "text": "Bayerische Küche in einem ehemaligen Kloster mit Innenhof, direkt am Christkindlmarkt.",
+      "kindertipp": "Nach einem Hochstuhl fragen.",
+      "telefon": "0941 5840455",
       "quellen": [
         {
-          "titel": "Wanderlog: Hacker-Pschorr Wirtshaus Regensburg",
-          "url": "https://wanderlog.com/place/details/1266465/hacker-pschorr-wirtshaus-regensburg-im-alten-augustiner-kloster"
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01819,12.09533"
         }
       ],
-      "weiter": [
-        {
-          "ziel": "start",
-          "etikett": "Zurück zum Auto",
-          "gehzeit_min": 8
-        }
-      ]
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neupfarrplatz_Christmas_Market%2C_Regensburg.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Neupfarrplatz_Christmas_Market%2C_Regensburg.jpg",
+        "urheber": "Thephphero",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Christkindlmarkt vor dem Wirtshaus"
+      }
     },
     {
-      "id": "katharinenspital",
-      "nur_alternative": true,
-      "name": "Adventsmarkt im Katharinenspital",
-      "icon": "🕯️",
-      "lat": 49.02405,
-      "lon": 12.09745,
-      "adresse": "Am Brückenfuß 1, 93059 Regensburg (Stadtamhof)",
-      "oeffnung": "So 11–21 Uhr (bis 23.12.)",
-      "dauer_min": 25,
-      "text": "Kleiner Adventsmarkt im Innenhof des historischen Spitals am anderen Ende der Steinernen Brücke.",
-      "kindertipp": "Auf dem Weg über die Brücke die Donau rauschen hören.",
+      "id": "weltenburger",
+      "name": "Weltenburger am Dom",
+      "typ": "wirtshaus",
+      "lat": 49.01884,
+      "lon": 12.09954,
+      "adresse": "Domplatz 3, 93047 Regensburg",
+      "oeffnung": {
+        "so": "11:30-23:00"
+      },
+      "dauer_min": 90,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "abendessen",
+        "kinder"
+      ],
+      "text": "Bier der Klosterbrauerei Weltenburg, bekannt für die Haxe in der Pfanne. Viel Platz.",
+      "telefon": "0941 5861460",
       "quellen": [
         {
-          "titel": "Weihnachtsmärkte Regensburg 2026 (phototravellers.de)",
-          "url": "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01884,12.09954"
         }
       ],
-      "weiter": [
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Regensburg%2C_der_R%C3%B6merturm_und_der_Gasthof_%22Weltenburger_am_Dom%22.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Regensburg%2C_der_R%C3%B6merturm_und_der_Gasthof_%22Weltenburger_am_Dom%22.jpg",
+        "urheber": "Dguendel",
+        "lizenz": "CC BY 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "heuport",
+      "name": "Wirtshaus in Heuport",
+      "typ": "wirtshaus",
+      "lat": 49.01942,
+      "lon": 12.09691,
+      "adresse": "Domplatz 7, 93047 Regensburg",
+      "oeffnung": {
+        "so": "10:00-23:00"
+      },
+      "dauer_min": 90,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "abendessen"
+      ],
+      "text": "Gotischer Saal mit Blick auf den Dom. Bei viel Betrieb dauert das Essen länger.",
+      "telefon": "0941 4637520",
+      "quellen": [
         {
-          "ziel": "haidplatz",
-          "etikett": "Plan",
-          "gehzeit_min": 10
-        },
-        {
-          "ziel": "hacker-pschorr",
-          "etikett": "Direkt zum Essen",
-          "gehzeit_min": 12
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01942,12.09691"
         }
-      ]
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Heuport_Regensburg.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Heuport_Regensburg.JPG",
+        "urheber": "Sebastian Fischer",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "weissbraeuhaus",
+      "name": "Regensburger Weissbräuhaus",
+      "typ": "wirtshaus",
+      "lat": 49.01784,
+      "lon": 12.09883,
+      "adresse": "Schwarze-Bären-Straße 6, 93047 Regensburg",
+      "oeffnung": {
+        "so": "10:00-24:00"
+      },
+      "dauer_min": 90,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "abendessen"
+      ],
+      "text": "Hausbrauerei mit vier eigenen Bieren, große Schnitzel.",
+      "telefon": "0941 6003210",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01784,12.09883"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Schwarze-B%C3%A4ren-Stra%C3%9Fe_6_Regensburg_2013.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Schwarze-B%C3%A4ren-Stra%C3%9Fe_6_Regensburg_2013.JPG",
+        "urheber": "Johanning",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "kneitinger",
+      "name": "Brauereigaststätte Kneitinger",
+      "typ": "wirtshaus",
+      "lat": 49.01971,
+      "lon": 12.08907,
+      "adresse": "Arnulfsplatz 3, 93047 Regensburg",
+      "oeffnung": {
+        "so": "11:00-23:00"
+      },
+      "dauer_min": 90,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "abendessen",
+        "laut"
+      ],
+      "text": "Urige Brauereiwirtschaft, oft brechend voll. Nur mit Reservierung.",
+      "telefon": "0941 52455",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01971,12.08907"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kneitinger_Regensburg.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Kneitinger_Regensburg.jpg",
+        "urheber": "Cholo Aleman",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "dicker-mann",
+      "name": "Dicker Mann",
+      "typ": "wirtshaus",
+      "lat": 49.01931,
+      "lon": 12.09232,
+      "adresse": "Krebsgasse 6, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-01:00"
+      },
+      "dauer_min": 75,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "abendessen",
+        "mittag"
+      ],
+      "text": "Bayerisch-österreichische Küche nahe dem Haidplatz, bekannt für Salzburger Nockerl.",
+      "telefon": "0941 57370",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.01931,12.09232"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Haidplatz_1_Regensburg_2.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Haidplatz_1_Regensburg_2.JPG",
+        "urheber": "Dr. Bernd Gross",
+        "lizenz": "CC BY-SA 3.0 de",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Haidplatz"
+      }
+    },
+    {
+      "id": "hofbraeuhaus",
+      "name": "Hofbräuhaus Regensburg",
+      "typ": "wirtshaus",
+      "lat": 49.02007,
+      "lon": 12.09438,
+      "adresse": "Waaggäßchen 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "10:00-15:00"
+      },
+      "dauer_min": 60,
+      "tags": [
+        "drinnen",
+        "warm",
+        "essen",
+        "mittag"
+      ],
+      "text": "Familiengeführtes bayerisches Wirtshaus am Rathausplatz. Sonntags nur bis 15 Uhr, also nur als Mittagsoption.",
+      "telefon": "0941 51280",
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.02007,12.09438"
+        }
+      ],
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2018_Altes_Rathaus_1.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:2018_Altes_Rathaus_1.jpg",
+        "urheber": "Bärwinkel,Klaus",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Rathausplatz"
+      }
     }
+  ],
+  "plan": [
+    {
+      "ort": "parkhaus-petersweg",
+      "an": "14:10"
+    },
+    {
+      "ort": "schloss-tut",
+      "an": "14:20",
+      "fix": "14:50",
+      "fix_text": "Treffen mit dem Bruder am Eingang"
+    },
+    {
+      "ort": "dom",
+      "an": "16:15"
+    },
+    {
+      "ort": "porta-praetoria",
+      "an": "16:40"
+    },
+    {
+      "ort": "steinerne-bruecke",
+      "an": "16:50"
+    },
+    {
+      "ort": "cafe-prinzess",
+      "an": "17:05"
+    },
+    {
+      "ort": "haidplatz",
+      "an": "17:40"
+    },
+    {
+      "ort": "christkindlmarkt",
+      "an": "17:50"
+    },
+    {
+      "ort": "hacker-pschorr",
+      "an": "18:00",
+      "fix": "18:00",
+      "fix_text": "Tisch reserviert (falls bestätigt)"
+    },
+    {
+      "ort": "parkhaus-petersweg",
+      "an": "20:00"
+    }
+  ],
+  "alternativen": {
+    "parkhaus-petersweg": [
+      {
+        "ziel": "hofbraeuhaus",
+        "etikett": "Hunger",
+        "grund": "Sonntags bis 15 Uhr warmes Mittagessen, 10 Min. zu Fuß"
+      },
+      {
+        "ziel": "schatzkammer-marstall",
+        "etikett": "Kalt",
+        "grund": "Drinnen, direkt neben dem Treffpunkt, bis 16 Uhr"
+      }
+    ],
+    "schloss-tut": [
+      {
+        "ziel": "schatzkammer-marstall",
+        "etikett": "Kalt",
+        "grund": "Gleich nebenan, Kutschen und Schlitten, bis 16 Uhr"
+      },
+      {
+        "ziel": "christkindlmarkt",
+        "etikett": "Kürzer",
+        "grund": "Kostenloser Markt, 7 Min. entfernt"
+      },
+      {
+        "ziel": "graeflicher-markt",
+        "etikett": "Mehr Markt",
+        "grund": "Zweiter Kindermarkt, aber 15 Min. Fußweg"
+      }
+    ],
+    "dom": [
+      {
+        "ziel": "domschatz",
+        "etikett": "Kalt",
+        "grund": "Warm und drinnen, bis 17 Uhr"
+      },
+      {
+        "ziel": "kaffeehaus",
+        "etikett": "Aufwärmen",
+        "grund": "Café wenige Schritte vom Dom"
+      },
+      {
+        "ziel": "weltenburger",
+        "etikett": "Abkürzung",
+        "grund": "Bei Kälte direkt zum Essen, Wirtshaus am Domplatz"
+      },
+      {
+        "ziel": "rinaldi",
+        "etikett": "Aufwärmen",
+        "grund": "Café hinter dem Dom, bis 16 Uhr"
+      }
+    ],
+    "porta-praetoria": [
+      {
+        "ziel": "museum-bay-geschichte",
+        "etikett": "Kalt",
+        "grund": "Großes warmes Museum mit Café, 5 Min. entfernt"
+      },
+      {
+        "ziel": "goliathhaus",
+        "etikett": "Kinder",
+        "grund": "Riesen-Wandbild auf dem Weg zur Brücke"
+      },
+      {
+        "ziel": "dackelmuseum",
+        "etikett": "Kinder",
+        "grund": "Lustiges kleines Museum, Öffnung prüfen"
+      }
+    ],
+    "steinerne-bruecke": [
+      {
+        "ziel": "welterbe-besucherzentrum",
+        "etikett": "Kalt",
+        "grund": "Direkt am Brückenkopf, drinnen und mit Toiletten"
+      },
+      {
+        "ziel": "wurstkuchl",
+        "etikett": "Hunger",
+        "grund": "Bratwurst-Snack direkt an der Brücke"
+      },
+      {
+        "ziel": "katharinenspital",
+        "etikett": "Mehr Markt",
+        "grund": "Adventsmarkt jenseits der Brücke, 5 Min."
+      }
+    ],
+    "cafe-prinzess": [
+      {
+        "ziel": "spielplatz-scheugaesschen",
+        "etikett": "Kinder unruhig",
+        "grund": "Kurz austoben, 3 Min. entfernt"
+      },
+      {
+        "ziel": "kaffeehaus",
+        "etikett": "Voll",
+        "grund": "Ausweich-Café, bis 24 Uhr offen"
+      },
+      {
+        "ziel": "anna",
+        "etikett": "Voll",
+        "grund": "Ausweich-Café nahe Haidplatz"
+      }
+    ],
+    "haidplatz": [
+      {
+        "ziel": "lucrezia",
+        "etikett": "Bummeln",
+        "grund": "Kunsthandwerkermarkt auf dem Platz, bis 20 Uhr"
+      },
+      {
+        "ziel": "dicker-mann",
+        "etikett": "Hunger",
+        "grund": "Wirtshaus gleich um die Ecke"
+      },
+      {
+        "ziel": "christkindlmarkt",
+        "etikett": "Kalt",
+        "grund": "Direkt weiter Richtung Essen"
+      }
+    ],
+    "christkindlmarkt": [
+      {
+        "ziel": "spielplatz-kassian",
+        "etikett": "Kinder unruhig",
+        "grund": "Spielplatz 2 Min. entfernt"
+      },
+      {
+        "ziel": "hacker-pschorr",
+        "etikett": "Kalt",
+        "grund": "Früher ins Warme, Restaurant direkt am Platz"
+      }
+    ],
+    "hacker-pschorr": [
+      {
+        "ziel": "weltenburger",
+        "etikett": "Kein Tisch",
+        "grund": "Groß, 5 Min. entfernt"
+      },
+      {
+        "ziel": "weissbraeuhaus",
+        "etikett": "Kein Tisch",
+        "grund": "Hausbrauerei, 5 Min. entfernt"
+      },
+      {
+        "ziel": "heuport",
+        "etikett": "Kein Tisch",
+        "grund": "Schönstes Ambiente, 4 Min."
+      },
+      {
+        "ziel": "dicker-mann",
+        "etikett": "Kein Tisch",
+        "grund": "Lange geöffnet, 4 Min."
+      }
+    ]
+  },
+  "hinweise": [
+    "Öffnungszeiten gelten für Sonntag, 20.12.2026 (Quellen: Google Maps und Webseiten, Stand 20.12.2026). Einträge mit 'prüfen' vorher kontrollieren.",
+    "Bilder: freie Fotos von Wikimedia Commons (bild.url liefert eine 800 px breite Version, bild.seite die Lizenzseite). Urheber und Lizenz in der App unter dem Bild anzeigen. bild.umgebung = das Foto zeigt die Umgebung, nicht den Ort selbst. bild = null → Icon nach typ.",
+    "Gehzeiten berechnet die App aus Luftlinie × umweg_faktor bei gehtempo_kmh."
   ]
 }
