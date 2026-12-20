@@ -55,7 +55,7 @@ function bindStartBox() {
 function amaps(st) { return 'https://maps.apple.com/?daddr=' + st.lat + ',' + st.lon + '&dirflg=w&q=' + encodeURIComponent(st.name); }
 
 /* ---------- Format tour-guide/1.0 (Ort-Pool + Plan + Alternativen) in das App-Format umwandeln ---------- */
-const TYP_ICON = { parken: '🅿️', verkehr: '🚉', markt: '🎄', sehenswuerdigkeit: '🏛️', museum: '🖼️', cafe: '☕', spielplatz: '🛝', wirtshaus: '🍺', essen: '🌭' };
+const TYP_ICON = { parken: '🅿️', verkehr: '🚉', markt: '🎄', sehenswuerdigkeit: '🏛️', museum: '🖼️', cafe: '☕', spielplatz: '🛝', 'indoor-spielplatz': '🤸', wirtshaus: '🍺', essen: '🌭' };
 const WT = ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'];
 function normalize(t) {
   if (!t || !Array.isArray(t.orte) || !Array.isArray(t.plan)) return t;

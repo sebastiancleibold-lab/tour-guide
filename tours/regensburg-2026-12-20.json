@@ -30,6 +30,7 @@
       "id": "kalt",
       "label": "Mir ist kalt",
       "bevorzugt": [
+        "aufwaermen",
         "drinnen",
         "warm"
       ],
@@ -104,7 +105,10 @@
     "weit": "über 10 Min. von der Route",
     "kurz": "unter 10 Min. Aufenthalt",
     "bargeld": "evtl. nur Barzahlung",
-    "feuerstelle": "Feuerstellen zum Aufwärmen"
+    "feuerstelle": "Feuerstellen zum Aufwärmen",
+    "aufwaermen": "warmer Innenraum zum Aufwärmen",
+    "auto": "nur mit dem Auto erreichbar",
+    "gratis-spende": "Bezahlung nach eigenem Ermessen"
   },
   "orte": [
     {
@@ -455,7 +459,8 @@
       "tags": [
         "drinnen",
         "warm",
-        "eintritt"
+        "eintritt",
+        "aufwaermen"
       ],
       "text": "Schatzkammer des Doms mit Goldschmiedekunst aus vielen Jahrhunderten.",
       "hinweis": "Koordinaten ungefähr.",
@@ -586,7 +591,8 @@
         "drinnen",
         "warm",
         "toilette",
-        "kinder"
+        "kinder",
+        "aufwaermen"
       ],
       "text": "Interaktive Ausstellung zur Altstadt im Salzstadel am Brückenkopf. Ideal zum Aufwärmen direkt an der Brücke.",
       "kindertipp": "Viele Modelle und Dinge zum Anfassen.",
@@ -813,7 +819,8 @@
         "wickeln",
         "kinderwagen",
         "cafe",
-        "eintritt"
+        "eintritt",
+        "aufwaermen"
       ],
       "text": "Großes, modernes Museum an der Donau. Die beste Schlechtwetter-Alternative für eine längere Pause.",
       "quellen": [
@@ -844,7 +851,8 @@
       "tags": [
         "drinnen",
         "warm",
-        "eintritt"
+        "eintritt",
+        "aufwaermen"
       ],
       "text": "Stadtmuseum im ehemaligen Minoritenkloster.",
       "quellen": [
@@ -909,7 +917,8 @@
         "warm",
         "essen",
         "toilette",
-        "kinder"
+        "kinder",
+        "aufwaermen"
       ],
       "text": "Gilt als ältestes Kaffeehaus Deutschlands, Geschichte bis 1686. Heiße Schokolade, Kuchen und Pralinen.",
       "telefon": "0941 595310",
@@ -946,7 +955,8 @@
         "drinnen",
         "warm",
         "essen",
-        "toilette"
+        "toilette",
+        "aufwaermen"
       ],
       "text": "Gemütliches Café zwischen Dom und Rathaus, lange geöffnet.",
       "quellen": [
@@ -978,7 +988,8 @@
       "tags": [
         "drinnen",
         "warm",
-        "essen"
+        "essen",
+        "aufwaermen"
       ],
       "text": "Bäckerei-Café zwischen Haidplatz und Neupfarrplatz.",
       "quellen": [
@@ -1010,7 +1021,8 @@
       "tags": [
         "drinnen",
         "warm",
-        "essen"
+        "essen",
+        "aufwaermen"
       ],
       "text": "Café am Bismarckplatz, praktisch auf dem Weg zum Kneitinger.",
       "quellen": [
@@ -1042,7 +1054,8 @@
       "tags": [
         "drinnen",
         "warm",
-        "essen"
+        "essen",
+        "aufwaermen"
       ],
       "text": "Italienisches Café am Alten Kornmarkt hinter dem Dom, sonntags nur bis 16 Uhr.",
       "quellen": [
@@ -1074,7 +1087,8 @@
       "tags": [
         "drinnen",
         "warm",
-        "essen"
+        "essen",
+        "aufwaermen"
       ],
       "text": "Café am Historischen Museum.",
       "quellen": [
@@ -1107,7 +1121,8 @@
         "drinnen",
         "warm",
         "essen",
-        "weit"
+        "weit",
+        "aufwaermen"
       ],
       "text": "Café in Stadtamhof, gut kombinierbar mit dem Adventsmarkt im Katharinenspital.",
       "quellen": [
@@ -1255,7 +1270,8 @@
         "essen",
         "abendessen",
         "kinder",
-        "toilette"
+        "toilette",
+        "aufwaermen"
       ],
       "text": "Bayerische Küche in einem ehemaligen Kloster mit Innenhof, direkt am Christkindlmarkt.",
       "kindertipp": "Nach einem Hochstuhl fragen.",
@@ -1291,7 +1307,8 @@
         "warm",
         "essen",
         "abendessen",
-        "kinder"
+        "kinder",
+        "aufwaermen"
       ],
       "text": "Bier der Klosterbrauerei Weltenburg, bekannt für die Haxe in der Pfanne. Viel Platz.",
       "telefon": "0941 5861460",
@@ -1324,7 +1341,8 @@
         "drinnen",
         "warm",
         "essen",
-        "abendessen"
+        "abendessen",
+        "aufwaermen"
       ],
       "text": "Gotischer Saal mit Blick auf den Dom. Bei viel Betrieb dauert das Essen länger.",
       "telefon": "0941 4637520",
@@ -1357,7 +1375,8 @@
         "drinnen",
         "warm",
         "essen",
-        "abendessen"
+        "abendessen",
+        "aufwaermen"
       ],
       "text": "Hausbrauerei mit vier eigenen Bieren, große Schnitzel.",
       "telefon": "0941 6003210",
@@ -1391,7 +1410,8 @@
         "warm",
         "essen",
         "abendessen",
-        "laut"
+        "laut",
+        "aufwaermen"
       ],
       "text": "Urige Brauereiwirtschaft, oft brechend voll. Nur mit Reservierung.",
       "telefon": "0941 52455",
@@ -1425,7 +1445,8 @@
         "warm",
         "essen",
         "abendessen",
-        "mittag"
+        "mittag",
+        "aufwaermen"
       ],
       "text": "Bayerisch-österreichische Küche nahe dem Haidplatz, bekannt für Salzburger Nockerl.",
       "telefon": "0941 57370",
@@ -1459,7 +1480,8 @@
         "drinnen",
         "warm",
         "essen",
-        "mittag"
+        "mittag",
+        "aufwaermen"
       ],
       "text": "Familiengeführtes bayerisches Wirtshaus am Rathausplatz. Sonntags nur bis 15 Uhr, also nur als Mittagsoption.",
       "telefon": "0941 51280",
@@ -1477,6 +1499,209 @@
         "quelle": "Wikimedia Commons",
         "umgebung": "Umgebung: Rathausplatz"
       }
+    },
+    {
+      "id": "emmeram-cafe",
+      "name": "Emmeram Café",
+      "typ": "cafe",
+      "lat": 49.015972,
+      "lon": 12.0931447,
+      "adresse": "Emmeramsplatz 3, 93047 Regensburg",
+      "oeffnung": {
+        "so": "14:00-17:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "aufwaermen",
+        "essen",
+        "kinder",
+        "gratis-spende"
+      ],
+      "text": "Ehrenamtlich geführtes Spendencafé direkt am Schloss: Kaffee und Kuchen, gezahlt wird nach eigenem Ermessen.",
+      "kindertipp": "Ideal, um vor oder nach dem Schlossmarkt kurz aufzutauen.",
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/St._Emmeram_%28Schloss_der_F%C3%BCrstin_Thurn_und_Taxis%29_-_panoramio_%282%29.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:St._Emmeram_%28Schloss_der_F%C3%BCrstin_Thurn_und_Taxis%29_-_panoramio_%282%29.jpg",
+        "urheber": "qwesy qwesy",
+        "lizenz": "CC BY 3.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: St. Emmeram"
+      },
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.015972,12.0931447"
+        }
+      ]
+    },
+    {
+      "id": "cafe-peterstor",
+      "name": "Café am Peterstor (Rough Surface Coffee)",
+      "typ": "cafe",
+      "lat": 49.0152726,
+      "lon": 12.0979813,
+      "adresse": "Am Peterstor 1A, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-18:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "aufwaermen",
+        "essen"
+      ],
+      "text": "Beliebtes Brunch- und Kaffeecafé gleich beim Parkhaus Petersweg. Gut für den Start oder als letzter Stopp vor der Heimfahrt.",
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Am_Peterstor_1a_Regensburg_2013.JPG?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Am_Peterstor_1a_Regensburg_2013.JPG",
+        "urheber": "Johanning",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "Wikimedia Commons"
+      },
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0152726,12.0979813"
+        }
+      ],
+      "telefon": "0941 70407760"
+    },
+    {
+      "id": "fiori",
+      "name": "Fiori – caffè. bar. cucina.",
+      "typ": "cafe",
+      "lat": 49.0190432,
+      "lon": 12.0977915,
+      "adresse": "Domplatz 4, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:00-19:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "aufwaermen",
+        "essen"
+      ],
+      "text": "Italienisches Café direkt am Domplatz, Kuchen und kleine Gerichte.",
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Regensburg_11_Stadtkern_Dom.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:2023_Regensburg_11_Stadtkern_Dom.jpg",
+        "urheber": "Alois Köppl, Gleiritsch",
+        "lizenz": "CC BY 3.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Domplatz"
+      },
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0190432,12.0977915"
+        }
+      ],
+      "telefon": "0941 38105050"
+    },
+    {
+      "id": "la-chapelle",
+      "name": "Café Bistro La Chapelle",
+      "typ": "cafe",
+      "lat": 49.0192594,
+      "lon": 12.0998972,
+      "adresse": "Alter Kornmarkt 1, 93047 Regensburg",
+      "oeffnung": {
+        "so": "09:30-18:00"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "aufwaermen",
+        "essen"
+      ],
+      "text": "Gemütliches Bistro-Café hinter dem Dom mit Crêpes und Quiches.",
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Alte_Kapelle_Regensburg_20151121.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Alte_Kapelle_Regensburg_20151121.jpg",
+        "urheber": "Gomera-b",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "Wikimedia Commons",
+        "umgebung": "Umgebung: Alte Kapelle am Alten Kornmarkt"
+      },
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0192594,12.0998972"
+        }
+      ],
+      "telefon": "0941 50275984"
+    },
+    {
+      "id": "goldenes-kreuz",
+      "name": "Café Goldenes Kreuz",
+      "typ": "cafe",
+      "lat": 49.0199385,
+      "lon": 12.0928059,
+      "adresse": "Haidplatz 7, 93047 Regensburg",
+      "oeffnung": {
+        "so": "prüfen"
+      },
+      "dauer_min": 30,
+      "tags": [
+        "drinnen",
+        "warm",
+        "aufwaermen",
+        "essen",
+        "kinder"
+      ],
+      "text": "Café in der historischen Kaiserherberge am Haidplatz, große Kuchenauswahl.",
+      "hinweis": "Sonntagsöffnung vorher prüfen (keine Zeiten bei Google hinterlegt).",
+      "bild": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Haidplatz_-_Goldenes_Kreuz_-_Regensburg.jpg?width=800",
+        "seite": "https://commons.wikimedia.org/wiki/File:Haidplatz_-_Goldenes_Kreuz_-_Regensburg.jpg",
+        "urheber": "High Contrast",
+        "lizenz": "CC BY 3.0 de",
+        "quelle": "Wikimedia Commons"
+      },
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0199385,12.0928059"
+        }
+      ],
+      "telefon": "0941 57232"
+    },
+    {
+      "id": "jump-o-mania",
+      "name": "Jump-O-Mania Trampolinpark",
+      "typ": "indoor-spielplatz",
+      "lat": 49.0116009,
+      "lon": 12.0602743,
+      "adresse": "Lilienthalstraße 4, 93049 Regensburg",
+      "oeffnung": {
+        "so": "10:00-20:00"
+      },
+      "dauer_min": 90,
+      "tags": [
+        "drinnen",
+        "warm",
+        "aufwaermen",
+        "kinder",
+        "eintritt",
+        "weit",
+        "auto"
+      ],
+      "text": "Trampolinpark im Westen der Stadt. Nur mit dem Auto sinnvoll, als Notfallplan bei Regen oder großer Kälte.",
+      "kindertipp": "Laut Gästen auch für Dreijährige geeignet.",
+      "bild": null,
+      "quellen": [
+        {
+          "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
+          "url": "https://maps.google.com/?q=49.0116009,12.0602743"
+        }
+      ],
+      "telefon": "0941 20827644"
     }
   ],
   "plan": [
@@ -1536,6 +1761,16 @@
         "ziel": "schatzkammer-marstall",
         "etikett": "Kalt",
         "grund": "Drinnen, direkt neben dem Treffpunkt, bis 16 Uhr"
+      },
+      {
+        "ziel": "cafe-peterstor",
+        "etikett": "Aufwärmen",
+        "grund": "Café 2 Min. vom Parkhaus, gut zum Ankommen"
+      },
+      {
+        "ziel": "jump-o-mania",
+        "etikett": "Schlechtwetter",
+        "grund": "Trampolinpark, mit dem Auto ca. 10 Min."
       }
     ],
     "schloss-tut": [
@@ -1553,6 +1788,16 @@
         "ziel": "graeflicher-markt",
         "etikett": "Mehr Markt",
         "grund": "Zweiter Kindermarkt, aber 15 Min. Fußweg"
+      },
+      {
+        "ziel": "emmeram-cafe",
+        "etikett": "Aufwärmen",
+        "grund": "Spendencafé direkt am Schloss, 14–17 Uhr"
+      },
+      {
+        "ziel": "cafe-peterstor",
+        "etikett": "Aufwärmen",
+        "grund": "Café 5 Min. entfernt Richtung Parkhaus"
       }
     ],
     "dom": [
@@ -1575,6 +1820,16 @@
         "ziel": "rinaldi",
         "etikett": "Aufwärmen",
         "grund": "Café hinter dem Dom, bis 16 Uhr"
+      },
+      {
+        "ziel": "fiori",
+        "etikett": "Aufwärmen",
+        "grund": "Café direkt am Domplatz"
+      },
+      {
+        "ziel": "la-chapelle",
+        "etikett": "Aufwärmen",
+        "grund": "Bistro-Café hinter dem Dom, bis 18 Uhr"
       }
     ],
     "porta-praetoria": [
@@ -1592,6 +1847,11 @@
         "ziel": "dackelmuseum",
         "etikett": "Kinder",
         "grund": "Lustiges kleines Museum, Öffnung prüfen"
+      },
+      {
+        "ziel": "la-chapelle",
+        "etikett": "Aufwärmen",
+        "grund": "2 Min. entfernt am Alten Kornmarkt"
       }
     ],
     "steinerne-bruecke": [
@@ -1643,6 +1903,16 @@
         "ziel": "christkindlmarkt",
         "etikett": "Kalt",
         "grund": "Direkt weiter Richtung Essen"
+      },
+      {
+        "ziel": "goldenes-kreuz",
+        "etikett": "Aufwärmen",
+        "grund": "Café direkt am Platz, Öffnung prüfen"
+      },
+      {
+        "ziel": "anna",
+        "etikett": "Aufwärmen",
+        "grund": "Bäckerei-Café 2 Min. Richtung Neupfarrplatz"
       }
     ],
     "christkindlmarkt": [
@@ -1655,6 +1925,11 @@
         "ziel": "hacker-pschorr",
         "etikett": "Kalt",
         "grund": "Früher ins Warme, Restaurant direkt am Platz"
+      },
+      {
+        "ziel": "kaffeehaus",
+        "etikett": "Aufwärmen",
+        "grund": "Café 3 Min. entfernt, bis 24 Uhr"
       }
     ],
     "hacker-pschorr": [
