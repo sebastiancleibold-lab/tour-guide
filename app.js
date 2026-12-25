@@ -655,7 +655,7 @@ function fitAll() {
   map.fitBounds(pts, { padding: [40, 40], maxZoom: 17 });
 }
 /* ---------- Fokus-Karte: eine Station mit ihren Alternativen ---------- */
-let mapFocus = null, focusBack = null;
+let mapFocus = null, focusBack = null, focusStack = [];
 function wmin(a, b) { needRoute(a, b); const r = cachedRoute(a, b); return r ? Math.max(1, Math.round(r.d / (tour.tour.tempo_m_pro_min || 60))) : walkMin(dist(a, b)); }
 function focusSet(rows) {
   const id = mapFocus;
@@ -730,7 +730,7 @@ function renderFocusCard(rows, f) {
   const d = $('#mc-det'); if (d) d.onclick = () => openDetail(id);
   const sw = $('#mc-swap'); if (sw) sw.onclick = () => {
     if (f.park) { chooseStart(st.id); selId = null; }
-    else { replaceStation(mapFocus, st.id); closeDetail(); mapFocus = st.id; focusBack = st.id; selId = null; }
+    else { replaceStation(mapFocus, st.id); closeDetail(); mapFocus = st.id; focusBack = st.id; focusStack = []; selId = null; }
     fitted = false; renderMap(schedule());
   };
 }
@@ -842,7 +842,21 @@ function place(dx, anim, side) { // dx: Fingerweg; side: von welcher Seite die a
   if (view === 'route') { R.style.transform = 'translateX(' + dx + 'px)'; M.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
   else { M.style.transform = 'translateX(' + dx + 'px)'; R.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
 }
-function openFocus(id) { const back = id; closeDetail(); mapFocus = id; selId = null; setView('map', null, true); focusBack = back; }
+// Alternative (nicht im Plan): Karte auf die Station fokussieren, zu der sie Alternative ist, und sie dort auswählen
+function focusParent(id, rows) {
+  if (id === 'start' || rows.some(r => r.id === id)) return null;
+  if (S[id] && S[id].typ === 'parken' || id === '__start0') return 'start';
+  const up = detStack.length ? detStack[detStack.length - 1].id : null;
+  if (up && rows.some(r => r.id === up) && altsFor(S[up], rows).some(w => w.ziel === id)) return up;
+  const r = rows.find(r => altsFor(r.st, rows).some(w => w.ziel === id));
+  return r ? r.id : null;
+}
+function openFocus(id) {
+  const par = focusParent(id, schedule());
+  const stack = detStack.slice();
+  closeDetail(); mapFocus = par || id; setView('map', null, true); selId = par && (par !== 'start' || parkOpts().some(o => o.id === id)) ? id : null; focusBack = id; focusStack = stack;
+  if (par) renderMap(schedule());
+}
 function setView(v, focusId, keepFocus) {
   const prev = view; view = v; closeDetail();
   if (!keepFocus) { mapFocus = null; focusBack = null; }
@@ -868,7 +882,7 @@ function setView(v, focusId, keepFocus) {
 $('#b-switch').onclick = () => {
   closeSwipe();
   if (view === 'route') { if (openId) openFocus(openId); else setView('map'); return; }
-  const back = focusBack; setView('route'); if (back && (back === 'start' || S[back])) openDetail(back);
+  const back = focusBack; setView('route'); if (back && (back === 'start' || S[back])) { const st = focusStack; openDetail(back); detStack = st; }
 };
 $('#b-gear').onclick = openSet;
 function tick() { $('#clock').textContent = hm(new Date()); }
