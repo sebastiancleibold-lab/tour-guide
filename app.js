@@ -279,9 +279,17 @@ function renderLight() {
 }
 function seqNo(id) { const k = [...prog.done, ...prog.order.filter(x => x !== 'start')].indexOf(id); return k < 0 ? 0 : k + 1; }
 function isPark() { return S.start.typ === 'parken' || /park|garage/i.test(S.start.name || ''); }
+// Getauschte Station erbt die Alternativen ihres Platzes; der ursprünglich geplante Ort bleibt als Alternative
+function slotWeiter(st) {
+  const o = prog.slot && prog.slot[st.id];
+  if (!o || !S[o] || o === st.id) return st.weiter || [];
+  const m = new Map();
+  [{ ziel: o, etikett: 'ursprünglich geplant' }, ...(st.weiter || []), ...(S[o].weiter || [])].forEach(w => { if (!m.has(w.ziel)) m.set(w.ziel, w); });
+  return [...m.values()];
+}
 function altsFor(st, rows) {
   const inOrder = new Set(rows.map(r => r.id));
-  return (st.weiter || []).filter(w => S[w.ziel] && w.ziel !== 'start' && w.ziel !== st.id && !prog.done.includes(w.ziel) && !inOrder.has(w.ziel));
+  return slotWeiter(st).filter(w => S[w.ziel] && w.ziel !== 'start' && w.ziel !== st.id && !prog.done.includes(w.ziel) && !inOrder.has(w.ziel));
 }
 function shortName(st) { return st.kurz || st.name; }
 function photoHero(st) {
@@ -530,6 +538,7 @@ function replaceStation(x, y) {
   prog.order.splice(prog.order.indexOf(x), 1, y);
   prog.skipped = prog.skipped.filter(id => id !== y);
   if (!S[x].nur_alternative && !prog.skipped.includes(x)) prog.skipped.push(x);
+  prog.slot = prog.slot || {}; const o = prog.slot[x] || x; delete prog.slot[x]; if (o !== y) prog.slot[y] = o; else delete prog.slot[y];
   if (prog.here && prog.here.id === x) prog.here = null;
   save(); openId = y; render();
   toast(S[y].name + ' statt ' + S[x].name);
@@ -556,7 +565,7 @@ function filterBox(st, r) {
   const t0 = isTourDay() ? new Date() : r.arr;
   const prev = lastDoneId();
   const planAlt = new Map();
-  [...(st.weiter || []), ...((prev && S[prev].weiter) || [])].forEach(w => { if (!planAlt.has(w.ziel)) planAlt.set(w.ziel, w); });
+  [...slotWeiter(st), ...((prev && slotWeiter(S[prev])) || [])].forEach(w => { if (!planAlt.has(w.ziel)) planAlt.set(w.ziel, w); });
   let shut = 0;
   const cands = tour.stationen.filter(o => !prog.done.includes(o.id) && o.typ !== 'parken' && o.id !== st.id).map(o => {
     const tags = o.tags || [];
@@ -655,7 +664,7 @@ function fitAll() {
   map.fitBounds(pts, { padding: [40, 40], maxZoom: 17 });
 }
 /* ---------- Fokus-Karte: eine Station mit ihren Alternativen ---------- */
-let mapFocus = null, focusBack = null;
+let mapFocus = null, focusBack = null, focusStack = [];
 function wmin(a, b) { needRoute(a, b); const r = cachedRoute(a, b); return r ? Math.max(1, Math.round(r.d / (tour.tour.tempo_m_pro_min || 60))) : walkMin(dist(a, b)); }
 function focusSet(rows) {
   const id = mapFocus;
@@ -666,7 +675,7 @@ function focusSet(rows) {
   const F = S[id]; const k = rows.findIndex(r => r.id === id);
   const origin = k === 0 ? (me && isTourDay() && dist(me, F) < 3000 ? me : lastPos()) : k > 0 ? rows[k - 1].st : null;
   const next = k >= 0 && rows[k + 1] ? rows[k + 1].st : null;
-  const alts = (k >= 0 ? altsFor(F, rows) : (F.weiter || []).filter(w => S[w.ziel] && w.ziel !== 'start')).map(w => ({ o: S[w.ziel], w }));
+  const alts = (k >= 0 ? altsFor(F, rows) : slotWeiter(F).filter(w => S[w.ziel] && w.ziel !== 'start')).map(w => ({ o: S[w.ziel], w }));
   return { F, origin, next, alts, k };
 }
 function renderFocus(rows) {
@@ -730,7 +739,7 @@ function renderFocusCard(rows, f) {
   const d = $('#mc-det'); if (d) d.onclick = () => openDetail(id);
   const sw = $('#mc-swap'); if (sw) sw.onclick = () => {
     if (f.park) { chooseStart(st.id); selId = null; }
-    else { replaceStation(mapFocus, st.id); closeDetail(); mapFocus = st.id; focusBack = st.id; selId = null; }
+    else { replaceStation(mapFocus, st.id); closeDetail(); mapFocus = st.id; focusBack = st.id; focusStack = []; selId = null; }
     fitted = false; renderMap(schedule());
   };
 }
@@ -842,7 +851,21 @@ function place(dx, anim, side) { // dx: Fingerweg; side: von welcher Seite die a
   if (view === 'route') { R.style.transform = 'translateX(' + dx + 'px)'; M.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
   else { M.style.transform = 'translateX(' + dx + 'px)'; R.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
 }
-function openFocus(id) { const back = id; closeDetail(); mapFocus = id; selId = null; setView('map', null, true); focusBack = back; }
+// Alternative (nicht im Plan): Karte auf die Station fokussieren, zu der sie Alternative ist, und sie dort auswählen
+function focusParent(id, rows) {
+  if (id === 'start' || rows.some(r => r.id === id)) return null;
+  if (S[id] && S[id].typ === 'parken' || id === '__start0') return 'start';
+  const up = detStack.length ? detStack[detStack.length - 1].id : null;
+  if (up && rows.some(r => r.id === up) && altsFor(S[up], rows).some(w => w.ziel === id)) return up;
+  const r = rows.find(r => altsFor(r.st, rows).some(w => w.ziel === id));
+  return r ? r.id : null;
+}
+function openFocus(id) {
+  const par = focusParent(id, schedule());
+  const stack = detStack.slice();
+  closeDetail(); mapFocus = par || id; setView('map', null, true); selId = par && (par !== 'start' || parkOpts().some(o => o.id === id)) ? id : null; focusBack = id; focusStack = stack;
+  if (par) renderMap(schedule());
+}
 function setView(v, focusId, keepFocus) {
   const prev = view; view = v; closeDetail();
   if (!keepFocus) { mapFocus = null; focusBack = null; }
@@ -868,7 +891,7 @@ function setView(v, focusId, keepFocus) {
 $('#b-switch').onclick = () => {
   closeSwipe();
   if (view === 'route') { if (openId) openFocus(openId); else setView('map'); return; }
-  const back = focusBack; setView('route'); if (back && (back === 'start' || S[back])) openDetail(back);
+  const back = focusBack; setView('route'); if (back && (back === 'start' || S[back])) { const st = focusStack; openDetail(back); detStack = st; }
 };
 $('#b-gear').onclick = openSet;
 function tick() { $('#clock').textContent = hm(new Date()); }
