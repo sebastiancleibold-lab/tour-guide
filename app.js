@@ -515,8 +515,22 @@ function renderDetail(rows) {
   if (r && r.zu) h += '<div class="note bad">⚠︎ ' + esc(r.zu) + '</div>';
   if (st.kindertipp) h += '<div class="note kid">👧 ' + esc(st.kindertipp) + '</div>';
   if (st.hinweis) h += '<div class="note">ℹ️ ' + esc(st.hinweis) + '</div>';
-  h += '<div class="btnrow"><a class="btn primary" href="' + gmaps(st) + '" target="_blank" rel="noopener">🧭 Hinlaufen</a><button class="btn fwd" id="b-share" aria-label="Per WhatsApp schicken"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7"/></svg></button></div>';
-  h += '<div class="btnrow">' + (cur ? '<button class="btn ok" id="b-done">✓ Erledigt</button>' : done ? '<button class="btn" id="b-undo">Doch noch nicht erledigt</button>' : prog.skipped.includes(st.id) ? '<button class="btn" id="b-restore">Wieder einplanen</button>' : '<button class="btn" id="b-first">Als Nächstes</button>') + '<button class="btn" id="b-onmap">Auf der Karte</button></div>';
+  const ico = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 24) + '" height="' + (w || 24) + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const I = {
+    gmap: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>',
+    fwd: ico('<path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7"/>'),
+    first: ico('<path d="M5 4h14"/><path d="M12 20V9"/><path d="M7 13l5-5 5 5"/>'),
+    done: ico('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+    undo: ico('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
+    restore: ico('<path d="M12 5v14M5 12h14"/>'),
+    map: ico('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>')
+  };
+  const st3 = cur ? ['b-done', 'Erledigt', I.done, ' ok'] : done ? ['b-undo', 'Doch noch nicht erledigt', I.undo, ''] : prog.skipped.includes(st.id) ? ['b-restore', 'Wieder einplanen', I.restore, ''] : ['b-first', 'Als Nächstes', I.first, ''];
+  h += '<div class="btnrow icons">' +
+    '<a class="btn ic" href="' + gmaps(st) + '" target="_blank" rel="noopener" aria-label="In Google Maps hinlaufen" title="In Google Maps hinlaufen">' + I.gmap + '</a>' +
+    '<button class="btn ic" id="b-share" aria-label="Per WhatsApp schicken" title="Per WhatsApp schicken">' + I.fwd + '</button>' +
+    '<button class="btn ic' + st3[3] + '" id="' + st3[0] + '" aria-label="' + st3[1] + '" title="' + st3[1] + '">' + st3[2] + '</button>' +
+    '<button class="btn ic" id="b-onmap" aria-label="Auf der Karte" title="Auf der Karte">' + I.map + '</button></div>';
   const alts = r ? altsFor(st, rows) : [];
   if (alts.length) h += '<div class="al"><div class="lab">STATTDESSEN</div>' + alts.map(w => { const o = S[w.ziel]; return '<div class="alt">' + thumb(o) + '<button class="tx" data-det="' + esc(o.id) + '"><span class="n full">' + esc(o.name) + '</span></button><button class="tausch" data-instead="' + esc(o.id) + '" aria-label="Tauschen" title="Tauschen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button></div>'; }).join('') + '</div>';
   const fk = []; if (st.adresse) fk.push(['Adresse', esc(st.adresse)]); if (st.oeffnung) fk.push(['Öffnungszeiten', esc(st.oeffnung)]); if (st.kosten) fk.push(['Kosten', esc(st.kosten)]);
