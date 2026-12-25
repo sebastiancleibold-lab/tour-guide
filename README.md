@@ -35,7 +35,9 @@ Reihenfolge der Stationen in der Datei = geplante Route. Wählt man eine Alterna
 
 ## Bedienung (ab Version 8)
 
-- Leiste unten: **Route** (Stationsliste), **Karte** (Vollbild mit Fußwegen und Nummern), **Einstellungen** (Touren laden, teilen, zurücksetzen).
+- Oben **Route | Karte**: zur Seite wischen oder antippen. Auf der Karte wischt man vom Bildschirmrand zurück, in der Mitte verschiebt man die Karte.
+- Zahnrad oben rechts: Touren laden und teilen, dunkle Ansicht, zurücksetzen.
+- Treffen mit anderen (Fixpunkte mit „Treffen“ im Text) zeigt die App nur, wenn in der Tour `"treffen_anzeigen": true` steht.
 - Station antippen: Detailseite mit Foto, Hinlaufen, WhatsApp und Alternativen zum Tauschen.
 - Station gedrückt halten und schieben: Reihenfolge ändern.
 - Fußwege kommen vom OSM-Fußgänger-Routing (routing.openstreetmap.de, FOSSGIS) und werden auf dem Gerät gespeichert. Ohne Netz zeigt die Karte gestrichelte Luftlinien.

@@ -7,7 +7,7 @@
     "stadt": "Regensburg",
     "datum": "2026-12-20",
     "wochentag": "so",
-    "personen": "Familie mit zwei kleinen Kindern, später der Bruder",
+    "personen": "Familie mit zwei kleinen Kindern",
     "wetter": "1–3 °C, bewölkt, nachmittags ca. 40 % Risiko für Nieselregen, Sonnenuntergang ca. 16:20",
     "gehtempo_kmh": 3.0,
     "umweg_faktor": 1.3,
@@ -18,12 +18,7 @@
       ],
       "zoom": 16
     },
-    "id": "regensburg-2026-12-20",
-    "kontakt": {
-      "name": "Bruder",
-      "telefon": "",
-      "text": "Hallo! Treffpunkt: Eingang zum Weihnachtsmarkt im Schloss Thurn und Taxis (Emmeramsplatz 5)."
-    }
+    "id": "regensburg-2026-12-20"
   },
   "filter": [
     {
@@ -214,7 +209,7 @@
         "drinnen",
         "toilette"
       ],
-      "text": "Ankunft des Bruders um 14:40. Zum Schloss sind es ca. 10 Minuten zu Fuß.",
+      "text": "Zum Schloss sind es ca. 10 Minuten zu Fuß.",
       "quellen": [
         {
           "titel": "Google Maps (Öffnungszeiten, Koordinaten)",
@@ -1711,9 +1706,7 @@
     },
     {
       "ort": "schloss-tut",
-      "an": "14:20",
-      "fix": "14:50",
-      "fix_text": "Treffen mit dem Bruder am Eingang"
+      "an": "14:20"
     },
     {
       "ort": "dom",
@@ -1760,7 +1753,7 @@
       {
         "ziel": "schatzkammer-marstall",
         "etikett": "Kalt",
-        "grund": "Drinnen, direkt neben dem Treffpunkt, bis 16 Uhr"
+        "grund": "Drinnen, direkt am Schloss, bis 16 Uhr"
       },
       {
         "ziel": "cafe-peterstor",
