@@ -515,7 +515,7 @@ function renderDetail(rows) {
   if (r && r.zu) h += '<div class="note bad">⚠︎ ' + esc(r.zu) + '</div>';
   if (st.kindertipp) h += '<div class="note kid">👧 ' + esc(st.kindertipp) + '</div>';
   if (st.hinweis) h += '<div class="note">ℹ️ ' + esc(st.hinweis) + '</div>';
-  h += '<div class="btnrow"><a class="btn primary" href="' + gmaps(st) + '" target="_blank" rel="noopener">🧭 Hinlaufen</a><button class="btn wa" id="b-share">💬 WhatsApp</button></div>';
+  h += '<div class="btnrow"><a class="btn primary" href="' + gmaps(st) + '" target="_blank" rel="noopener">🧭 Hinlaufen</a><button class="btn fwd" id="b-share" aria-label="Per WhatsApp schicken"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7"/></svg></button></div>';
   h += '<div class="btnrow">' + (cur ? '<button class="btn ok" id="b-done">✓ Erledigt</button>' : done ? '<button class="btn" id="b-undo">Doch noch nicht erledigt</button>' : prog.skipped.includes(st.id) ? '<button class="btn" id="b-restore">Wieder einplanen</button>' : '<button class="btn" id="b-first">Als Nächstes</button>') + '<button class="btn" id="b-onmap">Auf der Karte</button></div>';
   const alts = r ? altsFor(st, rows) : [];
   if (alts.length) h += '<div class="al"><div class="lab">STATTDESSEN</div>' + alts.map(w => { const o = S[w.ziel]; return '<div class="alt">' + thumb(o) + '<button class="tx" data-det="' + esc(o.id) + '"><span class="n full">' + esc(o.name) + '</span></button><button class="tausch" data-instead="' + esc(o.id) + '" aria-label="Tauschen" title="Tauschen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button></div>'; }).join('') + '</div>';
@@ -557,7 +557,11 @@ function shareStation(st) {
   const r = schedule().find(x => x.id === st.id);
   let txt = (r && r.here ? 'Wir sind gerade hier: ' : r ? 'Wir sind ca. ' + hm(r.arr) + ' hier: ' : 'Hier: ') + st.name + (st.adresse ? ', ' + st.adresse : '') + '\nhttps://maps.google.com/?q=' + st.lat + ',' + st.lon;
   if (me && isTourDay()) txt += '\nUnser Standort gerade: https://maps.google.com/?q=' + me.lat.toFixed(5) + ',' + me.lon.toFixed(5);
-  location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+  // direkt die WhatsApp-App öffnen; falls sie nicht reagiert, über wa.me
+  const t = encodeURIComponent(txt);
+  let gone = false; const h = () => { gone = true; }; document.addEventListener('visibilitychange', h, { once: true });
+  location.href = 'whatsapp://send?text=' + t;
+  setTimeout(() => { document.removeEventListener('visibilitychange', h); if (!gone && !document.hidden) location.href = 'https://wa.me/?text=' + t; }, 1200);
 }
 /* ---------- Spontan: Vorschläge nach Bedürfnis oder Art ---------- */
 let activeFilter = null, suggestions = [], sugLayer = null;

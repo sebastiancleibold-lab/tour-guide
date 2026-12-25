@@ -80,6 +80,7 @@ a { color: inherit; }
 .btn { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 10px 12px; border-radius: 14px; font-weight: 700; font-size: 14.5px; text-decoration: none; background: var(--card); border: 1px solid var(--line); text-align: center; }
 .btn.primary { background: var(--acc); color: #fff; border-color: var(--acc); }
 .btn.wa { background: var(--wa); color: #fff; border-color: var(--wa); }
+.btn.fwd { flex: 0 0 52px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--acc); }
 .btn.ok { background: var(--fg); color: #fff; border-color: var(--fg); }
 .btn.small { flex: 0 0 auto; min-height: 34px; padding: 6px 12px; font-size: 13.5px; }
 
