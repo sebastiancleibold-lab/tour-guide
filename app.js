@@ -30,8 +30,9 @@ function dist(a, b) { // Meter
 }
 function fmtDist(m) { return m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km'; }
 function walkMin(m) { return Math.max(1, Math.round(m * (tour.tour.umweg_faktor || 1.25) / (tour.tour.tempo_m_pro_min || 60))); } // Umweg-Faktor Straße
-function atTime(hhmm) { const [h, m] = String(hhmm).split(':').map(Number); const d = new Date(tour.tour.datum + 'T00:00:00'); d.setHours(h, m, 0, 0); return d; }
-function isTourDay() { const d = new Date(); const s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return s === tour.tour.datum; }
+let fromNow = !!LS.get('tg:jetzt', false); // „Ab jetzt rechnen“: Zeiten heute ab der aktuellen Uhrzeit, egal welcher Tag
+function atTime(hhmm) { const [h, m] = String(hhmm).split(':').map(Number); const d = fromNow ? new Date() : new Date(tour.tour.datum + 'T00:00:00'); d.setHours(h, m, 0, 0); return d; }
+function isTourDay() { if (fromNow) return true; const d = new Date(); const s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return s === tour.tour.datum; }
 function fixFor(id) { return (tour.fixpunkte || []).find(f => f.station === id); }
 function gmaps(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lon + '&travelmode=walking'; }
 function gdrive(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(st.adresse || (st.lat + ',' + st.lon)) + '&travelmode=driving'; }
@@ -128,19 +129,34 @@ async function openTour(id) {
   const errs = validate(t);
   if (errs.length) { toast('Tour fehlerhaft: ' + errs[0]); return false; }
   tour = t; tour.tour.id = tourId(t);
-  S = { start: Object.assign({}, tour.tour.start, { id: 'start', nur_alternative: true, dauer_min: 0, weiter: [] }) };
+  S = {};
   tour.stationen.forEach(st => S[st.id] = st);
+  applyStart(null);
   prog = LS.get('tg:prog:' + tour.tour.id, null);
   if (!prog || !Array.isArray(prog.order)) prog = { done: [], skipped: [], order: planIds() };
   // neue Stationen aus einer aktualisierten Datei ergänzen, verschwundene entfernen
   prog.order = prog.order.filter(id => S[id]);
   prog.done = prog.done.filter(id => S[id]); prog.skipped = prog.skipped.filter(id => S[id]);
   planIds().forEach(id => { if (!prog.order.includes(id) && !prog.done.includes(id) && !prog.skipped.includes(id)) prog.order.push(id); });
+  applyStart(prog.startId);
   LS.set('tg:last', tour.tour.id);
   fitted = false;
   const u = new URL(location.href); u.searchParams.set('tour', tour.tour.id); history.replaceState(null, '', u);
   render();
   return true;
+}
+// Start bzw. Parkplatz: der aus der Tour-Datei oder ein anderer Parkplatz aus der Datei
+function applyStart(altId) {
+  const alt = altId && S[altId];
+  const pick = alt ? { name: alt.name, adresse: alt.adresse, lat: alt.lat, lon: alt.lon, telefon: alt.telefon, text: alt.text, bild: alt.bild, quellen: alt.quellen, oeffnung: alt.oeffnung, typ: 'parken', icon: alt.icon } : {};
+  S.start = Object.assign({}, tour.tour.start, pick, { id: 'start', nur_alternative: true, dauer_min: 0, weiter: [] });
+}
+function parkOpts() { const l = tour.stationen.filter(o => o.typ === 'parken' && dist(o, S.start) > 30 && dist(o, tour.tour.start) > 30); if (prog.startId) l.unshift(Object.assign({}, tour.tour.start, { id: '__start0', typ: 'parken', icon: TYP_ICON.parken })); return l; }
+function chooseStart(id) {
+  const base = tour.tour.start;
+  prog.startId = id && S[id] && dist(S[id], base) > 30 ? id : null;
+  applyStart(prog.startId); save(); renderLight();
+  toast('Parken: ' + S.start.name);
 }
 function planIds() { return tour.stationen.filter(s => !s.nur_alternative).map(s => s.id); }
 function save() { LS.set('tg:prog:' + tour.tour.id, prog); }
@@ -288,6 +304,7 @@ function headChips(rows) {
   if (f) h += '<div class="hc ' + (f.state || '') + '">' + esc(f.fix.text.replace(/ reserviert$/, '')) + ' ' + esc(f.fix.zeit) + ' <b>' + (f.state === 'bad' ? 'ca. ' + f.diff + ' Min zu spät' : f.state === 'warn' ? 'knapp' : '✓ im Plan') + '</b></div>';
   h += '<div class="hc">noch <b>' + rows.length + ' Station' + (rows.length === 1 ? '' : 'en') + '</b></div>';
   if (!live) h += '<div class="hc">Vorschau ab <b>' + esc(tour.tour.start.zeit) + '</b></div>';
+  else if (fromNow) h += '<div class="hc">gerechnet <b>ab jetzt</b></div>';
   return '<div class="hchips">' + h + '</div>';
 }
 function subLine(r, cur) {
@@ -456,6 +473,14 @@ function renderDetail(rows) {
     h += '<div class="btnrow"><a class="btn primary" href="' + gdrive(st) + '" target="_blank" rel="noopener">🚗 Google Maps</a><a class="btn" href="' + adrive(st) + '" target="_blank" rel="noopener">Apple Karten</a></div>';
     if (st.telefon) h += '<p class="hint">Telefon: <a href="tel:' + esc(String(st.telefon).replace(/[^\d+]/g, '')) + '">' + esc(st.telefon) + '</a></p>';
     if (!prog.started) h += '<div class="btnrow"><button class="btn ok" id="b-arrived">✓ Angekommen' + (isPark() ? ', geparkt' : '') + '</button></div>';
+    const po = parkOpts(), first = rows[0] ? rows[0].st : null;
+    if (po.length) h += '<div class="al"><div class="lab">ANDERE PARKMÖGLICHKEITEN</div>' + po.map(o => {
+      const wm = first ? (cachedRoute(o, first) ? Math.max(1, Math.round(cachedRoute(o, first).d / (tour.tour.tempo_m_pro_min || 60))) : walkMin(dist(o, first))) : null;
+      if (first) needRoute(o, first);
+      const back = dist(o, tour.tour.start) < 30;
+      return '<div class="alt pk">' + thumb(o) + '<span class="tx"><span class="n">' + esc(o.name) + (back ? ' <span class="plan">geplant</span>' : '') + '</span><span class="m">' + esc([o.adresse, wm != null ? wm + ' Min zu Fuß zu ' + shortName(first) : ''].filter(Boolean).join(' · ')) + '</span>' + (o.text ? '<span class="m wrap">' + esc(o.text) + '</span>' : '') +
+        '<span class="pkb"><a class="btn small" href="' + gdrive(o) + '" target="_blank" rel="noopener">🚗 Google</a><a class="btn small" href="' + adrive(o) + '" target="_blank" rel="noopener">Apple</a></span></span><button class="tausch" data-park="' + esc(o.id) + '">Hier parken</button></div>';
+    }).join('') + '</div>';
     el.innerHTML = h + '</div>'; bindDetail(st); return;
   }
   h += '<small>' + (r ? 'STATION ' + seqNo(st.id) + ' · ' + (r.here ? 'JETZT' : hm(r.arr)) : done ? 'ERLEDIGT' : prog.skipped.includes(st.id) ? 'ÜBERSPRUNGEN' : 'NICHT IM PLAN') + (TYP_LABEL[st.typ] ? ' · ' + esc(TYP_LABEL[st.typ].toUpperCase()) : '') + '</small><h2>' + esc(st.name) + '</h2>';
@@ -490,6 +515,7 @@ function bindDetail(st) {
   on('b-copyadr', async () => { try { await navigator.clipboard.writeText(st.adresse); toast('Adresse kopiert'); } catch (e) { toast(st.adresse); } });
   on('b-arrived', () => { prog.started = true; save(); closeDetail(); renderLight(); });
   el.querySelectorAll('[data-det]').forEach(b => b.onclick = () => openDetail(b.dataset.det));
+  el.querySelectorAll('[data-park]').forEach(b => b.onclick = () => chooseStart(b.dataset.park));
   el.querySelectorAll('[data-instead]').forEach(b => b.onclick = () => replaceStation(st.id, b.dataset.instead));
 }
 function replaceStation(x, y) {
@@ -563,6 +589,7 @@ function renderSet() {
   h += '<button class="gi" id="b-sharetour"><span class="tx"><span class="n">Tour-Datei teilen</span></span><span class="chev">›</span></button></div>';
   if (tour.tour && Array.isArray(tour.tour.hinweise) && tour.tour.hinweise.length) h += '<div class="lab">Hinweise zur Tour</div><div class="grp"><ul class="src">' + tour.tour.hinweise.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
   h += '<div class="lab">Darstellung</div><div class="grp"><button class="gi" id="b-dark"><span class="tx"><span class="n">Dunkle Ansicht</span></span><span class="tg' + (dark ? ' on' : '') + '"></span></button></div>';
+  h += '<div class="lab">Zeiten</div><div class="grp"><button class="gi" id="b-now"><span class="tx"><span class="n">Ab jetzt rechnen</span><span class="m wrap">Zeiten gehen von der aktuellen Uhrzeit aus, auch wenn heute nicht der Tourtag (' + esc(new Date(tour.tour.datum + 'T12:00').toLocaleDateString('de-DE')) + ') ist.</span></span><span class="tg' + (fromNow ? ' on' : '') + '"></span></button></div>';
   h += '<div class="lab">Fortschritt</div><div class="grp"><button class="gi red" id="b-reset">Tour zurücksetzen</button></div>';
   h += '<p class="hint center">Fußwege: © OpenStreetMap-Mitwirkende, Routing FOSSGIS</p>';
   el.innerHTML = h;
@@ -574,6 +601,7 @@ function renderSet() {
   });
   $('#b-setclose').onclick = closeSet;
   $('#b-dark').onclick = () => { setDark(!dark); renderSet(); };
+  $('#b-now').onclick = () => { fromNow = !fromNow; LS.set('tg:jetzt', fromNow); renderSet(); renderLight(); };
   $('#b-up').onclick = () => { upOpen = !upOpen; renderSet(); };
   if (upOpen) {
     $('#f-up').onchange = async e => { const f = e.target.files[0]; if (f) importText(await f.text()); e.target.value = ''; };
@@ -748,6 +776,8 @@ function setView(v, focusId) {
 }
 $('#b-switch').onclick = () => { closeSwipe(); setView(view === 'route' ? 'map' : 'route'); };
 $('#b-gear').onclick = openSet;
+function tick() { $('#clock').textContent = hm(new Date()); }
+tick(); setInterval(tick, 10000);
 setInterval(() => { if (tour && document.visibilityState === 'visible' && !document.querySelector('#rl.dragging')) renderLight(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tour) renderLight(); });
 
