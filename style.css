@@ -181,3 +181,7 @@ body.dark .chip.on { color: #14181f; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--tab) + 14px); transform: translateX(-50%); background: #1f2937; color: #fff; padding: 10px 16px; border-radius: 12px; z-index: 50; font-size: 14.5px; max-width: 90vw; text-align: center; }
 .hd .wx { font-size: 13px; color: var(--mut); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.det #b-gear { display: none; }
+.alt.pk { align-items: flex-start; }
+.tx .m.wrap { white-space: normal; margin-top: 3px; }
+.pkb { display: flex; gap: 6px; margin-top: 6px; }
+.pkb .btn { min-height: 30px; padding: 4px 10px; font-size: 12.5px; flex: 0 0 auto; }
