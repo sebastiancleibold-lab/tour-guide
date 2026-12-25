@@ -326,7 +326,7 @@ function subLine(r, cur) {
   if (r.zu) return '<span class="warn">⚠︎ ' + esc(r.zu) + '</span>';
   if (cur) return '<span class="now">' + (r.here ? 'Ihr seid hier · bis ca. ' + hm(r.end) : 'Jetzt · ' + r.walk + ' Min zu Fuß') + '</span>';
   if (r.fix) return '<span class="fx ' + r.state + '">' + esc(r.fix.zeit + ' ' + r.fix.text) + (r.state === 'bad' ? ' · ' + r.diff + ' Min zu spät' : '') + '</span>';
-  return esc((st.icon || '') + ' ' + (TYP_LABEL[st.typ] || '') + (st.dauer_min ? ' · ' + st.dauer_min + ' Min' : ''));
+  return esc((TYP_LABEL[st.typ] || '') + (st.dauer_min ? ' · ' + st.dauer_min + ' Min' : ''));
 }
 function renderRoute(rows) {
   const el = $('#v-route'); const sc = el.scrollTop;
@@ -334,10 +334,10 @@ function renderRoute(rows) {
   let h = '<div class="hd"><small>' + esc(d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' })) + '</small><h1>' + esc(tour.tour.titel) + '</h1>' + (tour.tour.wetter ? '<div class="wx">' + esc(tour.tour.wetter) + '</div>' : '') + '</div>' + headChips(rows);
   h += '<ol class="rl" id="rl">';
   const s0 = S.start;
-  h += '<li class="r start' + (prog.started || prog.done.length ? ' done' : '') + '" data-id="start"><div class="rc"><span class="nb">' + (isPark() ? 'P' : '▶') + '</span><span class="tx"><span class="n">' + esc(isPark() ? 'Parken: ' + s0.name : s0.name) + '</span><span class="m">' + esc(s0.adresse || 'Start') + '</span></span><span class="t">' + esc(tour.tour.start.zeit) + '</span></div></li>';
+  h += '<li class="r start' + (prog.started || prog.done.length ? ' done' : '') + '" data-id="start"><div class="rc"><span class="nb">' + (isPark() ? 'P' : '▶') + '</span><span class="tx"><span class="n">' + esc(isPark() ? 'Parken: ' + s0.name : s0.name) + '</span><span class="m">' + rubIco('parken', true) + esc(s0.adresse || 'Start') + '</span></span><span class="t">' + esc(tour.tour.start.zeit) + '</span></div></li>';
   prog.done.forEach(id => { h += '<li class="r done" data-id="' + esc(id) + '"><div class="rc"><span class="nb">✓</span><span class="tx"><span class="n">' + esc(shortName(S[id])) + '</span><span class="m">erledigt</span></span><span class="t"></span></div></li>'; });
   rows.forEach((r, i) => {
-    h += '<li class="r drag' + (i === 0 ? ' cur' : '') + '" data-id="' + esc(r.id) + '"><button class="del" data-del="' + esc(r.id) + '">Löschen</button><div class="rc"><span class="nb">' + seqNo(r.id) + '</span><span class="tx"><span class="n">' + esc(shortName(r.st)) + '</span><span class="m">' + subLine(r, i === 0) + '</span></span><span class="t">' + (r.here ? 'jetzt' : hm(r.arr)) + '</span></div></li>';
+    h += '<li class="r drag' + (i === 0 ? ' cur' : '') + '" data-id="' + esc(r.id) + '"><button class="del" data-del="' + esc(r.id) + '">Löschen</button><div class="rc"><span class="nb">' + seqNo(r.id) + '</span><span class="tx"><span class="n">' + esc(shortName(r.st)) + '</span><span class="m">' + rubIco(r.st.typ) + subLine(r, i === 0) + '</span></span><span class="t">' + (r.here ? 'jetzt' : hm(r.arr)) + '</span></div></li>';
   });
   h += '</ol>';
   if (rows.length > 1) h += '<p class="hint center">Gedrückt halten und schieben, um die Reihenfolge zu ändern.</p>';
@@ -761,10 +761,10 @@ function renderFocus(rows) {
       pts.push([O.lat, O.lon]);
     }
     if (f.next) { L.polyline(legPts(F, f.next), { color: '#9aa3ad', weight: 4, dashArray: '2 7', interactive: false }).addTo(layer); const mn = L.marker([f.next.lat, f.next.lon], { icon: ic('', seqNo(f.next.id)) }).on('click', () => selectMarker(f.next.id)).addTo(layer); lab(mn, 'danach'); pts.push([f.next.lat, f.next.lon]); }
-    const mf = L.marker([F.lat, F.lon], { icon: ic('cur sel', seqNo(F.id) || F.icon || '•'), zIndexOffset: 1000 }).on('click', () => selectMarker(F.id)).addTo(layer);
+    const mf = L.marker([F.lat, F.lon], { icon: ic('cur sel', seqNo(F.id) || rubIco(F.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: 1000 }).on('click', () => selectMarker(F.id)).addTo(layer);
     if (O) lab(mf, wmin(O, F) + ' Min');
     f.alts.forEach((x, i) => {
-      L.marker([x.o.lat, x.o.lon], { icon: ic('alt' + (selId === x.o.id ? ' sel' : ''), x.o.icon || '•'), zIndexOffset: selId === x.o.id ? 1500 : 0 }).on('click', () => selectMarker(x.o.id)).addTo(layer);
+      L.marker([x.o.lat, x.o.lon], { icon: ic('alt' + (selId === x.o.id ? ' sel' : ''), rubIco(x.o.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: selId === x.o.id ? 1500 : 0 }).on('click', () => selectMarker(x.o.id)).addTo(layer);
       pts.push([x.o.lat, x.o.lon]);
     });
     $('#m-info').textContent = shortName(F) + ' · ' + (f.alts.length ? f.alts.length + ' Alternative' + (f.alts.length > 1 ? 'n' : '') : 'keine Alternativen');
@@ -778,7 +778,7 @@ function renderFocusCard(rows, f) {
   const el = $('#m-card'), ch = $('#m-alts');
   const from0 = f.park ? null : f.origin;
   if (!f.park && f.alts.length) {
-    ch.innerHTML = '<span class="lbl">Stattdessen' + (from0 ? ' (Fußweg)' : '') + ':</span>' + f.alts.map(x => '<button class="chip' + (selId === x.o.id ? ' on' : '') + '" data-a="' + esc(x.o.id) + '">' + (x.o.icon || '') + ' ' + esc(shortName(x.o)) + (from0 ? ' · ' + wmin(from0, x.o) + ' Min' : '') + '</button>').join('');
+    ch.innerHTML = '<span class="lbl">Stattdessen' + (from0 ? ' (Fußweg)' : '') + ':</span>' + f.alts.map(x => '<button class="chip' + (selId === x.o.id ? ' on' : '') + '" data-a="' + esc(x.o.id) + '">' + rubIco(x.o.typ) + esc(shortName(x.o)) + (from0 ? ' · ' + wmin(from0, x.o) + ' Min' : '') + '</button>').join('');
     ch.classList.remove('hidden');
     ch.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { selId = selId === b.dataset.a ? null : b.dataset.a; renderMap(schedule()); });
   } else ch.classList.add('hidden');
@@ -789,10 +789,10 @@ function renderFocusCard(rows, f) {
   const from = f.park ? f.target : f.origin;
   const mins = from && st !== from ? wmin(st, from) : null;
   const sub = f.park ? (st.adresse || '') + (mins ? ' · ' + mins + ' Min zu Fuß zu ' + shortName(f.target) : '') : (mins ? mins + ' Min zu Fuß' + (f.k > 0 ? ' von ' + shortName(f.origin) : '') : '') + (alt && alt.w && alt.w.grund ? ' · ' + alt.w.grund : '');
-  const nb = f.park && (alt || id === 'start') ? 'P' : alt ? (st.icon || '•') : seqNo(st.id) || st.icon || '•';
+  const nb = f.park && (alt || id === 'start') ? 'P' : alt ? '' : seqNo(st.id) || '•';
   el.innerHTML = alt
-    ? '<span class="nb sugm">' + esc(nb) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span>' + (mins ? '<span class="m">' + mins + ' Min zu Fuß</span>' : '') + '</span><button class="tausch" id="mc-swap" aria-label="' + (f.park ? 'Hier parken' : 'Tauschen') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button>'
-    : '<span class="nb">' + esc(nb) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + esc(sub) + '</span></span>';
+    ? '<span class="nb sugm">' + (nb ? esc(nb) : rubIco(st.typ).replace('width="14" height="14"', 'width="18" height="18"')) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + (f.park ? rubIco('parken', true) : rubIco(st.typ)) + esc([f.park ? '' : rubrik(st), mins ? mins + ' Min zu Fuß' : ''].filter(Boolean).join(' · ')) + '</span>' + '</span><button class="tausch" id="mc-swap" aria-label="' + (f.park ? 'Hier parken' : 'Tauschen') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button>'
+    : '<span class="nb">' + esc(nb) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + (id === 'start' || f.park ? rubIco('parken', true) : rubIco(st.typ)) + esc(sub) + '</span></span>';
   el.classList.remove('hidden');
   el.onclick = alt || (id.startsWith && id.startsWith('__')) ? null : e => { if (!e.target.closest('button')) openDetail(id); };
   const sw = $('#mc-swap'); if (sw) sw.onclick = () => {
@@ -827,7 +827,7 @@ function renderMap(rows) {
     const inPlan = shown.has(st.id);
     if (!inPlan && selId !== st.id) return;
     const cls = (cur ? 'cur' : prog.done.includes(st.id) ? 'done' : inPlan ? '' : 'alt') + (selId === st.id ? ' sel' : '');
-    const m = L.marker([st.lat, st.lon], { icon: ic(cls, inPlan ? seqNo(st.id) : (st.icon || '•')), zIndexOffset: cur ? 1000 : 0 }).on('click', () => selectMarker(st.id)).addTo(layer);
+    const m = L.marker([st.lat, st.lon], { icon: ic(cls, inPlan ? seqNo(st.id) : rubIco(st.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: cur ? 1000 : 0 }).on('click', () => selectMarker(st.id)).addTo(layer);
     markers[st.id] = m;
   });
   if (!fitted) { map.invalidateSize(); fitAll(); fitted = true; setTimeout(() => { map.invalidateSize(); if (!suggestions.length && !selId) fitAll(); }, 300); }
@@ -843,9 +843,9 @@ function renderMapCard(rows) {
   const sg = suggestions.find(x => x.o.id === id);
   if (!id || !S[id]) { el.classList.add('hidden'); return; }
   const st = S[id], r = rows.find(x => x.id === id);
-  const n = id === 'start' ? (isPark() ? 'P' : '▶') : sg && !r ? sg.label : seqNo(id) || st.icon || '•';
+  const n = id === 'start' ? (isPark() ? 'P' : '▶') : sg && !r ? sg.label : seqNo(id) || '•';
   const sub = id === 'start' ? (st.adresse || 'Start') : r ? (r.here ? 'Ihr seid hier' : hm(r.arr) + ' · ' + r.walk + ' Min zu Fuß') : prog.done.includes(id) ? 'erledigt' : 'nicht im Plan';
-  el.innerHTML = '<span class="nb' + (sg && !r ? ' sugm' : '') + '">' + esc(n) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + esc(sub) + '</span></span>' +
+  el.innerHTML = '<span class="nb' + (sg && !r ? ' sugm' : '') + '">' + esc(n) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + (id === 'start' ? rubIco('parken', true) : rubIco(st.typ)) + esc(sub) + '</span></span>' +
     (sg && !r ? '<button class="a" id="mc-first">Als Nächstes</button>' : '');
   el.classList.remove('hidden');
   el.onclick = e => { if (!e.target.closest('button')) openDetail(id); };
