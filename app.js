@@ -30,8 +30,9 @@ function dist(a, b) { // Meter
 }
 function fmtDist(m) { return m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km'; }
 function walkMin(m) { return Math.max(1, Math.round(m * (tour.tour.umweg_faktor || 1.25) / (tour.tour.tempo_m_pro_min || 60))); } // Umweg-Faktor Straße
-function atTime(hhmm) { const [h, m] = String(hhmm).split(':').map(Number); const d = new Date(tour.tour.datum + 'T00:00:00'); d.setHours(h, m, 0, 0); return d; }
-function isTourDay() { const d = new Date(); const s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return s === tour.tour.datum; }
+let fromNow = !!LS.get('tg:jetzt', false); // „Ab jetzt rechnen“: Zeiten heute ab der aktuellen Uhrzeit, egal welcher Tag
+function atTime(hhmm) { const [h, m] = String(hhmm).split(':').map(Number); const d = fromNow ? new Date() : new Date(tour.tour.datum + 'T00:00:00'); d.setHours(h, m, 0, 0); return d; }
+function isTourDay() { if (fromNow) return true; const d = new Date(); const s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return s === tour.tour.datum; }
 function fixFor(id) { return (tour.fixpunkte || []).find(f => f.station === id); }
 function gmaps(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lon + '&travelmode=walking'; }
 function gdrive(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(st.adresse || (st.lat + ',' + st.lon)) + '&travelmode=driving'; }
@@ -303,6 +304,7 @@ function headChips(rows) {
   if (f) h += '<div class="hc ' + (f.state || '') + '">' + esc(f.fix.text.replace(/ reserviert$/, '')) + ' ' + esc(f.fix.zeit) + ' <b>' + (f.state === 'bad' ? 'ca. ' + f.diff + ' Min zu spät' : f.state === 'warn' ? 'knapp' : '✓ im Plan') + '</b></div>';
   h += '<div class="hc">noch <b>' + rows.length + ' Station' + (rows.length === 1 ? '' : 'en') + '</b></div>';
   if (!live) h += '<div class="hc">Vorschau ab <b>' + esc(tour.tour.start.zeit) + '</b></div>';
+  else if (fromNow) h += '<div class="hc">gerechnet <b>ab jetzt</b></div>';
   return '<div class="hchips">' + h + '</div>';
 }
 function subLine(r, cur) {
@@ -587,6 +589,7 @@ function renderSet() {
   h += '<button class="gi" id="b-sharetour"><span class="tx"><span class="n">Tour-Datei teilen</span></span><span class="chev">›</span></button></div>';
   if (tour.tour && Array.isArray(tour.tour.hinweise) && tour.tour.hinweise.length) h += '<div class="lab">Hinweise zur Tour</div><div class="grp"><ul class="src">' + tour.tour.hinweise.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
   h += '<div class="lab">Darstellung</div><div class="grp"><button class="gi" id="b-dark"><span class="tx"><span class="n">Dunkle Ansicht</span></span><span class="tg' + (dark ? ' on' : '') + '"></span></button></div>';
+  h += '<div class="lab">Zeiten</div><div class="grp"><button class="gi" id="b-now"><span class="tx"><span class="n">Ab jetzt rechnen</span><span class="m wrap">Zeiten gehen von der aktuellen Uhrzeit aus, auch wenn heute nicht der Tourtag (' + esc(new Date(tour.tour.datum + 'T12:00').toLocaleDateString('de-DE')) + ') ist.</span></span><span class="tg' + (fromNow ? ' on' : '') + '"></span></button></div>';
   h += '<div class="lab">Fortschritt</div><div class="grp"><button class="gi red" id="b-reset">Tour zurücksetzen</button></div>';
   h += '<p class="hint center">Fußwege: © OpenStreetMap-Mitwirkende, Routing FOSSGIS</p>';
   el.innerHTML = h;
@@ -598,6 +601,7 @@ function renderSet() {
   });
   $('#b-setclose').onclick = closeSet;
   $('#b-dark').onclick = () => { setDark(!dark); renderSet(); };
+  $('#b-now').onclick = () => { fromNow = !fromNow; LS.set('tg:jetzt', fromNow); renderSet(); renderLight(); };
   $('#b-up').onclick = () => { upOpen = !upOpen; renderSet(); };
   if (upOpen) {
     $('#f-up').onchange = async e => { const f = e.target.files[0]; if (f) importText(await f.text()); e.target.value = ''; };
@@ -772,6 +776,8 @@ function setView(v, focusId) {
 }
 $('#b-switch').onclick = () => { closeSwipe(); setView(view === 'route' ? 'map' : 'route'); };
 $('#b-gear').onclick = openSet;
+function tick() { $('#clock').textContent = hm(new Date()); }
+tick(); setInterval(tick, 10000);
 setInterval(() => { if (tour && document.visibilityState === 'visible' && !document.querySelector('#rl.dragging')) renderLight(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tour) renderLight(); });
 
