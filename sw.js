@@ -1,6 +1,6 @@
 // Service Worker: App offline nutzbar. App-Dateien: erst Netz, dann Cache.
 // Kartenkacheln und Bilder: aus dem Cache, sobald einmal angesehen (für Funklöcher).
-const CACHE = 'tour-v24', TILES = 'tour-tiles-v1';
+const CACHE = 'tour-v25', TILES = 'tour-tiles-v1';
 const FILES = ['./', './index.html', './app.js', './style.css', './manifest.webmanifest', './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css', './tours/index.json', './icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tour-') && k !== CACHE && k !== TILES).map(k => caches.delete(k))))); self.clients.claim(); });
