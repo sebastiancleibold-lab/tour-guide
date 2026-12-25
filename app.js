@@ -298,10 +298,6 @@ function thumb(o) {
 function headChips(rows) {
   const live = isTourDay();
   let h = '';
-  const fx = rows.filter(r => r.fix);
-  const bad = fx.find(r => r.state === 'bad') || fx.find(r => r.state === 'warn');
-  const f = bad || fx[0];
-  if (f) h += '<div class="hc ' + (f.state || '') + '">' + esc(f.fix.text.replace(/ reserviert$/, '')) + ' ' + esc(f.fix.zeit) + ' <b>' + (f.state === 'bad' ? 'ca. ' + f.diff + ' Min zu spät' : f.state === 'warn' ? 'knapp' : '✓ im Plan') + '</b></div>';
   h += '<div class="hc">noch <b>' + rows.length + ' Station' + (rows.length === 1 ? '' : 'en') + '</b></div>';
   if (!live) h += '<div class="hc">Vorschau ab <b>' + esc(tour.tour.start.zeit) + '</b></div>';
   else if (fromNow) h += '<div class="hc">gerechnet <b>ab jetzt</b></div>';
