@@ -485,6 +485,16 @@ function goBack() {
   closeDetail();
 }
 function closeDetail() { detStack = []; openId = null; $('#detail').classList.add('hidden'); document.body.classList.remove('det'); }
+const ico = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 24) + '" height="' + (w || 24) + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const I = {
+    gmap: ico('<path d="M12 21.5s-6.5-6.9-6.5-12a6.5 6.5 0 0 1 13 0c0 5.1-6.5 12-6.5 12z"/><circle cx="12" cy="9.5" r="2.4"/>'),
+    fwd: ico('<path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M8.5 10.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5"/>'),
+    first: ico('<path d="M5 4h14"/><path d="M12 20V9"/><path d="M7 13l5-5 5 5"/>'),
+    done: ico('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+    undo: ico('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
+    restore: ico('<path d="M12 5v14M5 12h14"/>'),
+    map: ico('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>')
+  };
 function renderDetail(rows) {
   const el = $('#detail'); const st = S[openId]; if (!st) return closeDetail();
   const k = rows.findIndex(r => r.id === st.id), r = rows[k], cur = k === 0;
@@ -494,9 +504,13 @@ function renderDetail(rows) {
     h += '<small>' + (isPark() ? 'ANFAHRT · PARKEN' : 'START') + ' · ' + esc(tour.tour.start.zeit) + '</small><h2>' + esc(st.name) + '</h2>';
     if (st.adresse) h += '<div class="adr"><span>' + esc(st.adresse) + '</span><button class="btn small" id="b-copyadr">Kopieren</button></div>';
     if (st.text) h += '<p>' + esc(st.text) + '</p>';
-    h += '<div class="btnrow"><a class="btn primary" href="' + gdrive(st) + '" target="_blank" rel="noopener">🚗 Google Maps</a><a class="btn" href="' + adrive(st) + '" target="_blank" rel="noopener">Apple Karten</a></div>';
+    const arr = isPark() ? 'Angekommen, geparkt' : 'Angekommen';
+    h += '<div class="btnrow icons">' +
+      '<a class="btn ic" href="' + gdrive(st) + '" target="_blank" rel="noopener" aria-label="In Google Maps hinfahren" title="In Google Maps hinfahren">' + I.gmap + '</a>' +
+      '<button class="btn ic" id="b-share" aria-label="Per WhatsApp schicken" title="Per WhatsApp schicken">' + I.fwd + '</button>' +
+      (!prog.started ? '<button class="btn ic ok" id="b-arrived" aria-label="' + arr + '" title="' + arr + '">' + I.done + '</button>' : '') +
+      '<button class="btn ic" id="b-onmap" aria-label="Auf der Karte" title="Auf der Karte">' + I.map + '</button></div>';
     if (st.telefon) h += '<p class="hint">Telefon: <a href="tel:' + esc(String(st.telefon).replace(/[^\d+]/g, '')) + '">' + esc(st.telefon) + '</a></p>';
-    if (!prog.started) h += '<div class="btnrow"><button class="btn ok" id="b-arrived">✓ Angekommen' + (isPark() ? ', geparkt' : '') + '</button></div>';
     const po = parkOpts(), first = rows[0] ? rows[0].st : null;
     if (po.length) h += '<div class="al"><div class="lab">ANDERE PARKMÖGLICHKEITEN</div>' + po.map(o => {
       const wm = first ? (cachedRoute(o, first) ? Math.max(1, Math.round(cachedRoute(o, first).d / (tour.tour.tempo_m_pro_min || 60))) : walkMin(dist(o, first))) : null;
@@ -515,16 +529,6 @@ function renderDetail(rows) {
   if (r && r.zu) h += '<div class="note bad">⚠︎ ' + esc(r.zu) + '</div>';
   if (st.kindertipp) h += '<div class="note kid">👧 ' + esc(st.kindertipp) + '</div>';
   if (st.hinweis) h += '<div class="note">ℹ️ ' + esc(st.hinweis) + '</div>';
-  const ico = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 24) + '" height="' + (w || 24) + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-  const I = {
-    gmap: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>',
-    fwd: ico('<path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M8.5 10.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5"/>'),
-    first: ico('<path d="M5 4h14"/><path d="M12 20V9"/><path d="M7 13l5-5 5 5"/>'),
-    done: ico('<path d="M5 12.5l4.5 4.5L19 7"/>'),
-    undo: ico('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
-    restore: ico('<path d="M12 5v14M5 12h14"/>'),
-    map: ico('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>')
-  };
   const st3 = cur ? ['b-done', 'Erledigt', I.done, ' ok'] : done ? ['b-undo', 'Doch noch nicht erledigt', I.undo, ''] : prog.skipped.includes(st.id) ? ['b-restore', 'Wieder einplanen', I.restore, ''] : ['b-first', 'Als Nächstes', I.first, ''];
   h += '<div class="btnrow icons">' +
     '<a class="btn ic" href="' + gmaps(st) + '" target="_blank" rel="noopener" aria-label="In Google Maps hinlaufen" title="In Google Maps hinlaufen">' + I.gmap + '</a>' +
