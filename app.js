@@ -77,7 +77,7 @@ function normalize(t) {
       kontakt: T.kontakt, hinweise: t.hinweise, entwurf: T.entwurf
     },
     filter: t.filter || [],
-    fixpunkte: t.plan.filter(p => p.fix).map(p => ({ zeit: p.fix, station: p.ort, text: p.fix_text || 'Fixpunkt' })),
+    fixpunkte: t.plan.filter(p => p.fix && (T.treffen_anzeigen || !/treff/i.test(p.fix_text || ''))).map(p => ({ zeit: p.fix, station: p.ort, text: p.fix_text || 'Fixpunkt' })),
     stationen: st
   };
 }
@@ -321,7 +321,6 @@ function renderRoute(rows) {
     h += '<button class="sect" id="b-more">' + (moreOpen ? '▾' : '▸') + ' Weitere Orte (' + extra.length + ')</button>';
     if (moreOpen) h += '<div class="box list">' + extra.map(x => '<button class="li" data-det="' + esc(x.o.id) + '">' + thumb(x.o) + '<span class="tx"><span class="n">' + esc(x.o.name) + '</span><span class="m">' + esc(x.sk ? 'übersprungen' : [TYP_LABEL[x.o.typ], x.o.oeffnung].filter(Boolean).join(' · ')) + '</span></span><span class="chev">›</span></button>').join('') + '</div>';
   }
-  if (tour.tour.kontakt) h += '<div class="btnrow pad"><button class="btn wa" id="b-wa">💬 ' + esc(tour.tour.kontakt.name || 'Kontakt') + ': Treffpunkt und Ankunft per WhatsApp</button></div>';
   el.innerHTML = h; el.scrollTop = sc;
   el.querySelectorAll('.r').forEach(li => li.addEventListener('click', () => { if (dragJustEnded) return; openDetail(li.dataset.id); }));
   el.querySelectorAll('[data-det]').forEach(b => b.onclick = () => openDetail(b.dataset.det));
@@ -331,7 +330,6 @@ function renderRoute(rows) {
   const sm = $('#b-sugmap'); if (sm) sm.onclick = () => setView('map');
   const sp = $('#b-spont'); if (sp) sp.onclick = () => { spontOpen = !spontOpen; if (!spontOpen) activeFilter = null; renderLight(); };
   const mo = $('#b-more'); if (mo) mo.onclick = () => { moreOpen = !moreOpen; renderLight(); };
-  const wa = $('#b-wa'); if (wa) wa.onclick = sendWa;
   bindDrag($('#rl'));
 }
 
@@ -401,8 +399,8 @@ function bindDrag(list) {
 }
 
 /* ---------- Detailseite ---------- */
-function openDetail(id) { if (!S[id]) return; openId = id; $('#detail').classList.remove('hidden'); renderDetail(schedule()); $('#detail').scrollTop = 0; }
-function closeDetail() { openId = null; $('#detail').classList.add('hidden'); }
+function openDetail(id) { if (!S[id]) return; openId = id; $('#detail').classList.remove('hidden'); document.body.classList.add('det'); renderDetail(schedule()); $('#detail').scrollTop = 0; }
+function closeDetail() { openId = null; $('#detail').classList.add('hidden'); document.body.classList.remove('det'); }
 function renderDetail(rows) {
   const el = $('#detail'); const st = S[openId]; if (!st) return closeDetail();
   const k = rows.findIndex(r => r.id === st.id), r = rows[k], cur = k === 0;
@@ -466,20 +464,8 @@ function shareStation(st) {
   const r = schedule().find(x => x.id === st.id);
   let txt = (r && r.here ? 'Wir sind gerade hier: ' : r ? 'Wir sind ca. ' + hm(r.arr) + ' hier: ' : 'Hier: ') + st.name + (st.adresse ? ', ' + st.adresse : '') + '\nhttps://maps.google.com/?q=' + st.lat + ',' + st.lon;
   if (me && isTourDay()) txt += '\nUnser Standort gerade: https://maps.google.com/?q=' + me.lat.toFixed(5) + ',' + me.lon.toFixed(5);
-  const k = tour.tour.kontakt || {};
-  const num = String(k.telefon || '').replace(/[^\d]/g, '').replace(/^00/, '');
-  location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt);
+  location.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
 }
-function sendWa() {
-  const k = tour.tour.kontakt; const rows = schedule();
-  const nf = rows.find(r => r.fix);
-  let txt = k.text || '';
-  if (nf) txt += (txt ? '\n' : '') + nf.fix.text + ' um ' + nf.fix.zeit + ' bei ' + nf.st.name + ' (' + (nf.st.adresse || '') + '). Wir sind ca. ' + hm(nf.arr) + ' da.\n' + 'https://maps.google.com/?q=' + nf.st.lat + ',' + nf.st.lon;
-  if (me) txt += '\nWir sind gerade hier: https://maps.google.com/?q=' + me.lat.toFixed(5) + ',' + me.lon.toFixed(5);
-  const num = String(k.telefon || '').replace(/[^\d]/g, '').replace(/^00/, '');
-  location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt);
-}
-
 /* ---------- Spontan: Vorschläge nach Bedürfnis oder Art ---------- */
 let activeFilter = null, suggestions = [], sugLayer = null;
 const TYP_LABEL = { cafe: 'Café', sehenswuerdigkeit: 'Sehenswürdigkeit', museum: 'Museum', markt: 'Markt', wirtshaus: 'Wirtshaus', essen: 'Imbiss', spielplatz: 'Spielplatz', 'indoor-spielplatz': 'Indoor-Spielplatz' };
@@ -526,28 +512,31 @@ function renderSet() {
   const up = uploaded();
   const items = [...builtin.map(b => ({ id: b.id, titel: b.titel, datum: b.datum, eigen: false })),
     ...Object.values(up).map(t => ({ id: tourId(t), titel: t.tour.titel, datum: t.tour.datum, eigen: true }))];
-  let h = '<div class="hd"><h1>Einstellungen</h1></div>';
+  let h = '<div class="sethd"><h1>Einstellungen</h1><button id="b-setclose">Fertig</button></div>';
   h += '<div class="lab">Touren</div><div class="grp">' + items.map(i => '<div class="gi">' + '<span class="tx"><span class="n">' + esc(i.titel) + '</span><span class="m">' + esc(i.datum ? new Date(i.datum + 'T12:00').toLocaleDateString('de-DE') : '') + (i.eigen ? ' · hochgeladen' : '') + '</span></span>' +
     (tour && i.id === tour.tour.id ? '<span class="on">✓ aktiv</span>' : '<button class="a" data-open="' + esc(i.id) + '">Öffnen</button>') + (i.eigen ? '<button class="del" data-del="' + esc(i.id) + '">✕</button>' : '') + '</div>').join('') +
     '<button class="gi a" id="b-up">＋ Neue Tour laden</button>';
   if (upOpen) h += '<div class="gi col"><p class="hint">Tour-Datei (.json) wählen, zum Beispiel die Datei, die Claude für einen Ausflug erstellt hat. Sie bleibt auf diesem Gerät.</p><label class="btn primary">Datei auswählen<input type="file" id="f-up" accept=".json,application/json,text/plain" hidden></label><p class="hint">Oder den Inhalt einfügen:</p><textarea id="t-paste" placeholder="{ &quot;tour&quot;: { … } }"></textarea><button class="btn" id="b-paste">Eingefügte Tour laden</button><div id="up-err" class="err"></div></div>';
   h += '<button class="gi" id="b-sharetour"><span class="tx"><span class="n">Tour-Datei teilen</span></span><span class="chev">›</span></button></div>';
   if (tour.tour && Array.isArray(tour.tour.hinweise) && tour.tour.hinweise.length) h += '<div class="lab">Hinweise zur Tour</div><div class="grp"><ul class="src">' + tour.tour.hinweise.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+  h += '<div class="lab">Darstellung</div><div class="grp"><button class="gi" id="b-dark"><span class="tx"><span class="n">Dunkle Ansicht</span></span><span class="tg' + (dark ? ' on' : '') + '"></span></button></div>';
   h += '<div class="lab">Fortschritt</div><div class="grp"><button class="gi red" id="b-reset">Tour zurücksetzen</button></div>';
   h += '<p class="hint center">Fußwege: © OpenStreetMap-Mitwirkende, Routing FOSSGIS</p>';
   el.innerHTML = h;
-  el.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => { if (await openTour(b.dataset.open)) { setView('route'); toast('Tour geöffnet'); } });
+  el.querySelectorAll('[data-open]').forEach(b => b.onclick = async () => { if (await openTour(b.dataset.open)) { closeSet(); setView('route'); toast('Tour geöffnet'); } });
   el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     if (!confirm('Hochgeladene Tour löschen?')) return;
     const u = uploaded(); delete u[b.dataset.del]; LS.set('tg:uploads', u); LS.del('tg:prog:' + b.dataset.del);
     if (tour && tour.tour.id === b.dataset.del) { const first = builtin[0] || Object.values(u)[0]; if (first) openTour(first.id || tourId(first)); } else renderSet();
   });
+  $('#b-setclose').onclick = closeSet;
+  $('#b-dark').onclick = () => { setDark(!dark); renderSet(); };
   $('#b-up').onclick = () => { upOpen = !upOpen; renderSet(); };
   if (upOpen) {
     $('#f-up').onchange = async e => { const f = e.target.files[0]; if (f) importText(await f.text()); e.target.value = ''; };
     $('#b-paste').onclick = () => importText($('#t-paste').value);
   }
-  $('#b-reset').onclick = () => { if (confirmReset()) { resetProg(); setView('route'); } };
+  $('#b-reset').onclick = () => { if (confirmReset()) { resetProg(); closeSet(); setView('route'); } };
   $('#b-sharetour').onclick = shareTour;
 }
 async function importText(txt) {
@@ -562,7 +551,7 @@ async function importText(txt) {
   const u = uploaded(); u[id] = t; LS.set('tg:uploads', u);
   if (LS.get('tg:uploads', {})[id] == null) { err.textContent = 'Speichern hat nicht geklappt (Speicher voll oder privater Modus?).'; return; }
   upOpen = false;
-  await openTour(id); setView('route'); toast('Tour „' + t.tour.titel + '“ geladen');
+  await openTour(id); closeSet(); setView('route'); toast('Tour „' + t.tour.titel + '“ geladen');
 }
 async function shareTour() {
   const blob = new Blob([JSON.stringify(tour, null, 2)], { type: 'application/json' });
@@ -615,7 +604,7 @@ function renderMap(rows) {
     markers[st.id] = m;
   });
   if (!fitted) { map.invalidateSize(); fitAll(); fitted = true; setTimeout(() => { map.invalidateSize(); if (!suggestions.length && !selId) fitAll(); }, 300); }
-  $('#m-info').textContent = 'Route · ' + rows.length + ' offene Station' + (rows.length === 1 ? '' : 'en');
+  $('#m-info').textContent = rows.length + ' offene Station' + (rows.length === 1 ? '' : 'en');
   drawSuggestions(rows[0] ? rows[0].st : S.start);
   drawMe();
   renderMapCard(rows);
@@ -681,25 +670,67 @@ function startGeo(userAsked) {
   }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
 }
 
-/* ---------- Leiste unten ---------- */
+/* ---------- Route ↔ Karte per Wischen, Einstellungen über das Zahnrad ---------- */
+let dark = !!LS.get('tg:dark', false);
+function setDark(v) { dark = v; LS.set('tg:dark', v); document.body.classList.toggle('dark', v); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = v ? '#14181f' : '#f2f4f7'; }
+setDark(dark);
+function openSet() { renderSet(); $('#v-set').classList.remove('hidden'); }
+function closeSet() { $('#v-set').classList.add('hidden'); upOpen = false; }
+function place(dx, anim, side) { // dx: Fingerweg; side: von welcher Seite die andere Seite kommt
+  const W = innerWidth, R = $('#v-route'), M = $('#v-map');
+  [R, M].forEach(e => e.style.transition = anim ? 'transform .25s ease' : 'none');
+  if (view === 'route') { R.style.transform = 'translateX(' + dx + 'px)'; M.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
+  else { M.style.transform = 'translateX(' + dx + 'px)'; R.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
+}
 function setView(v, focusId) {
-  view = v; closeDetail();
-  ['route', 'map', 'set'].forEach(x => { $('#v-' + x).classList.toggle('hidden', x !== v); $('#t-' + x).classList.toggle('on', x === v); });
+  const prev = view; view = v; closeDetail();
+  const R = $('#v-route'), M = $('#v-map');
+  const side = setView.side || 1;
+  [R, M].forEach(e => e.style.transition = prev !== v ? 'transform .25s ease' : 'none');
+  R.style.transform = v === 'route' ? 'translateX(0)' : 'translateX(' + (-side * 100) + '%)';
+  M.style.transform = v === 'map' ? 'translateX(0)' : 'translateX(' + (side * 100) + '%)';
+  setView.side = 1;
+  document.body.classList.toggle('onmap', v === 'map');
+  $('#s-route').classList.toggle('on', v === 'route'); $('#s-map').classList.toggle('on', v === 'map');
   mapOpen = v === 'map';
   if (v === 'map') {
     if (!map) initMap();
-    map.invalidateSize();
+    setTimeout(() => map.invalidateSize(), 260); map.invalidateSize();
     if (!focusId) selId = null;
     fitted = !!focusId;
     renderMap(schedule());
     if (focusId && S[focusId]) map.setView([S[focusId].lat, S[focusId].lon], 17);
     else if (suggestions.length) { drawSuggestions.key = null; drawSuggestions(schedule()[0] ? schedule()[0].st : S.start); }
   }
-  if (v === 'set') renderSet();
 }
-$('#t-route').onclick = () => { if (view === 'route') $('#v-route').scrollTo({ top: 0, behavior: 'smooth' }); setView('route'); };
-$('#t-map').onclick = () => setView('map');
-$('#t-set').onclick = () => setView('set');
+function bindSwipe(el, edgeOnly) {
+  let sx = 0, sy = 0, dx = 0, mode = null; // null | 'x' | 'no'
+  el.addEventListener('touchstart', e => {
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0;
+    mode = (edgeOnly && sx > 28 && sx < innerWidth - 28) || e.touches.length > 1 ? 'no' : null;
+  }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (mode === 'no' || document.querySelector('#rl.dragging')) return;
+    const t = e.touches[0]; dx = t.clientX - sx; const dy = t.clientY - sy;
+    if (!mode) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) mode = 'x'; else if (Math.abs(dy) > 10) { mode = 'no'; return; } else return; }
+    if (e.cancelable) e.preventDefault(); e.stopPropagation();
+    place(dx, false, dx < 0 ? 1 : -1);
+  }, { passive: false, capture: true });
+  const end = () => {
+    if (mode === 'x') {
+      const side = dx < 0 ? 1 : -1;
+      if (Math.abs(dx) > innerWidth * 0.22) { setView.side = view === 'route' ? side : -side; setView(view === 'route' ? 'map' : 'route'); }
+      else place(0, true, side);
+    }
+    mode = null;
+  };
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+}
+bindSwipe($('#v-route'), false);
+bindSwipe($('#v-map'), true);
+$('#s-route').onclick = () => { if (view === 'route') $('#v-route').scrollTo({ top: 0, behavior: 'smooth' }); else setView('route'); };
+$('#s-map').onclick = () => setView('map');
+$('#b-gear').onclick = openSet;
 setInterval(() => { if (tour && document.visibilityState === 'visible' && !document.querySelector('#rl.dragging')) renderLight(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tour) renderLight(); });
 
@@ -708,7 +739,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   const want = new URL(location.href).searchParams.get('tour') || LS.get('tg:last', null);
   let ok = want && await openTour(want);
   if (!ok) { const first = builtin[0] || Object.values(uploaded())[0]; ok = first && await openTour(first.id || tourId(first)); }
-  if (!ok) { tour = { tour: { id: '' } }; prog = { done: [], skipped: [], order: [] }; setView('set'); upOpen = true; try { renderSet(); } catch (e) {} }
+  if (!ok) { tour = { tour: { id: '' } }; prog = { done: [], skipped: [], order: [] }; upOpen = true; try { openSet(); } catch (e) {} }
+  else setView('route');
   startGeo(false);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
