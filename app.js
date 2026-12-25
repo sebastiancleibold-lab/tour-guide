@@ -507,7 +507,7 @@ function bindDetail(st) {
   on('b-undo', () => { closeDetail(); undoDone(st.id); });
   on('b-restore', () => { restore(st.id); toast(st.name + ' wieder im Plan'); });
   on('b-first', () => { moveFirst(st.id); toast('Als Nächstes: ' + st.name); });
-  on('b-onmap', () => { closeDetail(); selId = st.id; setView('map', st.id); });
+  on('b-onmap', () => openFocus(st.id));
   on('b-copyadr', async () => { try { await navigator.clipboard.writeText(st.adresse); toast('Adresse kopiert'); } catch (e) { toast(st.adresse); } });
   on('b-arrived', () => { prog.started = true; save(); closeDetail(); renderLight(); });
   el.querySelectorAll('[data-det]').forEach(b => b.onclick = () => openDetail(b.dataset.det));
@@ -633,21 +633,104 @@ async function shareTour() {
 /* ---------- Karte ---------- */
 let markers = {};
 function initMap() {
-  map = L.map('map', { zoomControl: false, attributionControl: true }).setView([tour.tour.start.lat, tour.tour.start.lon], 15);
+  map = L.map('map', { zoomControl: false, attributionControl: true, zoomSnap: 0.25 }).setView([tour.tour.start.lat, tour.tour.start.lon], 15);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   layer = L.layerGroup().addTo(map);
-  map.on('click', () => { if (selId) { selId = null; renderMapCard(schedule()); } });
+  map.on('click', () => { if (selId) { selId = null; if (mapFocus) renderMap(schedule()); else renderMapCard(schedule()); } });
   $('#b-me').onclick = () => { if (me) map.setView([me.lat, me.lon], 17); else { toast('Standort noch nicht verfügbar'); startGeo(true); } };
-  $('#b-all').onclick = () => fitAll();
+  $('#b-all').onclick = () => { if (mapFocus) { mapFocus = null; focusBack = null; selId = null; fitted = false; renderMap(schedule()); } else fitAll(); };
 }
 function fitAll() {
   const pts = [[S.start.lat, S.start.lon], ...[...prog.done, ...prog.order].map(id => [S[id].lat, S[id].lon])];
   if (me && dist(me, S.start) < 5000) pts.push([me.lat, me.lon]);
   map.fitBounds(pts, { padding: [40, 40], maxZoom: 17 });
 }
+/* ---------- Fokus-Karte: eine Station mit ihren Alternativen ---------- */
+let mapFocus = null, focusBack = null;
+function wmin(a, b) { needRoute(a, b); const r = cachedRoute(a, b); return r ? Math.max(1, Math.round(r.d / (tour.tour.tempo_m_pro_min || 60))) : walkMin(dist(a, b)); }
+function focusSet(rows) {
+  const id = mapFocus;
+  if (id === 'start') {
+    const target = rows[0] ? rows[0].st : null;
+    return { F: S.start, origin: null, target, alts: parkOpts().map(o => ({ o, park: true })), next: target, park: true };
+  }
+  const F = S[id]; const k = rows.findIndex(r => r.id === id);
+  const origin = k === 0 ? (me && isTourDay() && dist(me, F) < 3000 ? me : lastPos()) : k > 0 ? rows[k - 1].st : null;
+  const next = k >= 0 && rows[k + 1] ? rows[k + 1].st : null;
+  const alts = (k >= 0 ? altsFor(F, rows) : (F.weiter || []).filter(w => S[w.ziel] && w.ziel !== 'start')).map(w => ({ o: S[w.ziel], w }));
+  return { F, origin, next, alts, k };
+}
+function renderFocus(rows) {
+  const f = focusSet(rows), F = f.F;
+  const ic = (cls, txt) => L.divIcon({ className: '', html: '<div class="mk ' + cls + '">' + txt + '</div>', iconSize: [34, 34], iconAnchor: [17, 17] });
+  const lab = (m, t) => m.bindTooltip(t, { permanent: true, direction: 'right', offset: [16, 0], className: 'mlab' });
+  const pts = [[F.lat, F.lon]];
+  if (f.park) {
+    // Parken: jeder Parkplatz mit Fußweg zur ersten Station
+    const T = f.target;
+    [{ o: F, cur: true }, ...f.alts].forEach(x => {
+      if (T) L.polyline(legPts(x.o, T), { color: x.cur ? '#0f766e' : '#e0a800', weight: x.cur ? 5 : 4, dashArray: x.cur ? null : '3 7', interactive: false }).addTo(layer);
+      const m = L.marker([x.o.lat, x.o.lon], { icon: ic(x.cur ? 'start sel' : 'alt pk', 'P'), zIndexOffset: x.cur ? 1000 : 0 }).on('click', () => selectMarker(x.cur ? 'start' : x.o.id)).addTo(layer);
+      if (T) lab(m, wmin(x.o, T) + ' Min');
+      pts.push([x.o.lat, x.o.lon]);
+    });
+    if (T) { L.marker([T.lat, T.lon], { icon: ic('', seqNo(T.id)) }).on('click', () => selectMarker(T.id)).addTo(layer); pts.push([T.lat, T.lon]); }
+    $('#m-info').textContent = 'Parken: ' + (f.alts.length + 1) + ' Möglichkeiten';
+  } else {
+    const O = f.origin;
+    if (O) {
+      L.polyline(legPts(O, F), { color: '#0f766e', weight: 6, interactive: false }).addTo(layer);
+      const sa = f.alts.find(x => x.o.id === selId); if (sa) L.polyline(legPts(O, sa.o), { color: '#e0a800', weight: 5, dashArray: '3 7', interactive: false }).addTo(layer);
+      if (O !== me) L.marker([O.lat, O.lon], { icon: ic(O.id === 'start' ? 'start' : 'done', O.id === 'start' ? (isPark() ? 'P' : '▶') : (seqNo(O.id) || '•')) }).addTo(layer);
+      pts.push([O.lat, O.lon]);
+    }
+    if (f.next) { L.polyline(legPts(F, f.next), { color: '#9aa3ad', weight: 4, dashArray: '2 7', interactive: false }).addTo(layer); const mn = L.marker([f.next.lat, f.next.lon], { icon: ic('', seqNo(f.next.id)) }).on('click', () => selectMarker(f.next.id)).addTo(layer); lab(mn, 'danach'); pts.push([f.next.lat, f.next.lon]); }
+    const mf = L.marker([F.lat, F.lon], { icon: ic('cur sel', seqNo(F.id) || F.icon || '•'), zIndexOffset: 1000 }).on('click', () => selectMarker(F.id)).addTo(layer);
+    if (O) lab(mf, wmin(O, F) + ' Min');
+    f.alts.forEach((x, i) => {
+      L.marker([x.o.lat, x.o.lon], { icon: ic('alt' + (selId === x.o.id ? ' sel' : ''), x.o.icon || '•'), zIndexOffset: selId === x.o.id ? 1500 : 0 }).on('click', () => selectMarker(x.o.id)).addTo(layer);
+      pts.push([x.o.lat, x.o.lon]);
+    });
+    $('#m-info').textContent = shortName(F) + ' · ' + (f.alts.length ? f.alts.length + ' Alternative' + (f.alts.length > 1 ? 'n' : '') : 'keine Alternativen');
+  }
+  $('#b-all').textContent = 'Ganze Route';
+  if (!fitted) { fitted = true; const fit = () => map.fitBounds(pts, { paddingTopLeft: [30, 120], paddingBottomRight: [60, 190], maxZoom: 18 }); map.invalidateSize(); fit(); setTimeout(() => { map.invalidateSize(); fit(); }, 300); }
+  drawMe();
+  renderFocusCard(rows, f);
+}
+function renderFocusCard(rows, f) {
+  const el = $('#m-card'), ch = $('#m-alts');
+  const from0 = f.park ? null : f.origin;
+  if (!f.park && f.alts.length) {
+    ch.innerHTML = '<span class="lbl">Stattdessen' + (from0 ? ' (Fußweg)' : '') + ':</span>' + f.alts.map(x => '<button class="chip' + (selId === x.o.id ? ' on' : '') + '" data-a="' + esc(x.o.id) + '">' + (x.o.icon || '') + ' ' + esc(shortName(x.o)) + (from0 ? ' · ' + wmin(from0, x.o) + ' Min' : '') + '</button>').join('');
+    ch.classList.remove('hidden');
+    ch.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { selId = selId === b.dataset.a ? null : b.dataset.a; renderMap(schedule()); });
+  } else ch.classList.add('hidden');
+  const id = selId || mapFocus;
+  const alt = f.alts.find(x => x.o.id === id);
+  const st = id === 'start' ? S.start : alt ? alt.o : S[id];
+  if (!st) { el.classList.add('hidden'); return; }
+  const from = f.park ? f.target : f.origin;
+  const mins = from && st !== from ? wmin(st, from) : null;
+  const sub = f.park ? (st.adresse || '') + (mins ? ' · ' + mins + ' Min zu Fuß zu ' + shortName(f.target) : '') : (mins ? mins + ' Min zu Fuß' + (f.k > 0 ? ' von ' + shortName(f.origin) : '') : '') + (alt && alt.w && alt.w.grund ? ' · ' + alt.w.grund : '');
+  const nb = f.park && (alt || id === 'start') ? 'P' : alt ? (st.icon || '•') : seqNo(st.id) || st.icon || '•';
+  el.innerHTML = '<span class="nb' + (alt ? ' sugm' : '') + '">' + esc(nb) + '</span><span class="tx"><span class="n">' + esc(shortName(st)) + '</span><span class="m">' + esc(sub) + '</span></span>' +
+    (alt ? '<button class="a" id="mc-swap">' + (f.park ? 'Hier parken' : 'Tauschen') + '</button>' : '') + (id.startsWith && id.startsWith('__') ? '' : '<button class="a" id="mc-det">Details ›</button>');
+  el.classList.remove('hidden');
+  const d = $('#mc-det'); if (d) d.onclick = () => openDetail(id);
+  const sw = $('#mc-swap'); if (sw) sw.onclick = () => {
+    if (f.park) { chooseStart(st.id); selId = null; }
+    else { replaceStation(mapFocus, st.id); closeDetail(); mapFocus = st.id; focusBack = st.id; selId = null; }
+    fitted = false; renderMap(schedule());
+  };
+}
+
 function renderMap(rows) {
   if (!map) return;
   layer.clearLayers(); markers = {};
+  if (mapFocus && (mapFocus === 'start' || S[mapFocus])) { if (sugLayer) sugLayer.clearLayers(); return renderFocus(rows); }
+  $('#m-alts').classList.add('hidden');
+  $('#b-all').textContent = 'Alle zeigen';
   const ic = (cls, txt) => L.divIcon({ className: '', html: '<div class="mk ' + cls + '">' + txt + '</div>', iconSize: [34, 34], iconAnchor: [17, 17] });
   // Weg: erledigt grau, offen in Petrol, jeweils entlang der Straßen
   let p = S.start;
@@ -676,7 +759,7 @@ function renderMap(rows) {
   drawMe();
   renderMapCard(rows);
 }
-function selectMarker(id) { selId = id; renderMapCard(schedule()); }
+function selectMarker(id) { selId = id; if (mapFocus) renderMap(schedule()); else renderMapCard(schedule()); }
 function renderMapCard(rows) {
   const el = $('#m-card');
   const id = selId || (rows[0] && rows[0].id);
@@ -749,8 +832,10 @@ function place(dx, anim, side) { // dx: Fingerweg; side: von welcher Seite die a
   if (view === 'route') { R.style.transform = 'translateX(' + dx + 'px)'; M.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
   else { M.style.transform = 'translateX(' + dx + 'px)'; R.style.transform = 'translateX(' + (dx + side * W) + 'px)'; }
 }
-function setView(v, focusId) {
+function openFocus(id) { const back = id; closeDetail(); mapFocus = id; selId = null; setView('map', null, true); focusBack = back; }
+function setView(v, focusId, keepFocus) {
   const prev = view; view = v; closeDetail();
+  if (!keepFocus) { mapFocus = null; focusBack = null; }
   const R = $('#v-route'), M = $('#v-map');
   const side = setView.side || 1;
   [R, M].forEach(e => e.style.transition = prev !== v ? 'transform .25s ease' : 'none');
@@ -763,14 +848,18 @@ function setView(v, focusId) {
   if (v === 'map') {
     if (!map) initMap();
     setTimeout(() => map.invalidateSize(), 260); map.invalidateSize();
-    if (!focusId) selId = null;
+    if (!focusId && !keepFocus) selId = null;
     fitted = !!focusId;
     renderMap(schedule());
     if (focusId && S[focusId]) map.setView([S[focusId].lat, S[focusId].lon], 17);
     else if (suggestions.length) { drawSuggestions.key = null; drawSuggestions(schedule()[0] ? schedule()[0].st : S.start); }
   }
 }
-$('#b-switch').onclick = () => { closeSwipe(); setView(view === 'route' ? 'map' : 'route'); };
+$('#b-switch').onclick = () => {
+  closeSwipe();
+  if (view === 'route') { if (openId) openFocus(openId); else setView('map'); return; }
+  const back = focusBack; setView('route'); if (back && (back === 'start' || S[back])) openDetail(back);
+};
 $('#b-gear').onclick = openSet;
 function tick() { $('#clock').textContent = hm(new Date()); }
 tick(); setInterval(tick, 10000);
