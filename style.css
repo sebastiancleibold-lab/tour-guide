@@ -204,3 +204,10 @@ body.onmap #clock, body.det #clock { display: none; }
 .malts .chip { background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
 .malts .chip.on { background: #e0a800; color: #111827; }
 .mk.alt.sel { box-shadow: 0 0 0 5px rgba(224,168,0,.45), 0 1px 4px rgba(0,0,0,.35); }
+
+.chips.rub { margin: 2px 0 6px; }
+.chips.rub .chip b { font-weight: 700; opacity: .55; margin-left: 2px; }
+.chips.rub .chip.on b { opacity: .8; }
+.rubhd { font-size: 12.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--mut); padding: 12px 2px 4px; }
+.rico { vertical-align: -2px; margin-right: 5px; flex: 0 0 auto; }
+.chip .rico { margin-right: 2px; }

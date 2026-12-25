@@ -263,7 +263,7 @@ function wantRoutes(rows) { // alle Abschnitte der aktuellen Reihenfolge laden
 
 /* ---------- Anzeige ---------- */
 let openId = null;       // Station in der Detailseite
-let moreOpen = false, spontOpen = false, selId = null;
+let moreOpen = false, moreTyp = null, spontOpen = false, selId = null;
 let mapOpen = false;
 function render() {
   document.title = tour.tour.titel;
@@ -350,7 +350,20 @@ function renderRoute(rows) {
   const extra = [...prog.skipped.map(id => ({ o: S[id], sk: true })), ...tour.stationen.filter(s => s.nur_alternative && !prog.order.includes(s.id) && !prog.done.includes(s.id) && s.typ !== 'parken').map(o => ({ o }))];
   if (extra.length) {
     h += '<button class="sect" id="b-more">' + (moreOpen ? '▾' : '▸') + ' Weitere Orte (' + extra.length + ')</button>';
-    if (moreOpen) h += '<div class="box list">' + extra.map(x => '<button class="li" data-det="' + esc(x.o.id) + '">' + thumb(x.o) + '<span class="tx"><span class="n">' + esc(x.o.name) + '</span><span class="m">' + esc(x.sk ? 'übersprungen' : [TYP_LABEL[x.o.typ], x.o.oeffnung].filter(Boolean).join(' · ')) + '</span></span><span class="chev">›</span></button>').join('') + '</div>';
+    if (moreOpen) {
+      const from = rows[0] ? rows[0].st : S.start;
+      const gs = RUBRIKEN.map(g => ({ g, l: extra.filter(x => g.typen.includes(x.o.typ)) })).filter(x => x.l.length);
+      const rest = extra.filter(x => !RUBRIKEN.some(g => g.typen.includes(x.o.typ)));
+      if (rest.length) gs.push({ g: { id: 'sonst', label: 'Sonstiges', icon: '📍' }, l: rest });
+      if (moreTyp && !gs.some(x => x.g.id === moreTyp)) moreTyp = null;
+      const item = x => { const wm = walkMin(dist(from, x.o)); return '<button class="li" data-det="' + esc(x.o.id) + '"><span class="tx"><span class="n">' + esc(x.o.name) + '</span><span class="m">' + rubIco(x.o.typ) + esc([moreTyp ? '' : rubrik(x.o), wm + ' Min zu Fuß', x.sk ? 'übersprungen' : ''].filter(Boolean).join(' · ')) + '</span></span><span class="chev">›</span></button>'; };
+      const byDist = l => l.slice().sort((a, b) => dist(from, a.o) - dist(from, b.o));
+      h += '<div class="box list"><div class="chips rub"><button class="chip' + (moreTyp ? '' : ' on') + '" data-rub="">Alle <b>' + extra.length + '</b></button>' +
+        gs.map(x => '<button class="chip' + (moreTyp === x.g.id ? ' on' : '') + '" data-rub="' + x.g.id + '">' + rubIco(x.g.id, true) + ' ' + esc(x.g.label) + ' <b>' + x.l.length + '</b></button>').join('') + '</div>';
+      h += moreTyp ? byDist(gs.find(x => x.g.id === moreTyp).l).map(item).join('')
+        : gs.map(x => '<div class="rubhd">' + esc(x.g.label) + '</div>' + byDist(x.l).map(item).join('')).join('');
+      h += '<p class="hint">Sortiert nach Fußweg ab ' + esc(shortName(from)) + '.</p></div>';
+    }
   }
   el.innerHTML = h; el.scrollTop = sc;
   el.querySelectorAll('.r').forEach(li => li.addEventListener('click', e => {
@@ -367,6 +380,7 @@ function renderRoute(rows) {
   const sm = $('#b-sugmap'); if (sm) sm.onclick = () => setView('map');
   const sp = $('#b-spont'); if (sp) sp.onclick = () => { spontOpen = !spontOpen; if (!spontOpen) activeFilter = null; renderLight(); };
   const mo = $('#b-more'); if (mo) mo.onclick = () => { moreOpen = !moreOpen; renderLight(); };
+  el.querySelectorAll('[data-rub]').forEach(b => b.onclick = () => { moreTyp = b.dataset.rub || null; renderLight(); });
   bindDrag($('#rl'));
 }
 
@@ -516,7 +530,7 @@ function renderDetail(rows) {
       const wm = first ? (cachedRoute(o, first) ? Math.max(1, Math.round(cachedRoute(o, first).d / (tour.tour.tempo_m_pro_min || 60))) : walkMin(dist(o, first))) : null;
       if (first) needRoute(o, first);
       const back = dist(o, tour.tour.start) < 30;
-      return '<div class="alt">' + thumb(o) + '<button class="tx"' + (S[o.id] ? ' data-det="' + esc(o.id) + '"' : '') + '><span class="n full">' + esc(o.name) + (back ? ' <span class="plan">geplant</span>' : '') + '</span>' + (wm != null ? '<span class="m">' + wm + ' Min zu Fuß</span>' : '') + '</button><button class="tausch" data-park="' + esc(o.id) + '" aria-label="Hier parken" title="Hier parken"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button></div>';
+      return '<div class="alt">' + '<button class="tx"' + (S[o.id] ? ' data-det="' + esc(o.id) + '"' : '') + '><span class="n full">' + esc(o.name) + (back ? ' <span class="plan">geplant</span>' : '') + '</span>' + (wm != null ? '<span class="m">' + rubIco('parken', true) + wm + ' Min zu Fuß</span>' : '') + '</button><button class="tausch" data-park="' + esc(o.id) + '" aria-label="Hier parken" title="Hier parken"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button></div>';
     }).join('') + '</div>';
     el.innerHTML = h + '</div>'; bindDetail(st); return;
   }
@@ -536,7 +550,7 @@ function renderDetail(rows) {
     '<button class="btn ic' + st3[3] + '" id="' + st3[0] + '" aria-label="' + st3[1] + '" title="' + st3[1] + '">' + st3[2] + '</button>' +
     '<button class="btn ic" id="b-onmap" aria-label="Auf der Karte" title="Auf der Karte">' + I.map + '</button></div>';
   const alts = r ? altsFor(st, rows) : [];
-  if (alts.length) h += '<div class="al"><div class="lab">STATTDESSEN</div>' + alts.map(w => { const o = S[w.ziel]; return '<div class="alt">' + thumb(o) + '<button class="tx" data-det="' + esc(o.id) + '"><span class="n full">' + esc(o.name) + '</span></button><button class="tausch" data-instead="' + esc(o.id) + '" aria-label="Tauschen" title="Tauschen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button></div>'; }).join('') + '</div>';
+  if (alts.length) h += '<div class="al"><div class="lab">STATTDESSEN</div>' + alts.map(w => { const o = S[w.ziel]; return '<div class="alt"><button class="tx" data-det="' + esc(o.id) + '"><span class="n full">' + esc(o.name) + '</span>' + (rubrik(o) || w.etikett === 'ursprünglich geplant' ? '<span class="m">' + rubIco(o.typ) + esc([rubrik(o), w.etikett === 'ursprünglich geplant' ? 'ursprünglich geplant' : ''].filter(Boolean).join(' · ')) + '</span>' : '') + '</button><button class="tausch" data-instead="' + esc(o.id) + '" aria-label="Tauschen" title="Tauschen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button></div>'; }).join('') + '</div>';
   const fk = []; if (st.adresse) fk.push(['Adresse', esc(st.adresse)]); if (st.oeffnung) fk.push(['Öffnungszeiten', esc(st.oeffnung)]); if (st.kosten) fk.push(['Kosten', esc(st.kosten)]);
   if (st.telefon) fk.push(['Telefon', '<a href="tel:' + esc(String(st.telefon).replace(/[^\d+]/g, '')) + '">' + esc(st.telefon) + '</a>']);
   if (fk.length) h += '<dl class="dl">' + fk.map(x => '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>').join('') + '</dl>';
@@ -583,6 +597,18 @@ function shareStation(st) {
 }
 /* ---------- Spontan: Vorschläge nach Bedürfnis oder Art ---------- */
 let activeFilter = null, suggestions = [], sugLayer = null;
+const RUBRIKEN = [
+  { id: 'essen', label: 'Essen', icon: '🍺', typen: ['wirtshaus', 'essen'] },
+  { id: 'cafe', label: 'Cafés', icon: '☕', typen: ['cafe'] },
+  { id: 'museum', label: 'Museen', icon: '🖼️', typen: ['museum'] },
+  { id: 'sehen', label: 'Sehenswertes', icon: '🏛️', typen: ['sehenswuerdigkeit'] },
+  { id: 'markt', label: 'Märkte', icon: '🎄', typen: ['markt'] },
+  { id: 'spiel', label: 'Spielplätze', icon: '🛝', typen: ['spielplatz', 'indoor-spielplatz'] }
+];
+const RUB_SVG = {'essen': '<path d="M7 3v7a2 2 0 0 0 2 2v9"/><path d="M11 3v7a2 2 0 0 1-2 2"/><path d="M9 3v6"/><path d="M17 21V3c-2 1.5-3 4-3 7h3"/>', 'cafe': '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>', 'museum': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>', 'sehen': '<path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M3 10l9-6 9 6z"/>', 'markt': '<path d="M12 3 6 11h3l-4 6h14l-4-6h3z"/><path d="M12 17v4"/>', 'spiel': '<path d="M4 21V5h4l9 16"/><path d="M4 11h5"/><path d="M14 21h6"/>', 'parken': '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>', 'sonst': '<path d="M12 21.5s-6.5-6.9-6.5-12a6.5 6.5 0 0 1 13 0c0 5.1-6.5 12-6.5 12z"/><circle cx="12" cy="9.5" r="2.4"/>'};
+function rubGroup(t) { const g = RUBRIKEN.find(x => x.typen.includes(t)); return g ? g.id : t === 'parken' ? 'parken' : 'sonst'; }
+function rubIco(idOrTyp, isGroup) { const k = isGroup ? idOrTyp : rubGroup(idOrTyp); return '<svg class="rico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (RUB_SVG[k] || RUB_SVG.sonst) + '</svg>'; }
+function rubrik(o) { return TYP_LABEL[o.typ] || ''; }
 const TYP_LABEL = { cafe: 'Café', sehenswuerdigkeit: 'Sehenswürdigkeit', museum: 'Museum', markt: 'Markt', wirtshaus: 'Wirtshaus', essen: 'Imbiss', spielplatz: 'Spielplatz', 'indoor-spielplatz': 'Indoor-Spielplatz' };
 const LETTERS = 'ABCDEF';
 function filterBox(st, r) {
