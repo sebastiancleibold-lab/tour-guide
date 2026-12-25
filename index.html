@@ -20,16 +20,13 @@
 <section id="v-map" class="view" aria-label="Karte">
   <div id="map"></div>
   <div class="mpill"><span id="m-info">Route</span><button id="b-all">Alle zeigen</button></div>
-  <div class="edge l"></div><div class="edge r"></div>
   <button id="b-me" class="mme" title="Mein Standort">◎</button>
   <div id="m-card" class="mcard hidden"></div>
 </section>
 <section id="v-set" class="view hidden" aria-label="Einstellungen"></section>
 <section id="detail" class="hidden" aria-label="Details"></section>
-<header id="topbar">
-  <div class="seg"><button id="s-route" class="on">Route</button><button id="s-map">Karte</button><i></i></div>
-  <button id="b-gear" title="Einstellungen" aria-label="Einstellungen">⚙︎</button>
-</header>
+<button id="b-gear" title="Einstellungen" aria-label="Einstellungen">⚙︎</button>
+<button id="b-switch" aria-label="Zur Karte"><b>🗺️</b><small>Karte</small></button>
 <div id="toast" class="toast hidden"></div>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="app.js"></script>

@@ -206,7 +206,7 @@ function moveFirst(id) { prog.order = prog.order.filter(x => x !== id); prog.ski
 function restore(id) { // übersprungene Station wieder an ihre Plan-Position
   prog.skipped = prog.skipped.filter(x => x !== id);
   const plan = planIds(); const pi = plan.indexOf(id);
-  let at = prog.order.findIndex(x => plan.indexOf(x) > pi);
+  let at = pi < 0 ? -1 : prog.order.findIndex(x => plan.indexOf(x) > pi);
   if (at < 0) at = prog.order.length;
   prog.order.splice(at, 0, id); save(); render();
 }
@@ -303,10 +303,10 @@ function renderRoute(rows) {
   let h = '<div class="hd"><small>' + esc(d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' })) + '</small><h1>' + esc(tour.tour.titel) + '</h1>' + (tour.tour.wetter ? '<div class="wx">' + esc(tour.tour.wetter) + '</div>' : '') + '</div>' + headChips(rows);
   h += '<ol class="rl" id="rl">';
   const s0 = S.start;
-  h += '<li class="r start' + (prog.started || prog.done.length ? ' done' : '') + '" data-id="start"><span class="nb">' + (isPark() ? 'P' : '▶') + '</span><span class="tx"><span class="n">' + esc(isPark() ? 'Parken: ' + s0.name : s0.name) + '</span><span class="m">' + esc(s0.adresse || 'Start') + '</span></span><span class="t">' + esc(tour.tour.start.zeit) + '</span></li>';
-  prog.done.forEach(id => { h += '<li class="r done" data-id="' + esc(id) + '"><span class="nb">✓</span><span class="tx"><span class="n">' + esc(shortName(S[id])) + '</span><span class="m">erledigt</span></span><span class="t"></span></li>'; });
+  h += '<li class="r start' + (prog.started || prog.done.length ? ' done' : '') + '" data-id="start"><div class="rc"><span class="nb">' + (isPark() ? 'P' : '▶') + '</span><span class="tx"><span class="n">' + esc(isPark() ? 'Parken: ' + s0.name : s0.name) + '</span><span class="m">' + esc(s0.adresse || 'Start') + '</span></span><span class="t">' + esc(tour.tour.start.zeit) + '</span></div></li>';
+  prog.done.forEach(id => { h += '<li class="r done" data-id="' + esc(id) + '"><div class="rc"><span class="nb">✓</span><span class="tx"><span class="n">' + esc(shortName(S[id])) + '</span><span class="m">erledigt</span></span><span class="t"></span></div></li>'; });
   rows.forEach((r, i) => {
-    h += '<li class="r drag' + (i === 0 ? ' cur' : '') + '" data-id="' + esc(r.id) + '"><span class="nb">' + seqNo(r.id) + '</span><span class="tx"><span class="n">' + esc(shortName(r.st)) + '</span><span class="m">' + subLine(r, i === 0) + '</span></span><span class="t">' + (r.here ? 'jetzt' : hm(r.arr)) + '</span></li>';
+    h += '<li class="r drag' + (i === 0 ? ' cur' : '') + '" data-id="' + esc(r.id) + '"><button class="del" data-del="' + esc(r.id) + '">Löschen</button><div class="rc"><span class="nb">' + seqNo(r.id) + '</span><span class="tx"><span class="n">' + esc(shortName(r.st)) + '</span><span class="m">' + subLine(r, i === 0) + '</span></span><span class="t">' + (r.here ? 'jetzt' : hm(r.arr)) + '</span></div></li>';
   });
   h += '</ol>';
   if (rows.length > 1) h += '<p class="hint center">Gedrückt halten und schieben, um die Reihenfolge zu ändern.</p>';
@@ -322,7 +322,13 @@ function renderRoute(rows) {
     if (moreOpen) h += '<div class="box list">' + extra.map(x => '<button class="li" data-det="' + esc(x.o.id) + '">' + thumb(x.o) + '<span class="tx"><span class="n">' + esc(x.o.name) + '</span><span class="m">' + esc(x.sk ? 'übersprungen' : [TYP_LABEL[x.o.typ], x.o.oeffnung].filter(Boolean).join(' · ')) + '</span></span><span class="chev">›</span></button>').join('') + '</div>';
   }
   el.innerHTML = h; el.scrollTop = sc;
-  el.querySelectorAll('.r').forEach(li => li.addEventListener('click', () => { if (dragJustEnded) return; openDetail(li.dataset.id); }));
+  el.querySelectorAll('.r').forEach(li => li.addEventListener('click', e => {
+    if (dragJustEnded || swipeJustEnded) return;
+    if (e.target.closest('.del')) { removeStation(e.target.closest('.del').dataset.del); return; }
+    if (openSwipe) { closeSwipe(); return; }
+    openDetail(li.dataset.id);
+  }));
+  bindRowSwipe($('#rl'));
   el.querySelectorAll('[data-det]').forEach(b => b.onclick = () => openDetail(b.dataset.det));
   el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = activeFilter === b.dataset.filter ? null : b.dataset.filter; renderLight(); });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const z = b.dataset.go; activeFilter = null; spontOpen = false; moveFirst(z); toast('Als Nächstes: ' + S[z].name); });
@@ -396,6 +402,43 @@ function bindDrag(list) {
   if (!bindDrag.mouse) { bindDrag.mouse = true; }
   document.onmousemove = e => move(e.clientX, e.clientY, e);
   document.onmouseup = end;
+}
+
+/* ---------- Nach links wischen: Löschen ---------- */
+let openSwipe = null, swipeJustEnded = false;
+const DELW = 96;
+function closeSwipe() { if (openSwipe) { const rc = openSwipe.querySelector('.rc'); rc.style.transition = 'transform .2s ease'; rc.style.transform = ''; const li = openSwipe; setTimeout(() => li.classList.remove('sw'), 200); openSwipe = null; } }
+function bindRowSwipe(list) {
+  if (!list) return;
+  list.querySelectorAll('.r.drag').forEach(li => {
+    const rc = li.querySelector('.rc');
+    let sx = 0, sy = 0, dx = 0, mode = null, base = 0;
+    li.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; mode = null; base = openSwipe === li ? -DELW : 0; if (openSwipe && openSwipe !== li) closeSwipe(); }, { passive: true });
+    li.addEventListener('touchmove', e => {
+      if (mode === 'no' || list.classList.contains('dragging')) return;
+      const t = e.touches[0]; dx = t.clientX - sx; const dy = t.clientY - sy;
+      if (!mode) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) mode = 'x'; else if (Math.abs(dy) > 10) { mode = 'no'; return; } else return; }
+      if (e.cancelable) e.preventDefault();
+      li.classList.add('sw');
+      rc.style.transition = 'none';
+      rc.style.transform = 'translateX(' + Math.max(-DELW - 30, Math.min(0, base + dx)) + 'px)';
+    }, { passive: false });
+    li.addEventListener('touchend', () => {
+      if (mode !== 'x') return;
+      swipeJustEnded = true; setTimeout(() => swipeJustEnded = false, 350);
+      rc.style.transition = 'transform .2s ease';
+      if (base + dx < -DELW / 2) { rc.style.transform = 'translateX(' + -DELW + 'px)'; openSwipe = li; }
+      else { rc.style.transform = ''; setTimeout(() => li.classList.remove('sw'), 200); if (openSwipe === li) openSwipe = null; }
+    });
+  });
+}
+function removeStation(id) {
+  openSwipe = null;
+  prog.order = prog.order.filter(x => x !== id);
+  if (!prog.skipped.includes(id)) prog.skipped.push(id);
+  if (prog.here && prog.here.id === id) prog.here = null;
+  save(); renderLight();
+  toast(S[id].name + ' entfernt. Steht jetzt unten bei „Weitere Orte“.');
 }
 
 /* ---------- Detailseite ---------- */
@@ -691,7 +734,7 @@ function setView(v, focusId) {
   M.style.transform = v === 'map' ? 'translateX(0)' : 'translateX(' + (side * 100) + '%)';
   setView.side = 1;
   document.body.classList.toggle('onmap', v === 'map');
-  $('#s-route').classList.toggle('on', v === 'route'); $('#s-map').classList.toggle('on', v === 'map');
+  const sw = $('#b-switch'); sw.innerHTML = v === 'map' ? '<b>☰</b><small>Route</small>' : '<b>🗺️</b><small>Karte</small>'; sw.setAttribute('aria-label', v === 'map' ? 'Zur Route' : 'Zur Karte');
   mapOpen = v === 'map';
   if (v === 'map') {
     if (!map) initMap();
@@ -703,33 +746,7 @@ function setView(v, focusId) {
     else if (suggestions.length) { drawSuggestions.key = null; drawSuggestions(schedule()[0] ? schedule()[0].st : S.start); }
   }
 }
-function bindSwipe(el, edgeOnly) {
-  let sx = 0, sy = 0, dx = 0, mode = null; // null | 'x' | 'no'
-  el.addEventListener('touchstart', e => {
-    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0;
-    mode = (edgeOnly && sx > 28 && sx < innerWidth - 28) || e.touches.length > 1 ? 'no' : null;
-  }, { passive: true });
-  el.addEventListener('touchmove', e => {
-    if (mode === 'no' || document.querySelector('#rl.dragging')) return;
-    const t = e.touches[0]; dx = t.clientX - sx; const dy = t.clientY - sy;
-    if (!mode) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) mode = 'x'; else if (Math.abs(dy) > 10) { mode = 'no'; return; } else return; }
-    if (e.cancelable) e.preventDefault(); e.stopPropagation();
-    place(dx, false, dx < 0 ? 1 : -1);
-  }, { passive: false, capture: true });
-  const end = () => {
-    if (mode === 'x') {
-      const side = dx < 0 ? 1 : -1;
-      if (Math.abs(dx) > innerWidth * 0.22) { setView.side = view === 'route' ? side : -side; setView(view === 'route' ? 'map' : 'route'); }
-      else place(0, true, side);
-    }
-    mode = null;
-  };
-  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
-}
-bindSwipe($('#v-route'), false);
-bindSwipe($('#v-map'), true);
-$('#s-route').onclick = () => { if (view === 'route') $('#v-route').scrollTo({ top: 0, behavior: 'smooth' }); else setView('route'); };
-$('#s-map').onclick = () => setView('map');
+$('#b-switch').onclick = () => { closeSwipe(); setView(view === 'route' ? 'map' : 'route'); };
 $('#b-gear').onclick = openSet;
 setInterval(() => { if (tour && document.visibilityState === 'visible' && !document.querySelector('#rl.dragging')) renderLight(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tour) renderLight(); });
