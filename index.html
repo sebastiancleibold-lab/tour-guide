@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tour-Guide</title>
-<meta name="theme-color" content="#1e3a34">
+<meta name="theme-color" content="#f2f4f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tour-Guide">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -16,33 +16,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="top">
-  <div class="titles">
-    <h1 id="t-title">Tour-Guide</h1>
-    <div id="t-sub" class="sub"></div>
-  </div>
-  <div id="clock" class="clock"></div>
-  <button id="b-map" class="hbtn" title="Karte">🗺️<span>Karte</span></button>
-  <button id="b-tours" class="hbtn" title="Touren">☰<span>Touren</span></button>
-</header>
-<div id="banner" class="banner hidden"></div>
-
-<main id="main"></main>
-
-<section id="mapview" class="overlay hidden" aria-label="Karte">
-  <div class="ovbar"><button id="b-mapclose" class="btn small">✕ Schließen</button><span id="map-title" class="ovtitle">Karte</span></div>
+<main id="v-route" class="view"></main>
+<section id="v-map" class="view hidden" aria-label="Karte">
   <div id="map"></div>
-  <div class="mapbtns">
-    <button id="b-me" title="Mein Standort">◎</button>
-    <button id="b-all" title="Ganze Tour">⤢</button>
-  </div>
+  <div class="mpill"><span id="m-info">Route</span><button id="b-all">Alle zeigen</button></div>
+  <button id="b-me" class="mme" title="Mein Standort">◎</button>
+  <div id="m-card" class="mcard hidden"></div>
 </section>
-
-<section id="toursview" class="overlay sheetov hidden" aria-label="Touren">
-  <div class="ovbar"><button id="b-toursclose" class="btn small">✕ Schließen</button><span class="ovtitle">Touren</span></div>
-  <div id="tab-touren" class="tab"></div>
-</section>
-
+<section id="v-set" class="view hidden" aria-label="Einstellungen"></section>
+<section id="detail" class="hidden" aria-label="Details"></section>
+<nav class="tabbar">
+  <button id="t-route" class="on"><span>📍</span>Route</button>
+  <button id="t-map"><span>🗺️</span>Karte</button>
+  <button id="t-set"><span>⚙️</span>Einstellungen</button>
+</nav>
 <div id="toast" class="toast hidden"></div>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="app.js"></script>
