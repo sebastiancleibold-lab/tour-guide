@@ -516,7 +516,7 @@ function renderDetail(rows) {
   if (st.kindertipp) h += '<div class="note kid">👧 ' + esc(st.kindertipp) + '</div>';
   if (st.hinweis) h += '<div class="note">ℹ️ ' + esc(st.hinweis) + '</div>';
   h += '<div class="btnrow"><a class="btn primary" href="' + gmaps(st) + '" target="_blank" rel="noopener">🧭 Hinlaufen</a><button class="btn wa" id="b-share">💬 WhatsApp</button></div>';
-  h += '<div class="btnrow">' + (cur ? '<button class="btn ok" id="b-done">✓ Erledigt</button>' : done ? '<button class="btn" id="b-undo">Doch noch nicht erledigt</button>' : prog.skipped.includes(st.id) ? '<button class="btn" id="b-restore">Wieder einplanen</button>' : '<button class="btn" id="b-first">Als Nächstes</button>') + '<button class="btn" id="b-onmap">🗺️ Auf der Karte</button></div>';
+  h += '<div class="btnrow">' + (cur ? '<button class="btn ok" id="b-done">✓ Erledigt</button>' : done ? '<button class="btn" id="b-undo">Doch noch nicht erledigt</button>' : prog.skipped.includes(st.id) ? '<button class="btn" id="b-restore">Wieder einplanen</button>' : '<button class="btn" id="b-first">Als Nächstes</button>') + '<button class="btn" id="b-onmap">Auf der Karte</button></div>';
   const alts = r ? altsFor(st, rows) : [];
   if (alts.length) h += '<div class="al"><div class="lab">STATTDESSEN</div>' + alts.map(w => { const o = S[w.ziel]; return '<div class="alt">' + thumb(o) + '<button class="tx" data-det="' + esc(o.id) + '"><span class="n full">' + esc(o.name) + '</span></button><button class="tausch" data-instead="' + esc(o.id) + '" aria-label="Tauschen" title="Tauschen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button></div>'; }).join('') + '</div>';
   const fk = []; if (st.adresse) fk.push(['Adresse', esc(st.adresse)]); if (st.oeffnung) fk.push(['Öffnungszeiten', esc(st.oeffnung)]); if (st.kosten) fk.push(['Kosten', esc(st.kosten)]);
@@ -594,7 +594,7 @@ function filterBox(st, r) {
   if (!cands.length) return h + '<p class="hint">Gerade nichts Passendes offen' + (shut ? ' (' + shut + ' passende Orte haben dann zu)' : '') + '.</p>';
   h += '<div class="list">' + cands.map((c, i) => '<button class="li" data-go="' + esc(c.o.id) + '"><span class="sug">' + LETTERS[i] + '</span>' + thumb(c.o) + '<span class="tx"><span class="n">' + esc(c.o.name) + (c.alt ? ' <span class="plan">passt zum Plan</span>' : '') + '</span>' +
     '<span class="m">' + esc(c.alt && c.alt.grund ? c.alt.grund : (c.o.text || '').slice(0, 80)) + (c.zu ? ' · ' + esc(c.zu) : '') + '</span></span><span class="tm">' + c.w + ' Min</span></button>').join('') + '</div>';
-  return h + '<div class="btnrow"><button class="btn" id="b-sugmap">🗺️ Vorschläge auf der Karte</button></div><p class="hint">Antippen = als nächste Station einplanen, der Rest bleibt.' + (shut ? ' ' + shut + ' weitere passende Orte haben dann schon zu.' : '') + '</p>';
+  return h + '<div class="btnrow"><button class="btn" id="b-sugmap">Vorschläge auf der Karte</button></div><p class="hint">Antippen = als nächste Station einplanen, der Rest bleibt.' + (shut ? ' ' + shut + ' weitere passende Orte haben dann schon zu.' : '') + '</p>';
 }
 
 /* ---------- Einstellungen ---------- */
@@ -886,7 +886,7 @@ function setView(v, focusId, keepFocus) {
   M.style.transform = v === 'map' ? 'translateX(0)' : 'translateX(' + (side * 100) + '%)';
   setView.side = 1;
   document.body.classList.toggle('onmap', v === 'map');
-  const sw = $('#b-switch'); sw.innerHTML = v === 'map' ? '<b>☰</b><small>Route</small>' : '<b>🗺️</b><small>Karte</small>'; sw.setAttribute('aria-label', v === 'map' ? 'Zur Route' : 'Zur Karte');
+  const sw = $('#b-switch'); sw.innerHTML = v === 'map' ? '<b><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></b><small>Route</small>' : '<b><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></b><small>Karte</small>'; sw.setAttribute('aria-label', v === 'map' ? 'Zur Route' : 'Zur Karte');
   mapOpen = v === 'map';
   if (v === 'map') {
     if (!map) initMap();
