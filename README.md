@@ -32,3 +32,10 @@ Beispiel: `tours/regensburg-2026-12-20.json`. Pflicht: `tour.titel`, `tour.datum
 | sonst | `adresse`, `oeffnung`, `text`, `kindertipp`, `quellen[]` (`titel`, `url`) |
 
 Reihenfolge der Stationen in der Datei = geplante Route. Wählt man eine Alternative, die weiter hinten im Plan liegt, werden die Stationen dazwischen übersprungen (Fixpunkte bleiben) und lassen sich im Plan wieder aufnehmen.
+
+## Bedienung (ab Version 8)
+
+- Leiste unten: **Route** (Stationsliste), **Karte** (Vollbild mit Fußwegen und Nummern), **Einstellungen** (Touren laden, teilen, zurücksetzen).
+- Station antippen: Detailseite mit Foto, Hinlaufen, WhatsApp und Alternativen zum Tauschen.
+- Station gedrückt halten und schieben: Reihenfolge ändern.
+- Fußwege kommen vom OSM-Fußgänger-Routing (routing.openstreetmap.de, FOSSGIS) und werden auf dem Gerät gespeichert. Ohne Netz zeigt die Karte gestrichelte Luftlinien.
