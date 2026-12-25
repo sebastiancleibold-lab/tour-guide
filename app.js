@@ -761,10 +761,10 @@ function renderFocus(rows) {
       pts.push([O.lat, O.lon]);
     }
     if (f.next) { L.polyline(legPts(F, f.next), { color: '#9aa3ad', weight: 4, dashArray: '2 7', interactive: false }).addTo(layer); const mn = L.marker([f.next.lat, f.next.lon], { icon: ic('', seqNo(f.next.id)) }).on('click', () => selectMarker(f.next.id)).addTo(layer); lab(mn, 'danach'); pts.push([f.next.lat, f.next.lon]); }
-    const mf = L.marker([F.lat, F.lon], { icon: ic('cur sel', seqNo(F.id) || F.icon || '•'), zIndexOffset: 1000 }).on('click', () => selectMarker(F.id)).addTo(layer);
+    const mf = L.marker([F.lat, F.lon], { icon: ic('cur sel', seqNo(F.id) || rubIco(F.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: 1000 }).on('click', () => selectMarker(F.id)).addTo(layer);
     if (O) lab(mf, wmin(O, F) + ' Min');
     f.alts.forEach((x, i) => {
-      L.marker([x.o.lat, x.o.lon], { icon: ic('alt' + (selId === x.o.id ? ' sel' : ''), x.o.icon || '•'), zIndexOffset: selId === x.o.id ? 1500 : 0 }).on('click', () => selectMarker(x.o.id)).addTo(layer);
+      L.marker([x.o.lat, x.o.lon], { icon: ic('alt' + (selId === x.o.id ? ' sel' : ''), rubIco(x.o.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: selId === x.o.id ? 1500 : 0 }).on('click', () => selectMarker(x.o.id)).addTo(layer);
       pts.push([x.o.lat, x.o.lon]);
     });
     $('#m-info').textContent = shortName(F) + ' · ' + (f.alts.length ? f.alts.length + ' Alternative' + (f.alts.length > 1 ? 'n' : '') : 'keine Alternativen');
@@ -827,7 +827,7 @@ function renderMap(rows) {
     const inPlan = shown.has(st.id);
     if (!inPlan && selId !== st.id) return;
     const cls = (cur ? 'cur' : prog.done.includes(st.id) ? 'done' : inPlan ? '' : 'alt') + (selId === st.id ? ' sel' : '');
-    const m = L.marker([st.lat, st.lon], { icon: ic(cls, inPlan ? seqNo(st.id) : (st.icon || '•')), zIndexOffset: cur ? 1000 : 0 }).on('click', () => selectMarker(st.id)).addTo(layer);
+    const m = L.marker([st.lat, st.lon], { icon: ic(cls, inPlan ? seqNo(st.id) : rubIco(st.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: cur ? 1000 : 0 }).on('click', () => selectMarker(st.id)).addTo(layer);
     markers[st.id] = m;
   });
   if (!fitted) { map.invalidateSize(); fitAll(); fitted = true; setTimeout(() => { map.invalidateSize(); if (!suggestions.length && !selId) fitAll(); }, 300); }
@@ -843,7 +843,7 @@ function renderMapCard(rows) {
   const sg = suggestions.find(x => x.o.id === id);
   if (!id || !S[id]) { el.classList.add('hidden'); return; }
   const st = S[id], r = rows.find(x => x.id === id);
-  const n = id === 'start' ? (isPark() ? 'P' : '▶') : sg && !r ? sg.label : seqNo(id) || st.icon || '•';
+  const n = id === 'start' ? (isPark() ? 'P' : '▶') : sg && !r ? sg.label : seqNo(id) || '•';
   const sub = id === 'start' ? (st.adresse || 'Start') : r ? (r.here ? 'Ihr seid hier' : hm(r.arr) + ' · ' + r.walk + ' Min zu Fuß') : prog.done.includes(id) ? 'erledigt' : 'nicht im Plan';
   el.innerHTML = '<span class="nb' + (sg && !r ? ' sugm' : '') + '">' + esc(n) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + (id === 'start' ? rubIco('parken', true) : rubIco(st.typ)) + esc(sub) + '</span></span>' +
     (sg && !r ? '<button class="a" id="mc-first">Als Nächstes</button>' : '');
