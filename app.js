@@ -797,10 +797,10 @@ function renderMapCard(rows) {
   const st = S[id], r = rows.find(x => x.id === id);
   const n = id === 'start' ? (isPark() ? 'P' : '▶') : sg && !r ? sg.label : seqNo(id) || st.icon || '•';
   const sub = id === 'start' ? (st.adresse || 'Start') : r ? (r.here ? 'Ihr seid hier' : hm(r.arr) + ' · ' + r.walk + ' Min zu Fuß') : prog.done.includes(id) ? 'erledigt' : 'nicht im Plan';
-  el.innerHTML = '<span class="nb' + (sg && !r ? ' sugm' : '') + '">' + esc(n) + '</span><span class="tx"><span class="n">' + esc(shortName(st)) + '</span><span class="m">' + esc(sub) + '</span></span>' +
-    (sg && !r ? '<button class="a" id="mc-first">Als Nächstes</button>' : '') + '<button class="a" id="mc-det">Details ›</button>';
+  el.innerHTML = '<span class="nb' + (sg && !r ? ' sugm' : '') + '">' + esc(n) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + esc(sub) + '</span></span>' +
+    (sg && !r ? '<button class="a" id="mc-first">Als Nächstes</button>' : '');
   el.classList.remove('hidden');
-  $('#mc-det').onclick = () => openDetail(id);
+  el.onclick = e => { if (!e.target.closest('button')) openDetail(id); };
   const f = $('#mc-first'); if (f) f.onclick = () => { moveFirst(id); activeFilter = null; spontOpen = false; selId = null; toast('Als Nächstes: ' + st.name); };
 }
 function drawSuggestions(st) {
@@ -920,10 +920,5 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 
-// iOS 26 als Home-Bildschirm-App: das Fenster ist teils um die Statusleiste zu kurz, unten bleibt ein Streifen.
-function fixGap() {
-  const sa = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  const g = sa ? Math.max(0, Math.min(80, screen.height - innerHeight)) : 0;
-  document.documentElement.style.setProperty('--gap', (innerWidth < innerHeight ? g : 0) + 'px');
-}
-fixGap(); addEventListener('resize', fixGap); addEventListener('orientationchange', () => setTimeout(fixGap, 300));
+// iOS 26: nach dem Wachsen der Home-Bildschirm-App Karte neu vermessen
+addEventListener('resize', () => { if (map) map.invalidateSize(); });
