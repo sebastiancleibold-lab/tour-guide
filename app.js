@@ -455,8 +455,18 @@ function removeStation(id) {
 }
 
 /* ---------- Detailseite ---------- */
-function openDetail(id) { if (!S[id]) return; openId = id; $('#detail').classList.remove('hidden'); document.body.classList.add('det'); renderDetail(schedule()); $('#detail').scrollTop = 0; }
-function closeDetail() { openId = null; $('#detail').classList.add('hidden'); document.body.classList.remove('det'); }
+let detStack = []; // Rückweg: von welcher Detailseite man kam (mit Scrollposition)
+function openDetail(id, push) {
+  if (!S[id]) return;
+  if (push && openId && openId !== id) detStack.push({ id: openId, sc: $('#detail').scrollTop }); else if (!push) detStack = [];
+  openId = id; $('#detail').classList.remove('hidden'); document.body.classList.add('det'); renderDetail(schedule()); $('#detail').scrollTop = 0;
+}
+function goBack() {
+  const prev = detStack.pop();
+  if (prev && S[prev.id]) { openId = prev.id; renderDetail(schedule()); $('#detail').scrollTop = prev.sc; return; }
+  closeDetail();
+}
+function closeDetail() { detStack = []; openId = null; $('#detail').classList.add('hidden'); document.body.classList.remove('det'); }
 function renderDetail(rows) {
   const el = $('#detail'); const st = S[openId]; if (!st) return closeDetail();
   const k = rows.findIndex(r => r.id === st.id), r = rows[k], cur = k === 0;
@@ -500,7 +510,7 @@ function renderDetail(rows) {
 }
 function bindDetail(st) {
   const el = $('#detail'), on = (id, f) => { const b = el.querySelector('#' + id); if (b) b.onclick = f; };
-  on('b-back', closeDetail);
+  on('b-back', goBack);
   on('b-share', () => shareStation(st));
   on('b-done', () => { closeDetail(); markDone(st.id); });
   on('b-undo', () => { closeDetail(); undoDone(st.id); });
@@ -509,7 +519,7 @@ function bindDetail(st) {
   on('b-onmap', () => openFocus(st.id));
   on('b-copyadr', async () => { try { await navigator.clipboard.writeText(st.adresse); toast('Adresse kopiert'); } catch (e) { toast(st.adresse); } });
   on('b-arrived', () => { prog.started = true; save(); closeDetail(); renderLight(); });
-  el.querySelectorAll('[data-det]').forEach(b => b.onclick = () => openDetail(b.dataset.det));
+  el.querySelectorAll('[data-det]').forEach(b => b.onclick = () => openDetail(b.dataset.det, true));
   el.querySelectorAll('[data-park]').forEach(b => b.onclick = () => chooseStart(b.dataset.park));
   el.querySelectorAll('[data-instead]').forEach(b => b.onclick = () => replaceStation(st.id, b.dataset.instead));
 }
@@ -713,8 +723,9 @@ function renderFocusCard(rows, f) {
   const mins = from && st !== from ? wmin(st, from) : null;
   const sub = f.park ? (st.adresse || '') + (mins ? ' · ' + mins + ' Min zu Fuß zu ' + shortName(f.target) : '') : (mins ? mins + ' Min zu Fuß' + (f.k > 0 ? ' von ' + shortName(f.origin) : '') : '') + (alt && alt.w && alt.w.grund ? ' · ' + alt.w.grund : '');
   const nb = f.park && (alt || id === 'start') ? 'P' : alt ? (st.icon || '•') : seqNo(st.id) || st.icon || '•';
-  el.innerHTML = '<span class="nb' + (alt ? ' sugm' : '') + '">' + esc(nb) + '</span><span class="tx"><span class="n">' + esc(shortName(st)) + '</span><span class="m">' + esc(sub) + '</span></span>' +
-    (alt ? '<button class="a" id="mc-swap">' + (f.park ? 'Hier parken' : 'Tauschen') + '</button>' : '') + (id.startsWith && id.startsWith('__') ? '' : '<button class="a" id="mc-det">Details ›</button>');
+  el.innerHTML = alt
+    ? '<span class="nb sugm">' + esc(nb) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span>' + (mins ? '<span class="m">' + mins + ' Min zu Fuß</span>' : '') + '</span><button class="tausch" id="mc-swap" aria-label="' + (f.park ? 'Hier parken' : 'Tauschen') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button>'
+    : '<span class="nb">' + esc(nb) + '</span><span class="tx"><span class="n">' + esc(shortName(st)) + '</span><span class="m">' + esc(sub) + '</span></span>' + (id.startsWith && id.startsWith('__') ? '' : '<button class="a" id="mc-det">Details ›</button>');
   el.classList.remove('hidden');
   const d = $('#mc-det'); if (d) d.onclick = () => openDetail(id);
   const sw = $('#mc-swap'); if (sw) sw.onclick = () => {
