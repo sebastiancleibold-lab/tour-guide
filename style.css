@@ -105,7 +105,9 @@ a { color: inherit; }
 .al .lab { margin: 0 0 4px; }
 .alt { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .alt .tx .m { white-space: normal; }
-.tausch { color: var(--acc); font-weight: 700; font-size: 14px; padding: 8px 4px; }
+.tausch { flex: 0 0 40px; height: 40px; border-radius: 50%; background: var(--acc-soft); color: var(--acc); display: flex; align-items: center; justify-content: center; }
+.tausch:active { transform: scale(.92); }
+.tx .n.full { white-space: normal; overflow: visible; line-height: 1.25; }
 .adr { display: flex; gap: 10px; align-items: center; background: var(--card); border-radius: 12px; padding: 10px 12px; margin: 12px 0; font-weight: 600; }
 .adr span { flex: 1; }
 .dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; margin: 18px 0 0; }
