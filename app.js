@@ -287,9 +287,19 @@ function slotWeiter(st) {
   [{ ziel: o, etikett: 'ursprünglich geplant' }, ...(st.weiter || []), ...(S[o].weiter || [])].forEach(w => { if (!m.has(w.ziel)) m.set(w.ziel, w); });
   return [...m.values()];
 }
+// Alternativen: aus der Tour-Datei, dazu alle Orte derselben Art (nach Entfernung), ohne eingeplante
+const TYP_GRUPPE = { essen: 'wirtshaus', 'indoor-spielplatz': 'spielplatz' };
+const grp = t => TYP_GRUPPE[t] || t;
 function altsFor(st, rows) {
   const inOrder = new Set(rows.map(r => r.id));
-  return slotWeiter(st).filter(w => S[w.ziel] && w.ziel !== 'start' && w.ziel !== st.id && !prog.done.includes(w.ziel) && !inOrder.has(w.ziel));
+  const ok = id => S[id] && id !== 'start' && id !== st.id && !prog.done.includes(id) && !inOrder.has(id);
+  const l = slotWeiter(st).filter(w => ok(w.ziel));
+  const have = new Set(l.map(w => w.ziel));
+  const o = prog.slot && S[prog.slot[st.id]];
+  const typs = new Set([st.typ, o && o.typ].filter(t => t && t !== 'parken' && t !== 'verkehr').map(grp));
+  if (typs.size) tour.stationen.filter(x => typs.has(grp(x.typ)) && !have.has(x.id) && ok(x.id))
+    .sort((a, b) => dist(st, a) - dist(st, b)).forEach(x => l.push({ ziel: x.id, etikett: 'gleiche Art' }));
+  return l;
 }
 function shortName(st) { return st.kurz || st.name; }
 function photoHero(st) {
@@ -734,9 +744,9 @@ function renderFocusCard(rows, f) {
   const nb = f.park && (alt || id === 'start') ? 'P' : alt ? (st.icon || '•') : seqNo(st.id) || st.icon || '•';
   el.innerHTML = alt
     ? '<span class="nb sugm">' + esc(nb) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span>' + (mins ? '<span class="m">' + mins + ' Min zu Fuß</span>' : '') + '</span><button class="tausch" id="mc-swap" aria-label="' + (f.park ? 'Hier parken' : 'Tauschen') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></button>'
-    : '<span class="nb">' + esc(nb) + '</span><span class="tx"><span class="n">' + esc(shortName(st)) + '</span><span class="m">' + esc(sub) + '</span></span>' + (id.startsWith && id.startsWith('__') ? '' : '<button class="a" id="mc-det">Details ›</button>');
+    : '<span class="nb">' + esc(nb) + '</span><span class="tx"><span class="n full">' + esc(st.name) + '</span><span class="m">' + esc(sub) + '</span></span>';
   el.classList.remove('hidden');
-  const d = $('#mc-det'); if (d) d.onclick = () => openDetail(id);
+  el.onclick = alt || (id.startsWith && id.startsWith('__')) ? null : e => { if (!e.target.closest('button')) openDetail(id); };
   const sw = $('#mc-swap'); if (sw) sw.onclick = () => {
     if (f.park) { chooseStart(st.id); selId = null; }
     else { replaceStation(mapFocus, st.id); closeDetail(); mapFocus = st.id; focusBack = st.id; focusStack = []; selId = null; }
@@ -780,7 +790,7 @@ function renderMap(rows) {
 }
 function selectMarker(id) { selId = id; if (mapFocus) renderMap(schedule()); else renderMapCard(schedule()); }
 function renderMapCard(rows) {
-  const el = $('#m-card');
+  const el = $('#m-card'); el.onclick = null;
   const id = selId || (rows[0] && rows[0].id);
   const sg = suggestions.find(x => x.o.id === id);
   if (!id || !S[id]) { el.classList.add('hidden'); return; }
@@ -909,3 +919,11 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   startGeo(false);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
+
+// iOS 26 als Home-Bildschirm-App: das Fenster ist teils um die Statusleiste zu kurz, unten bleibt ein Streifen.
+function fixGap() {
+  const sa = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const g = sa ? Math.max(0, Math.min(80, screen.height - innerHeight)) : 0;
+  document.documentElement.style.setProperty('--gap', (innerWidth < innerHeight ? g : 0) + 'px');
+}
+fixGap(); addEventListener('resize', fixGap); addEventListener('orientationchange', () => setTimeout(fixGap, 300));
