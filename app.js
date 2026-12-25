@@ -36,22 +36,6 @@ function fixFor(id) { return (tour.fixpunkte || []).find(f => f.station === id);
 function gmaps(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + st.lat + ',' + st.lon + '&travelmode=walking'; }
 function gdrive(st) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(st.adresse || (st.lat + ',' + st.lon)) + '&travelmode=driving'; }
 function adrive(st) { return 'https://maps.apple.com/?daddr=' + encodeURIComponent(st.adresse || (st.lat + ',' + st.lon)) + '&dirflg=d'; }
-function startBox(full) {
-  const s0 = S.start; const isPark = s0.typ === 'parken' || /park|garage/i.test(s0.name || '');
-  if (!full) return '<div class="startmini"><span>' + (isPark ? '🅿️' : '📍') + ' ' + esc(s0.name) + (s0.adresse ? ' · ' + esc(s0.adresse) : '') + '</span><button class="btn small" id="b-startopen">Details</button></div>';
-  let h = '<div class="startbox"><div class="kicker">' + (isPark ? 'Anfahrt · Parken' : 'Start') + ' · ' + esc(tour.tour.start.zeit) + ' Uhr</div><div class="st-name">' + esc(s0.name) + '</div>';
-  if (s0.adresse) h += '<div class="adr"><span>' + esc(s0.adresse) + '</span><button class="btn small" id="b-copyadr">Kopieren</button></div>';
-  if (s0.text) h += '<p class="hint" style="margin:6px 0">' + esc(s0.text) + '</p>';
-  h += '<div class="btnrow"><a class="btn primary" href="' + gdrive(s0) + '" target="_blank" rel="noopener">🚗 Google Maps</a><a class="btn" href="' + adrive(s0) + '" target="_blank" rel="noopener">Apple Karten</a></div>';
-  if (s0.telefon) h += '<p class="hint" style="margin:0 0 8px">Telefon: <a href="tel:' + esc(String(s0.telefon).replace(/[^\d+]/g, '')) + '">' + esc(s0.telefon) + '</a></p>';
-  h += '<div class="btnrow" style="margin-top:0"><button class="btn small" id="b-arrived">✓ Angekommen' + (isPark ? ', geparkt' : '') + '</button></div></div><hr class="sep">';
-  return h;
-}
-function bindStartBox() {
-  const c = $('#b-copyadr'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(S.start.adresse); toast('Adresse kopiert'); } catch (e) { toast(S.start.adresse); } };
-  const a = $('#b-arrived'); if (a) a.onclick = () => { prog.started = true; save(); renderLight(); };
-  const o = $('#b-startopen'); if (o) o.onclick = () => { prog.started = false; save(); renderLight(); $('#tab-jetzt').scrollTop = 0; };
-}
 function amaps(st) { return 'https://maps.apple.com/?daddr=' + st.lat + ',' + st.lon + '&dirflg=w&q=' + encodeURIComponent(st.name); }
 
 /* ---------- Format tour-guide/1.0 (Ort-Pool + Plan + Alternativen) in das App-Format umwandeln ---------- */
@@ -215,7 +199,7 @@ function markDone(id) {
   prog.order = prog.order.filter(x => x !== id);
   prog.skipped = prog.skipped.filter(x => x !== id);
   if (!prog.done.includes(id)) prog.done.push(id);
-  save(); render(); $('#tab-jetzt').scrollTop = 0;
+  save(); render(); $('#main').scrollTop = 0;
 }
 function moveFirst(id) { prog.order = prog.order.filter(x => x !== id); prog.skipped = prog.skipped.filter(x => x !== id); prog.done = prog.done.filter(x => x !== id); prog.order.unshift(id); save(); render(); }
 function restore(id) { // übersprungene Station wieder an ihre Plan-Position
@@ -235,9 +219,8 @@ function render() {
   document.title = tour.tour.titel;
   const rows = schedule();
   renderBanner(rows);
-  renderMap(rows);
-  renderNow(rows);
-  renderPlan(rows);
+  renderMain(rows);
+  if (mapOpen) renderMap(rows);
   renderTours();
 }
 function renderBanner(rows) {
@@ -263,92 +246,168 @@ function stationPhoto(st) {
   return '<div class="photo ph">' + (st.icon || '🏛️') + '</div>';
 }
 
-function renderNow(rows) {
-  const el = $('#tab-jetzt');
-  if (!rows.length) {
-    el.innerHTML = '<div class="kicker">Geschafft</div><div class="st-name">Alle Stationen erledigt 🎉</div>' +
-      '<div class="btnrow"><a class="btn dark" href="' + gmaps(S.start) + '" target="_blank" rel="noopener">🚶 Zurück zum Start (' + esc(S.start.name) + ')</a></div>' + (S.start.adresse ? '<p class="hint">' + esc(S.start.adresse) + '</p>' : '') +
-      '<div class="btnrow"><button class="btn small" id="b-reset2">Tour neu beginnen</button></div>';
-    $('#b-reset2').onclick = () => { if (confirmReset()) resetProg(); };
-    return;
+
+/* ---------- Hauptansicht: übersichtliche Stationsliste ---------- */
+let openId = null;      // aufgeklappte Station
+let altOpen = null;     // Station, deren Alternativen aufgeklappt sind
+let moreOpen = false;   // weitere Orte aufgeklappt
+let mapOpen = false;
+function seqNo(id) { const k = [...prog.done, ...prog.order.filter(x => x !== 'start')].indexOf(id); return k < 0 ? 0 : k + 1; }
+function altsFor(st, rows) { // Alternativen zu einer Station (aus der Tour-Datei)
+  const inOrder = new Set(rows.map(r => r.id));
+  const next = rows[rows.findIndex(r => r.id === st.id) + 1];
+  return (st.weiter || []).filter(w => S[w.ziel] && w.ziel !== 'start' && w.ziel !== st.id && !prog.done.includes(w.ziel) && !(next && w.ziel === next.id) && !inOrder.has(w.ziel));
+}
+function badge(r) {
+  let b = '';
+  if (r.fix) b += '<span class="fix ' + r.state + '">' + esc(r.fix.zeit) + ' ' + esc(r.fix.text) + (r.state === 'bad' ? ' · ' + r.diff + ' min zu spät' : r.state === 'warn' ? ' · knapp' : '') + '</span>';
+  if (r.zu) b += '<span class="fix bad">' + esc(r.zu) + '</span>';
+  return b;
+}
+function details(st, r, isCur) {
+  let h = '<div class="det">' + stationPhoto(st);
+  if (r) {
+    const here = me && isTourDay() ? dist(me, st) : null;
+    h += '<div class="dist">' + (here != null ? '<span><b>' + fmtDist(here) + '</b> · <b>' + walkMin(here) + ' min</b> zu Fuß</span>' : '<span><b>' + r.walk + ' min</b> Weg</span>') +
+      (r.here ? '<span>Da seit <b>' + hm(r.arr) + '</b></span>' : '<span>Ankunft ca. <b>' + hm(r.arr) + '</b></span>') + '</div>';
   }
-  const r = rows[0], st = r.st, fix = r.fix;
-  const here = me ? dist(me, st) : null;
-  const atSt = r.here || (here != null && here < 70);
-  const showStart = !prog.started && !prog.done.length;
-  let h = showStart ? startBox(true) : '';
-  h += (tour.filter && tour.filter.length) ? filterBox(st, r) : '';
-  h += '<div class="kicker">' + (atSt ? 'Du bist da' : 'Nächste Station') + (fix ? ' · ' + esc(fix.text) + ' ' + esc(fix.zeit) : '') + '</div>';
-  h += '<div class="st-name">' + esc(st.name) + '</div>';
-  h += stationPhoto(st);
-  h += '<div class="dist">';
-  if (here != null) h += '<span><b>' + fmtDist(here) + '</b> entfernt</span><span><b>' + walkMin(here) + ' min</b> zu Fuß</span>';
-  else h += '<span><b>' + r.walk + ' min</b> zu Fuß (geschätzt)</span>';
-  h += r.here ? '<span>Da seit <b>' + hm(r.arr) + '</b></span></div>' : '<span>Ankunft ca. <b>' + hm(r.arr) + '</b></span></div>';
-  if (r.zu) h += '<div class="kid" style="background:var(--bad-soft)">🚪 ' + esc(r.zu) + '</div>';
-  if (fix && r.state !== 'ok') h += '<div class="kid" style="background:var(--' + (r.state === 'bad' ? 'bad' : 'warn') + '-soft)">' + (r.state === 'bad' ? '⚠️ Ihr kommt ca. ' + r.diff + ' min zu spät.' : '⏱ Wird knapp: Ankunft ca. ' + hm(r.arr) + '.') + '</div>';
-  h += '<div class="btnrow"><a class="btn primary" href="' + gmaps(st) + '" target="_blank" rel="noopener">🚶 Hinlaufen</a>' +
-       '<a class="btn" href="' + amaps(st) + '" target="_blank" rel="noopener">Apple Karten</a></div>';
   if (st.text) h += '<p>' + esc(st.text) + '</p>';
   h += '<dl class="facts">';
   if (st.adresse) h += '<dt>Adresse</dt><dd>' + esc(st.adresse) + '</dd>';
   if (st.oeffnung) h += '<dt>Geöffnet</dt><dd>' + esc(st.oeffnung) + '</dd>';
   if (st.kosten) h += '<dt>Kosten</dt><dd>' + esc(st.kosten) + '</dd>';
   if (st.telefon) h += '<dt>Telefon</dt><dd><a href="tel:' + esc(String(st.telefon).replace(/[^\d+]/g, '')) + '">' + esc(st.telefon) + '</a></dd>';
-  if (st.dauer_min) h += '<dt>Aufenthalt</dt><dd>ca. ' + st.dauer_min + ' min (bis ca. ' + hm(r.end) + ')</dd>';
+  if (st.dauer_min && r) h += '<dt>Aufenthalt</dt><dd>ca. ' + st.dauer_min + ' min (bis ca. ' + hm(r.end) + ')</dd>';
   h += '</dl>';
   if (st.kindertipp) h += '<div class="kid">👧 ' + esc(st.kindertipp) + '</div>';
   if (st.hinweis) h += '<div class="kid" style="background:var(--warn-soft)">ℹ️ ' + esc(st.hinweis) + '</div>';
+  h += '<div class="btnrow"><a class="btn primary" href="' + gmaps(st) + '" target="_blank" rel="noopener">🚶 Hinlaufen</a>' +
+    '<button class="btn wa" data-wa="' + esc(st.id) + '">WhatsApp teilen</button></div>';
+  h += '<div class="btnrow" style="margin-top:0">' + (isCur ? '<button class="btn dark" data-done="' + esc(st.id) + '">✓ Erledigt</button>' : r ? '<button class="btn small" data-first="' + esc(st.id) + '">als Nächstes</button>' : '<button class="btn small" data-first="' + esc(st.id) + '">einplanen (als Nächstes)</button>') +
+    '<button class="btn small" data-onmap="' + esc(st.id) + '">Auf Karte</button><a class="btn small" href="' + amaps(st) + '" target="_blank" rel="noopener">Apple Karten</a></div>';
   if (st.quellen && st.quellen.length) h += '<ul class="src">' + st.quellen.map(q => '<li><a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + esc(q.titel || q.url) + '</a></li>').join('') + '</ul>';
-
-  h += '<div class="btnrow"><button class="btn dark" id="b-done">✓ Station erledigt</button></div>';
-
-  // Wie geht's weiter? (nach dieser Station)
-  const after = rows[1];
-  const opts = [];
-  const seen = new Set();
-  if (after) { opts.push({ ziel: after.id, etikett: 'Plan', gehzeit_min: ((st.weiter || []).find(w => w.ziel === after.id) || {}).gehzeit_min }); seen.add(after.id); }
-  (st.weiter || []).forEach(w => { if (!seen.has(w.ziel) && w.ziel !== st.id && !prog.done.includes(w.ziel)) { opts.push(w); seen.add(w.ziel); } });
-  if (opts.length) {
-    h += '<h3>Wie geht’s weiter?</h3><div class="opts">';
-    opts.forEach((o, i) => {
-      const t = S[o.ziel];
-      const order = [st.id, ...previewOrder(o.ziel, prog.order.slice(1))];
-      const sim = schedule(order);
-      const w = sim.filter(x => x.fix && x.state === 'bad');
-      const nxt = sim[1];
-      h += '<button class="opt" data-ziel="' + esc(o.ziel) + '" data-first="' + (i === 0 && after && o.ziel === after.id ? 1 : 0) + '">' +
-        '<span class="lbl' + (i === 0 && after && o.ziel === after.id ? ' plan' : '') + '">' + esc(i === 0 && after && o.ziel === after.id ? 'Plan' : o.etikett || 'Alternative') + '</span>' +
-        thumb(t) + '<span class="nm">' + esc(t.name) + (TYP_LABEL[t.typ] ? ' <span class="typ">' + esc(TYP_LABEL[t.typ]) + '</span>' : '') + (o.grund ? '<br><span class="why">' + esc(o.grund) + '</span>' : '') + '</span>' +
-        '<span class="tm">' + (nxt ? nxt.walk + ' min' : '') +
-        (w.length ? '<br><span class="warn">' + esc(w[0].fix.text) + ' +' + w[0].diff + ' min</span>' : '') + '</span></button>';
-    });
-    h += '</div><p class="hint">Antippen legt fest, wohin es nach dieser Station geht. Der Zeitplan rechnet sofort neu.</p>';
+  return h + '</div>';
+}
+function altList(st, rows) {
+  const alts = altsFor(st, rows);
+  if (!alts.length) return '';
+  return '<div class="alts">' + alts.map(w => { const o = S[w.ziel]; return '<div class="alt">' + thumb(o) +
+    '<span class="nm"><span class="lbl">' + esc(w.etikett || 'Alternative') + '</span> ' + esc(o.name) + (TYP_LABEL[o.typ] ? ' <span class="typ">' + esc(TYP_LABEL[o.typ]) + '</span>' : '') +
+    (w.grund ? '<br><span class="why">' + esc(w.grund) + '</span>' : '') + '</span>' +
+    '<span class="altbtns"><button class="btn small primary" data-instead="' + esc(st.id) + '|' + esc(o.id) + '">stattdessen</button><button class="btn small" data-after="' + esc(st.id) + '|' + esc(o.id) + '">danach</button><button class="btn small" data-peek="' + esc(o.id) + '">ⓘ</button></span></div>' +
+    (openId === o.id ? details(o, null, false) : ''); }).join('') + '</div>';
+}
+function row(r, i, rows) {
+  const st = r.st, cur = i === 0, open = openId === st.id, n = seqNo(st.id);
+  const ac = altsFor(st, rows).length;
+  let h = '<li class="row' + (cur ? ' cur' : '') + (open ? ' open' : '') + '" id="row-' + esc(st.id) + '">' +
+    '<button class="rowhead" data-open="' + esc(st.id) + '"><span class="time">' + (r.here ? 'jetzt' : hm(r.arr)) + '</span><span class="dot">' + (n || st.icon || '•') + '</span>' + thumb(st) +
+    '<span class="nm">' + (cur ? '<span class="now">' + (r.here ? 'Ihr seid hier' : 'Als Nächstes') + '</span><br>' : '') + esc(st.name) + (TYP_LABEL[st.typ] ? ' <span class="typ">' + esc(TYP_LABEL[st.typ]) + '</span>' : '') + '<br>' + badge(r) + '</span><span class="chev">' + (open ? '▾' : '▸') + '</span></button>';
+  if (open) h += details(st, r, cur);
+  if (ac) h += '<button class="altbtn' + (altOpen === st.id ? ' on' : '') + '" data-alts="' + esc(st.id) + '">↔ ' + ac + ' Alternative' + (ac > 1 ? 'n' : '') + (altOpen === st.id ? ' ▾' : ' ▸') + '</button>';
+  if (altOpen === st.id) h += altList(st, rows);
+  return h + '</li>';
+}
+function renderMain(rows) {
+  const el = $('#main');
+  const sc = el.scrollTop;
+  let h = '';
+  // Start / Anfahrt als erste Zeile
+  const s0 = S.start, isPark = s0.typ === 'parken' || /park|garage/i.test(s0.name || '');
+  const startOpen = openId === 'start' || (openId == null && !prog.started && !prog.done.length);
+  h += '<ol class="list"><li class="row start' + (startOpen ? ' open' : '') + '"><button class="rowhead" data-open="start"><span class="time">' + esc(tour.tour.start.zeit) + '</span><span class="dot">' + (isPark ? 'P' : '▶') + '</span><span class="nm">' + (isPark ? 'Anfahrt · Parken' : 'Start') + '<br><b>' + esc(s0.name) + '</b>' + (s0.adresse ? '<br><span class="why">' + esc(s0.adresse) + '</span>' : '') + '</span><span class="chev">' + (startOpen ? '▾' : '▸') + '</span></button>';
+  if (startOpen) {
+    h += '<div class="det">';
+    if (s0.adresse) h += '<div class="adr"><span>' + esc(s0.adresse) + '</span><button class="btn small" id="b-copyadr">Kopieren</button></div>';
+    if (s0.text) h += '<p class="hint" style="margin:6px 0">' + esc(s0.text) + '</p>';
+    h += '<div class="btnrow"><a class="btn primary" href="' + gdrive(s0) + '" target="_blank" rel="noopener">🚗 Google Maps</a><a class="btn" href="' + adrive(s0) + '" target="_blank" rel="noopener">Apple Karten</a></div>';
+    if (s0.telefon) h += '<p class="hint" style="margin:0 0 8px">Telefon: <a href="tel:' + esc(String(s0.telefon).replace(/[^\d+]/g, '')) + '">' + esc(s0.telefon) + '</a></p>';
+    if (!prog.started) h += '<div class="btnrow" style="margin-top:0"><button class="btn small" id="b-arrived">✓ Angekommen' + (isPark ? ', geparkt' : '') + '</button></div>';
+    h += '</div>';
+  }
+  h += '</li>';
+  prog.done.forEach(id => { h += '<li class="row done"><button class="rowhead" data-undo="' + esc(id) + '"><span class="time">✓</span><span class="dot">' + (seqNo(id) || '•') + '</span><span class="nm">' + esc(S[id].name) + '</span><span class="chev small">zurück</span></button></li>'; });
+  rows.forEach((r, i) => { h += row(r, i, rows); });
+  h += '</ol>';
+  if (!rows.length) h += '<div class="kicker" style="margin-top:12px">Geschafft</div><div class="st-name">Alle Stationen erledigt 🎉</div><div class="btnrow"><a class="btn dark" href="' + gmaps(S.start) + '" target="_blank" rel="noopener">🚶 Zurück zum Start</a></div>';
+  if (tour.filter && tour.filter.length && rows[0]) h += '<hr class="sep">' + filterBox(rows[0].st, rows[0]);
+  // weitere Orte
+  const extra = [...prog.skipped.map(id => ({ o: S[id], sk: true })), ...tour.stationen.filter(s => s.nur_alternative && !prog.order.includes(s.id) && !prog.done.includes(s.id) && s.typ !== 'parken').map(o => ({ o }))];
+  if (extra.length) {
+    h += '<button class="altbtn wide" id="b-more">' + (moreOpen ? '▾' : '▸') + ' Alle weiteren Orte (' + extra.length + ')</button>';
+    if (moreOpen) h += '<div class="alts">' + extra.map(x => '<div class="alt">' + thumb(x.o) + '<span class="nm">' + esc(x.o.name) + (TYP_LABEL[x.o.typ] ? ' <span class="typ">' + esc(TYP_LABEL[x.o.typ]) + '</span>' : '') + '<br><span class="why">' + esc(x.sk ? 'übersprungen' : (x.o.oeffnung || '')) + '</span></span><span class="altbtns">' +
+      (x.sk ? '<button class="btn small" data-restore="' + esc(x.o.id) + '">wieder rein</button>' : '<button class="btn small" data-first="' + esc(x.o.id) + '">als Nächstes</button>') + '<button class="btn small" data-peek="' + esc(x.o.id) + '">ⓘ</button></span></div>' + (openId === x.o.id ? details(x.o, null, false) : '')).join('') + '</div>';
   }
   if (tour.tour.kontakt) h += kontaktBox(rows);
-  if (!showStart) h += '<h3>Auto / Start</h3>' + startBox(false);
   el.innerHTML = h;
-  bindStartBox();
-  el.querySelectorAll('.chip.on').forEach(c => { const row = c.parentNode; row.scrollLeft = c.offsetLeft - row.clientWidth / 2 + c.clientWidth / 2; });
-  el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = activeFilter === b.dataset.filter ? null : b.dataset.filter; renderNow(schedule()); $('#tab-jetzt').scrollTop = 0; });
-  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const z = b.dataset.go; activeFilter = null; moveFirst(z); $('#tab-jetzt').scrollTop = 0; toast('Als Nächstes: ' + S[z].name); });
-  $('#b-done').onclick = () => markDone(st.id);
-  el.querySelectorAll('.opt[data-ziel]').forEach(b => b.onclick = () => {
-    if (b.dataset.first === '1') { toast('Bleibt beim Plan'); return; }
-    const z = b.dataset.ziel;
-    const rest = previewOrder(z, prog.order.slice(1));
-    prog.order = [st.id, ...rest];
-    // übersprungene merken
-    const skipped = planIds().filter(id => !prog.order.includes(id) && !prog.done.includes(id) && !prog.skipped.includes(id));
-    prog.skipped.push(...skipped);
-    save(); render();
-    toast('Danach: ' + S[z].name + (skipped.length ? ' · ' + skipped.length + ' übersprungen' : ''));
-  });
-  const wa = $('#b-wa'); if (wa) wa.onclick = sendWa;
-  drawSuggestions(st);
+  el.scrollTop = sc;
+  bindMain(rows);
 }
+function bindMain(rows) {
+  const el = $('#main');
+  const rr = () => renderLight();
+  el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { const id = b.dataset.open; const wasOpen = id === 'start' ? el.querySelector('.row.start.open') : openId === id; openId = wasOpen ? '' : id; rr(); });
+  el.querySelectorAll('[data-peek]').forEach(b => b.onclick = () => { openId = openId === b.dataset.peek ? '' : b.dataset.peek; rr(); });
+  el.querySelectorAll('[data-alts]').forEach(b => b.onclick = () => { altOpen = altOpen === b.dataset.alts ? null : b.dataset.alts; rr(); });
+  el.querySelectorAll('[data-instead]').forEach(b => b.onclick = () => { const [x, y] = b.dataset.instead.split('|'); replaceStation(x, y); });
+  el.querySelectorAll('[data-after]').forEach(b => b.onclick = () => { const [x, y] = b.dataset.after.split('|'); insertAfter(x, y); });
+  el.querySelectorAll('[data-first]').forEach(b => b.onclick = () => { const z = b.dataset.first; openId = null; moveFirst(z); toast('Als Nächstes: ' + S[z].name); });
+  el.querySelectorAll('[data-done]').forEach(b => b.onclick = () => { openId = null; altOpen = null; markDone(b.dataset.done); });
+  el.querySelectorAll('[data-undo]').forEach(b => b.onclick = () => undoDone(b.dataset.undo));
+  el.querySelectorAll('[data-restore]').forEach(b => b.onclick = () => restore(b.dataset.restore));
+  el.querySelectorAll('[data-wa]').forEach(b => b.onclick = () => shareStation(S[b.dataset.wa]));
+  el.querySelectorAll('[data-onmap]').forEach(b => b.onclick = () => openMap(b.dataset.onmap));
+  el.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = activeFilter === b.dataset.filter ? null : b.dataset.filter; rr(); });
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const z = b.dataset.go; activeFilter = null; moveFirst(z); toast('Als Nächstes: ' + S[z].name); });
+  el.querySelectorAll('.chip.on').forEach(c => { const rw = c.parentNode; rw.scrollLeft = c.offsetLeft - rw.clientWidth / 2 + c.clientWidth / 2; });
+  const sm = $('#b-sugmap'); if (sm) sm.onclick = () => openMap();
+  const mo = $('#b-more'); if (mo) mo.onclick = () => { moreOpen = !moreOpen; rr(); };
+  const c = $('#b-copyadr'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(S.start.adresse); toast('Adresse kopiert'); } catch (e) { toast(S.start.adresse); } };
+  const a = $('#b-arrived'); if (a) a.onclick = () => { prog.started = true; openId = null; save(); rr(); };
+  const wa = $('#b-wa'); if (wa) wa.onclick = sendWa;
+}
+function replaceStation(x, y) {
+  const k = prog.order.indexOf(x);
+  if (k < 0) return;
+  prog.order = prog.order.filter(id => id !== y);
+  const k2 = prog.order.indexOf(x);
+  prog.order.splice(k2, 1, y);
+  prog.skipped = prog.skipped.filter(id => id !== y);
+  if (!S[x].nur_alternative && !prog.skipped.includes(x)) prog.skipped.push(x);
+  if (prog.here && prog.here.id === x) prog.here = null;
+  altOpen = null; openId = y; save(); render();
+  toast(S[y].name + ' statt ' + S[x].name);
+}
+function insertAfter(x, y) {
+  prog.order = prog.order.filter(id => id !== y);
+  prog.order.splice(prog.order.indexOf(x) + 1, 0, y);
+  prog.skipped = prog.skipped.filter(id => id !== y);
+  altOpen = null; save(); render();
+  toast(S[y].name + ' nach ' + S[x].name + ' eingeplant');
+}
+function shareStation(st) {
+  const r = schedule().find(x => x.id === st.id);
+  let txt = (r && r.here ? 'Wir sind gerade hier: ' : r ? 'Wir sind ca. ' + hm(r.arr) + ' hier: ' : 'Hier: ') + st.name + (st.adresse ? ', ' + st.adresse : '') + '\nhttps://maps.google.com/?q=' + st.lat + ',' + st.lon;
+  if (me && isTourDay()) txt += '\nUnser Standort gerade: https://maps.google.com/?q=' + me.lat.toFixed(5) + ',' + me.lon.toFixed(5);
+  const k = tour.tour.kontakt || {};
+  const num = String(k.telefon || '').replace(/[^\d]/g, '').replace(/^00/, '');
+  location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt);
+}
+
+/* ---------- Vollbild-Karte ---------- */
+function openMap(focusId) {
+  $('#mapview').classList.remove('hidden'); mapOpen = true;
+  if (!map) initMap();
+  map.invalidateSize();
+  fitted = !!focusId;
+  renderMap(schedule());
+  if (focusId && S[focusId]) { map.setView([S[focusId].lat, S[focusId].lon], 17); const m = markers[focusId]; if (m) m.openPopup(); }
+  else if (suggestions.length) { drawSuggestions.key = null; drawSuggestions(schedule()[0] ? schedule()[0].st : S.start); }
+}
+function closeMap() { $('#mapview').classList.add('hidden'); mapOpen = false; }
+let markers = {};
 function drawSuggestions(st) {
-  if (!map) return;
+  if (!map || !mapOpen) return;
   if (!sugLayer) sugLayer = L.layerGroup().addTo(map);
   sugLayer.clearLayers();
   if (!suggestions.length) { drawSuggestions.shown = false; return; }
@@ -373,7 +432,6 @@ function previewOrder(ziel, rest) {
   return [ziel, ...keepFix, ...rest.slice(k + 1)];
 }
 
-let planOpen = null;
 let activeFilter = null, suggestions = [], sugLayer = null;
 const TYP_LABEL = { cafe: 'Café', sehenswuerdigkeit: 'Sehenswürdigkeit', museum: 'Museum', markt: 'Markt', wirtshaus: 'Wirtshaus', essen: 'Imbiss', spielplatz: 'Spielplatz', 'indoor-spielplatz': 'Indoor-Spielplatz' };
 const LETTERS = 'ABCDEF';
@@ -384,7 +442,7 @@ function filterBox(st, r) {
   suggestions = [];
   const f = tour.filter.find(x => x.id === activeFilter);
   const typ = activeFilter && activeFilter.startsWith('typ:') ? activeFilter.slice(4) : null;
-  if (!f && !typ) return h + '<hr class="sep">';
+  if (!f && !typ) return h;
   const from = me && isTourDay() ? me : st;
   const t0 = isTourDay() ? new Date() : r.arr;
   // Alternativen der aktuellen und der vorigen Station zählen als „passt zum Plan“
@@ -406,11 +464,11 @@ function filterBox(st, r) {
     return true;
   }).sort((a, b) => (!!b.alt - !!a.alt) || (b.plus - a.plus) || (a.w - b.w)).slice(0, 6);
   suggestions = cands.map((c, i) => ({ o: c.o, label: LETTERS[i] }));
-  if (!cands.length) return h + '<p class="hint">Gerade nichts Passendes offen' + (shut ? ' (' + shut + ' passende Orte haben dann zu)' : '') + '.</p><hr class="sep">';
+  if (!cands.length) return h + '<p class="hint">Gerade nichts Passendes offen' + (shut ? ' (' + shut + ' passende Orte haben dann zu)' : '') + '.</p>';
   h += '<div class="opts">' + cands.map((c, i) => '<button class="opt" data-go="' + esc(c.o.id) + '"><span class="sug">' + LETTERS[i] + '</span>' + thumb(c.o) + '<span class="nm">' + esc(c.o.name) +
     (c.alt ? ' <span class="lbl plan">passt zum Plan</span>' : '') +
     '<br><span class="why">' + esc(c.alt && c.alt.grund ? c.alt.grund : (c.o.text || '').slice(0, 90)) + (c.zu ? ' · ' + esc(c.zu) : '') + '</span></span><span class="tm">' + c.w + ' min</span></button>').join('') + '</div>';
-  return h + '<p class="hint">Auf der Karte gelb markiert (A–' + LETTERS[cands.length - 1] + ').' + (shut ? ' ' + shut + ' weitere passende Orte haben dann schon zu.' : '') + ' Antippen = als nächste Station einplanen, der Rest des Plans bleibt.</p><hr class="sep">';
+  return h + '<div class="btnrow"><button class="btn small" id="b-sugmap">🗺️ Vorschläge auf der Karte (A–' + LETTERS[cands.length - 1] + ')</button></div><p class="hint">' + (shut ? ' ' + shut + ' weitere passende Orte haben dann schon zu.' : '') + ' Antippen = als nächste Station einplanen, der Rest des Plans bleibt.</p>';
 }
 function thumb(o) {
   return o.bild && o.bild.url ? '<img class="thumb" src="' + esc(o.bild.url) + '" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'thumb ph\',textContent:\'' + (o.icon || '📍') + '\'}))">' : '<span class="thumb ph">' + (o.icon || '📍') + '</span>';
@@ -428,44 +486,6 @@ function sendWa() {
   if (me) txt += '\nWir sind gerade hier: https://maps.google.com/?q=' + me.lat.toFixed(5) + ',' + me.lon.toFixed(5);
   const num = String(k.telefon || '').replace(/[^\d]/g, '').replace(/^00/, '');
   location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt);
-}
-
-function preview(st) { // aufgeklappte Vorschau im Plan
-  if (planOpen !== st.id) return '';
-  let h = '<div class="pv">' + stationPhoto(st);
-  if (TYP_LABEL[st.typ]) h += '<span class="typ">' + esc(TYP_LABEL[st.typ]) + '</span> ';
-  if (st.oeffnung) h += '<span class="meta">Geöffnet: ' + esc(st.oeffnung) + '</span>';
-  if (st.text) h += '<p style="margin:6px 0">' + esc(st.text) + '</p>';
-  if (st.kindertipp) h += '<div class="kid">👧 ' + esc(st.kindertipp) + '</div>';
-  if (st.hinweis) h += '<div class="kid" style="background:var(--warn-soft)">ℹ️ ' + esc(st.hinweis) + '</div>';
-  h += '<div class="btnrow"><a class="btn small" href="' + gmaps(st) + '" target="_blank" rel="noopener">🚶 Hinlaufen</a>' + (prog.order[0] !== st.id ? '<button class="btn small" data-first="' + esc(st.id) + '">als Nächstes</button>' : '') + '<button class="btn small" data-map="' + esc(st.id) + '">Auf Karte</button></div></div>';
-  return h;
-}
-function renderPlan(rows) {
-  const el = $('#tab-plan');
-  let h = '<ol class="tl">';
-  h += '<li><span class="time">' + esc(tour.tour.start.zeit) + '</span><span class="dot">▶</span><span><span class="nm">Start: ' + esc(S.start.name) + '</span>' + (S.start.adresse ? '<br><span class="meta">' + esc(S.start.adresse) + '</span>' : '') + '</span><span class="act"><a class="btn small" href="' + gdrive(S.start) + '" target="_blank" rel="noopener">Navi</a></span></li>';
-  prog.done.forEach(id => {
-    h += '<li class="done"><span class="time">✓</span><span class="dot">' + (planIds().indexOf(id) + 1 || '•') + '</span><span><span class="nm">' + esc(S[id].name) + '</span></span><span class="act"><button class="btn small" data-undo="' + esc(id) + '">zurück</button></span></li>';
-  });
-  rows.forEach((r, i) => {
-    const fx = r.fix ? '<br><span class="fix ' + r.state + '">' + esc(r.fix.text) + ' ' + esc(r.fix.zeit) + (r.state === 'bad' ? ' · ' + r.diff + ' min zu spät' : r.state === 'warn' ? ' · knapp' : '') + '</span>' : '';
-    h += '<li class="' + (i === 0 ? 'cur' : '') + '"><span class="time">' + hm(r.arr) + '</span><span class="dot">' + (planIds().indexOf(r.id) + 1 || '•') + '</span><span><span class="nm tap" data-pv="' + esc(r.id) + '">' + esc(r.st.name) + ' ' + (planOpen === r.id ? '▾' : '▸') + '</span><br><span class="meta">' + r.walk + ' min Weg · ' + (r.st.dauer_min || 0) + ' min Aufenthalt' + (r.begin > r.arr ? ' · ' + Math.round((r.begin - r.arr) / 60000) + ' min Puffer' : '') + '</span>' + fx + (r.zu ? '<br><span class="fix bad">' + esc(r.zu) + '</span>' : '') + preview(r.st) + '</span>' +
-      '<span class="act">' + (i > 0 ? '<button class="btn small" data-first="' + esc(r.id) + '">als Nächstes</button>' : '') + '</span></li>';
-  });
-  h += '</ol>';
-  if (prog.skipped.length) {
-    h += '<h3>Übersprungen</h3><ol class="tl">' + prog.skipped.map(id => '<li class="skip"><span class="time">–</span><span class="dot">' + (planIds().indexOf(id) + 1 || '•') + '</span><span><span class="nm tap" data-pv="' + esc(id) + '">' + esc(S[id].name) + ' ' + (planOpen === id ? '▾' : '▸') + '</span>' + preview(S[id]) + '</span><span class="act"><button class="btn small" data-restore="' + esc(id) + '">wieder rein</button></span></li>').join('') + '</ol>';
-  }
-  const alts = tour.stationen.filter(s => s.nur_alternative && !prog.order.includes(s.id) && !prog.done.includes(s.id));
-  if (alts.length) h += '<h3>Weitere Möglichkeiten</h3><ol class="tl">' + alts.map(s => '<li class="skip"><span class="time"></span><span class="dot">' + (s.icon || '•') + '</span><span><span class="nm tap" data-pv="' + esc(s.id) + '">' + esc(s.name) + ' ' + (planOpen === s.id ? '▾' : '▸') + '</span><br><span class="meta">' + esc([TYP_LABEL[s.typ], s.oeffnung].filter(Boolean).join(' · ')) + '</span>' + preview(s) + '</span><span class="act"><button class="btn small" data-first="' + esc(s.id) + '">als Nächstes</button></span></li>').join('') + '</ol>';
-  h += '<p class="hint">' + esc(tour.tour.personen || '') + '</p>';
-  el.innerHTML = h;
-  el.querySelectorAll('[data-first]').forEach(b => b.onclick = () => { moveFirst(b.dataset.first); toast('Als Nächstes: ' + S[b.dataset.first].name); });
-  el.querySelectorAll('[data-restore]').forEach(b => b.onclick = () => restore(b.dataset.restore));
-  el.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { planOpen = planOpen === b.dataset.pv ? null : b.dataset.pv; renderPlan(schedule()); });
-  el.querySelectorAll('[data-map]').forEach(b => b.onclick = () => { const o = S[b.dataset.map]; map.setView([o.lat, o.lon], 17); });
-  el.querySelectorAll('[data-undo]').forEach(b => b.onclick = () => undoDone(b.dataset.undo));
 }
 
 function confirmReset() { return window.confirm ? confirm('Fortschritt dieser Tour zurücksetzen?') : true; }
@@ -539,9 +559,10 @@ function fitAll() {
   map.fitBounds(pts, { padding: [30, 30], maxZoom: 17 });
 }
 function renderMap(rows) {
-  layer.clearLayers();
+  if (!map) return;
+  layer.clearLayers(); markers = {};
   const ic = (cls, txt) => L.divIcon({ className: '', html: '<div class="mk ' + cls + '">' + txt + '</div>', iconSize: [36, 36], iconAnchor: [18, 18] });
-  const num = id => planIds().indexOf(id) + 1 || '•';
+  const num = id => seqNo(id) || '•';
   // Weg: Start → erledigt → offen
   const donePts = [S.start, ...prog.done.map(id => S[id])].map(s => [s.lat, s.lon]);
   const nextPts = [lastPos(), ...rows.map(r => r.st)].map(s => [s.lat, s.lon]);
@@ -550,13 +571,15 @@ function renderMap(rows) {
   L.marker([S.start.lat, S.start.lon], { icon: ic('start', 'P') }).bindTooltip(S.start.name).addTo(layer);
   tour.stationen.forEach(st => {
     const cur = rows[0] && rows[0].id === st.id;
-    const cls = cur ? 'cur' : prog.done.includes(st.id) ? 'done' : (st.nur_alternative && !prog.order.includes(st.id)) || prog.skipped.includes(st.id) ? 'alt' : '';
+    const cls = cur ? 'cur' : prog.done.includes(st.id) ? 'done' : prog.order.includes(st.id) ? '' : 'alt';
     const m = L.marker([st.lat, st.lon], { icon: ic(cls, cls === 'alt' ? (st.icon || '•') : num(st.id)), zIndexOffset: cur ? 1000 : cls === 'alt' ? -500 : 0 }).addTo(layer);
+    markers[st.id] = m;
     const r = rows.find(x => x.id === st.id);
-    m.bindPopup('<b>' + esc(st.name) + '</b><br>' + (r ? 'ca. ' + hm(r.arr) : prog.done.includes(st.id) ? 'erledigt' : 'nicht im Plan') +
-      '<br><a href="' + gmaps(st) + '" target="_blank" rel="noopener">Hinlaufen</a>' + (cur ? '' : ' · <a href="#" data-pop-first="' + esc(st.id) + '">als Nächstes</a>'));
+    m.bindPopup('<div class="pop">' + thumb(st) + '<div><b>' + (cls === 'alt' ? '' : num(st.id) + '. ') + esc(st.name) + '</b><br>' + (r ? 'ca. ' + hm(r.arr) : prog.done.includes(st.id) ? 'erledigt' : 'nicht im Plan') +
+      '<br><a href="#" data-pop-det="' + esc(st.id) + '">Details</a> · <a href="' + gmaps(st) + '" target="_blank" rel="noopener">Hinlaufen</a>' + (cur || prog.done.includes(st.id) ? '' : ' · <a href="#" data-pop-first="' + esc(st.id) + '">als Nächstes</a>') + '</div></div>');
   });
-  if (!fitted) { map.invalidateSize(); fitAll(); fitted = true; setTimeout(() => { map.invalidateSize(); fitAll(); }, 300); }
+  if (!fitted) { map.invalidateSize(); fitAll(); fitted = true; setTimeout(() => { map.invalidateSize(); if (!suggestions.length) fitAll(); }, 300); }
+  drawSuggestions(rows[0] ? rows[0].st : S.start);
   drawMe();
 }
 function drawMe() {
@@ -580,26 +603,30 @@ function startGeo(userAsked) {
     if (tour && prog && prog.order[0] && S[prog.order[0]] && dist(me, S[prog.order[0]]) < 70 && isTourDay() && Date.now() >= atTime(tour.tour.start.zeit).getTime() - 3600000 && (!prog.here || prog.here.id !== prog.order[0])) {
       prog.here = { id: prog.order[0], t: Date.now() }; save(); renderLight();
     }
-    if (first && userAsked) map.setView([me.lat, me.lon], 17);
-    if (first || Date.now() - lastRender > 15000) { lastRender = Date.now(); if (tab === 'jetzt' || first) renderLight(); }
+    if (first && userAsked && map) map.setView([me.lat, me.lon], 17);
+    if (first || Date.now() - lastRender > 15000) { lastRender = Date.now(); renderLight(); }
   }, e => {
     if (userAsked || e.code === 1) toast(e.code === 1 ? 'Standort nicht freigegeben (Einstellungen › Safari › Standort)' : 'Standort gerade nicht verfügbar');
   }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
 }
-function renderLight() { // ohne Karte neu zeichnen (Kartenausschnitt bleibt)
-  const rows = schedule(); renderBanner(rows); renderNow(rows); renderPlan(rows);
+function renderLight() { // neu zeichnen, Kartenausschnitt bleibt
+  const rows = schedule(); renderBanner(rows); renderMain(rows); if (mapOpen) renderMap(rows);
 }
 
 /* ---------- Tabs, Uhr, Start ---------- */
-function setTab(t) {
+function setTab(t) { // 'touren' öffnet die Touren-Ansicht, alles andere schließt sie
   tab = t;
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  ['jetzt', 'plan', 'touren'].forEach(x => $('#tab-' + x).classList.toggle('hidden', x !== t));
+  $('#toursview').classList.toggle('hidden', t !== 'touren');
 }
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+$('#b-tours').onclick = () => setTab('touren');
+$('#b-toursclose').onclick = () => setTab('jetzt');
+$('#b-map').onclick = () => openMap();
+$('#b-mapclose').onclick = closeMap;
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-pop-first]');
   if (a) { e.preventDefault(); moveFirst(a.dataset.popFirst); map.closePopup(); toast('Als Nächstes: ' + S[a.dataset.popFirst].name); }
+  const d = e.target.closest('[data-pop-det]');
+  if (d) { e.preventDefault(); const id = d.dataset.popDet; map.closePopup(); closeMap(); openId = id; if (!prog.order.includes(id)) moreOpen = true; renderLight(); const rw = document.getElementById('row-' + id); if (rw) rw.scrollIntoView({ block: 'start' }); }
 });
 function tick() { $('#clock').textContent = hm(new Date()); }
 setInterval(() => { tick(); if (tour && document.visibilityState === 'visible') renderLight(); }, 60000);
@@ -608,7 +635,6 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 (async function boot() {
   tick();
   await loadBuiltin();
-  initMap();
   const want = new URL(location.href).searchParams.get('tour') || LS.get('tg:last', null);
   let ok = want && await openTour(want);
   if (!ok) { const first = builtin[0] || Object.values(uploaded())[0]; ok = first && await openTour(first.id || tourId(first)); }

@@ -22,24 +22,25 @@
     <div id="t-sub" class="sub"></div>
   </div>
   <div id="clock" class="clock"></div>
+  <button id="b-map" class="hbtn" title="Karte">🗺️<span>Karte</span></button>
+  <button id="b-tours" class="hbtn" title="Touren">☰<span>Touren</span></button>
 </header>
 <div id="banner" class="banner hidden"></div>
 
-<div id="map"></div>
-<div class="mapbtns">
-  <button id="b-me" title="Mein Standort">◎</button>
-  <button id="b-all" title="Ganze Tour">⤢</button>
-</div>
+<main id="main"></main>
 
-<section id="sheet">
-  <nav class="tabs">
-    <button data-tab="jetzt" class="on">Jetzt</button>
-    <button data-tab="plan">Plan</button>
-    <button data-tab="touren">Touren</button>
-  </nav>
-  <div id="tab-jetzt" class="tab"></div>
-  <div id="tab-plan" class="tab hidden"></div>
-  <div id="tab-touren" class="tab hidden"></div>
+<section id="mapview" class="overlay hidden" aria-label="Karte">
+  <div class="ovbar"><button id="b-mapclose" class="btn small">✕ Schließen</button><span id="map-title" class="ovtitle">Karte</span></div>
+  <div id="map"></div>
+  <div class="mapbtns">
+    <button id="b-me" title="Mein Standort">◎</button>
+    <button id="b-all" title="Ganze Tour">⤢</button>
+  </div>
+</section>
+
+<section id="toursview" class="overlay sheetov hidden" aria-label="Touren">
+  <div class="ovbar"><button id="b-toursclose" class="btn small">✕ Schließen</button><span class="ovtitle">Touren</span></div>
+  <div id="tab-touren" class="tab"></div>
 </section>
 
 <div id="toast" class="toast hidden"></div>
