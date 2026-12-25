@@ -147,7 +147,7 @@ textarea { width: 100%; min-height: 110px; border-radius: 12px; border: 1px soli
 .err { color: var(--bad); white-space: pre-wrap; font-size: 14px; }
 
 /* Zahnrad oben rechts, Umschalter unten rechts */
-#b-gear { position: fixed; top: calc(var(--st) + 14px); right: 14px; z-index: 30; width: 34px; height: 34px; border-radius: 50%; background: var(--seg); color: var(--mut); font-size: 19px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+#b-gear { position: fixed; top: calc(var(--st) + 14px); right: 14px; z-index: 30; width: 34px; height: 34px; border-radius: 50%; background: var(--seg); color: var(--mut); font-size: 27px; line-height: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 2px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
 #b-switch { position: fixed; right: 16px; bottom: calc(var(--sb) + 16px); z-index: 30; width: 62px; height: 62px; border-radius: 50%; background: var(--acc); color: #fff; line-height: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
 #b-switch b { font-size: 23px; font-weight: 400; }
 #b-switch small { font-size: 10px; font-weight: 700; letter-spacing: .3px; }
