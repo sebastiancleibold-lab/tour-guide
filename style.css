@@ -153,7 +153,7 @@ textarea { width: 100%; min-height: 110px; border-radius: 12px; border: 1px soli
 #b-switch small { font-size: 10px; font-weight: 700; letter-spacing: .3px; }
 #b-switch:active { transform: scale(.94); }
 body.dark #b-switch { color: #14181f; }
-body.det #b-switch { display: none; }
+
 
 /* Einstellungen als Blatt */
 #v-set { z-index: 40; background: var(--bg); bottom: 0; animation: up .22s ease-out; }
@@ -188,3 +188,12 @@ body.det #b-gear { display: none; }
 .pkb .btn { min-height: 30px; padding: 4px 10px; font-size: 12.5px; flex: 0 0 auto; }
 #clock { position: fixed; top: calc(var(--st) + 14px); right: 58px; z-index: 30; height: 34px; line-height: 34px; padding: 0 10px; border-radius: 19px; background: var(--seg); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
 body.onmap #clock, body.det #clock { display: none; }
+.leaflet-tooltip.mlab { background: var(--card); color: var(--fg); border: 0; border-radius: 8px; padding: 2px 7px; font: 700 12px/1.4 system-ui, sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.leaflet-tooltip.mlab:before { display: none; }
+.mk.alt.pk { background: #fff; color: #1f2937; border-color: #e0a800; }
+.mk.alt { border-color: #e0a800; }
+.malts { position: absolute; left: 0; right: 0; bottom: calc(var(--sb) + 94px); z-index: 5; padding: 4px 14px; align-items: center; }
+.malts .lbl { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--mut); background: var(--card); border-radius: 12px; padding: 6px 9px; }
+.malts .chip { background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.malts .chip.on { background: #e0a800; color: #111827; }
+.mk.alt.sel { box-shadow: 0 0 0 5px rgba(224,168,0,.45), 0 1px 4px rgba(0,0,0,.35); }
