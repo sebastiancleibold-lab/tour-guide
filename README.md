@@ -35,7 +35,8 @@ Reihenfolge der Stationen in der Datei = geplante Route. Wählt man eine Alterna
 
 ## Bedienung (ab Version 8)
 
-- Oben **Route | Karte**: zur Seite wischen oder antippen. Auf der Karte wischt man vom Bildschirmrand zurück, in der Mitte verschiebt man die Karte.
+- Runder Knopf unten rechts wechselt zwischen Route und Karte (zeigt immer das Symbol der anderen Ansicht).
+- Station nach links wischen und rot „Löschen“ tippen: Sie fliegt aus der Route und steht danach unter „Weitere Orte“ (dort wieder einplanbar).
 - Zahnrad oben rechts: Touren laden und teilen, dunkle Ansicht, zurücksetzen.
 - Treffen mit anderen (Fixpunkte mit „Treffen“ im Text) zeigt die App nur, wenn in der Tour `"treffen_anzeigen": true` steht.
 - Station antippen: Detailseite mit Foto, Hinlaufen, WhatsApp und Alternativen zum Tauschen.
