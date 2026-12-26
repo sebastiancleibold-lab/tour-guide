@@ -3,21 +3,21 @@
  "erstellt": "2026-12-26",
  "erstellt_von": "Claude",
  "tour": {
-  "titel": "Tegernsee: Schloss, Schiff und Bräustüberl",
-  "stadt": "Tegernsee",
+  "titel": "Tegernsee: Spielplatz, Schloss und Bräustüberl",
+  "stadt": "Tegernsee, kleinkindgerecht",
   "datum": "2026-12-26",
   "wochentag": "sa",
   "wetter": "6–10 °C, vormittags noch etwas Regen möglich, nachmittags sonnig, Sonnenuntergang ca. 16:25",
-  "gehtempo_kmh": 4.0,
+  "gehtempo_kmh": 3.0,
   "umweg_faktor": 1.3,
   "karte": {
    "zentrum": [
-    47.708,
-    11.7555
+    47.709,
+    11.7545
    ],
    "zoom": 15
   },
-  "id": "tegernsee-schloss-schiff-2026-12-26"
+  "id": "tegernsee-mit-kindern-2026-12-26"
  },
  "filter": [
   {
@@ -87,7 +87,7 @@
    "tags": [
     "parken"
    ],
-   "text": "Mitten im Ort, wenige Minuten zu Schloss, Schiff und Kurgarten. Keine Höchstparkdauer, deshalb die beste Wahl für den ganzen Tag. Zahlen auch per EasyPark. An einem sonnigen Feiertag früh da sein.",
+   "text": "Mitten im Ort, wenige Minuten zu Schloss und Kurgarten. Keine Höchstparkdauer, deshalb die beste Wahl für den ganzen Tag. Zahlen auch per EasyPark. An einem sonnigen Feiertag früh da sein.",
    "quellen": [
     {
      "titel": "tegernsee.com",
@@ -194,37 +194,32 @@
    "kosten": "Gebührenpflichtig 8–19 Uhr"
   },
   {
-   "id": "quirinus",
-   "name": "Pfarrkirche St. Quirinus im Schloss",
-   "typ": "sehenswuerdigkeit",
-   "lat": 47.70731,
-   "lon": 11.75633,
-   "adresse": "Schlossplatz 2, 83684 Tegernsee",
+   "id": "kurgarten",
+   "name": "Spielplatz im Kurgarten",
+   "typ": "spielplatz",
+   "lat": 47.70991,
+   "lon": 11.75432,
+   "adresse": "Kurgarten, 83684 Tegernsee",
    "oeffnung": {
-    "sa": "tagsüber, außer bei Gottesdiensten"
+    "sa": "00:00-24:00"
    },
-   "dauer_min": 20,
+   "dauer_min": 30,
    "tags": [
-    "drinnen",
+    "draussen",
+    "kinder",
+    "spielplatz",
     "gratis",
     "kurz"
    ],
-   "text": "Kirche des ehemaligen Benediktinerklosters, dessen Geschichte bis ins 8. Jahrhundert reicht. 1684 bis 1688 barock umgebaut. Sie liegt mitten im Schloss, direkt neben dem Bräustüberl.",
+   "text": "Spielplatz mit Kletteranlage, mitten im Ort neben dem Gulbransson Museum.",
    "quellen": [
     {
-     "titel": "Kloster Tegernsee",
-     "url": "https://en.wikipedia.org/wiki/Tegernsee_Abbey"
+     "titel": "Stadt Tegernsee",
+     "url": "https://www.stadt.tegernsee.de/Leben-in-Tegernsee/Kinder-und-Jugend/Spielpl%C3%A4tze/"
     }
    ],
-   "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kloster%20Tegernsee%20vom%20See%20aus.jpeg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Kloster%20Tegernsee%20vom%20See%20aus.jpeg",
-    "quelle": "Wikimedia Commons",
-    "urheber": "Lm 1909",
-    "lizenz": "CC BY-SA 4.0"
-   },
-   "telefon": "08022 4640",
-   "hinweis": "Am Feiertag kann Gottesdienst sein, dann bitte nur leise hineinschauen."
+   "bild": null,
+   "kindertipp": "Nahe am Parkplatz: Erst austoben, dann sitzt es sich beim Mittagessen leichter. Nach dem Regen Matschhosen und ein Handtuch für die Rutsche mitnehmen."
   },
   {
    "id": "braeustueberl",
@@ -236,7 +231,7 @@
    "oeffnung": {
     "sa": "10:00-22:00"
    },
-   "dauer_min": 75,
+   "dauer_min": 70,
    "tags": [
     "drinnen",
     "warm",
@@ -261,7 +256,8 @@
     "urheber": "LepoRello",
     "lizenz": "CC BY-SA 3.0"
    },
-   "telefon": "08022 4141"
+   "telefon": "08022 4141",
+   "kindertipp": "Es gibt Kindergerichte, laut einem Erfahrungsbericht auch Malsachen. Kann laut und voll sein. Vor 12 Uhr oder nach 13:30 Uhr ist es meist entspannter."
   },
   {
    "id": "schlosswirtschaft",
@@ -313,7 +309,7 @@
     "aufwaermen",
     "toilette"
    ],
-   "text": "Restaurant nahe am Schiffsanleger, warme Küche bis 21 Uhr.",
+   "text": "Restaurant an der Seestraße, warme Küche bis 21 Uhr.",
    "quellen": [
     {
      "titel": "tegernsee-erleben.com",
@@ -343,7 +339,7 @@
     "toilette",
     "cafe"
    ],
-   "text": "Café direkt am Wasser, neben Rathaus und Schiffsanleger. Frühstück bis 11:30 Uhr, warme Küche ab 12 Uhr.",
+   "text": "Café direkt am Wasser, neben dem Rathaus. Frühstück bis 11:30 Uhr, warme Küche ab 12 Uhr.",
    "quellen": [
     {
      "titel": "Seehaus",
@@ -373,7 +369,7 @@
     "toilette",
     "cafe"
    ],
-   "text": "Konditorei-Café im Ort, gut für Kuchen nach der Schifffahrt.",
+   "text": "Konditorei-Café im Ort, gut für Kuchen.",
    "quellen": [
     {
      "titel": "Öffnungszeiten",
@@ -414,139 +410,37 @@
    "hinweis": "Am Feiertag gelten vielleicht die Sonntagszeiten (7–11 Uhr). Vorher anrufen."
   },
   {
-   "id": "stielerhaus",
-   "name": "Westerhof-Café im Stieler-Haus",
-   "typ": "cafe",
-   "lat": 47.70214,
-   "lon": 11.76055,
-   "adresse": "Seestraße 74, 83684 Tegernsee",
-   "oeffnung": {
-    "sa": "12:00-20:00"
-   },
-   "dauer_min": 45,
-   "tags": [
-    "drinnen",
-    "warm",
-    "essen",
-    "aufwaermen",
-    "toilette",
-    "cafe"
-   ],
-   "text": "Café im früheren Haus des Malers Joseph Karl Stieler, gleich bei der Halbinsel Point.",
-   "quellen": [
-    {
-     "titel": "Gastroguide",
-     "url": "https://www.gastroguide.de/restaurant/228251/westerhof-cafe-im-stieler-haus/tegernsee/"
-    }
-   ],
-   "bild": null,
-   "telefon": "08022 7040343",
-   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
-  },
-  {
-   "id": "leeberghof",
-   "name": "Leeberghof",
-   "typ": "wirtshaus",
-   "lat": 47.70307,
-   "lon": 11.76662,
-   "adresse": "Ellingerstraße 10, 83684 Tegernsee",
-   "oeffnung": {
-    "sa": "11:30-24:00"
-   },
-   "dauer_min": 60,
-   "tags": [
-    "drinnen",
-    "warm",
-    "essen",
-    "mittag",
-    "abendessen",
-    "aussicht",
-    "weit"
-   ],
-   "text": "Restaurant am Hang mit weitem Blick über den See. Zu Fuß geht es bergauf.",
-   "quellen": [
-    {
-     "titel": "Restaurant Guru",
-     "url": "https://restaurantguru.com/Leeberghof-Rottach-Egern"
-    }
-   ],
-   "bild": null,
-   "telefon": "08022 188090",
-   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
-  },
-  {
-   "id": "gulbransson",
-   "name": "Olaf Gulbransson Museum",
-   "typ": "museum",
-   "lat": 47.70959,
-   "lon": 11.7545,
-   "adresse": "Kurgarten 5, 83684 Tegernsee",
-   "oeffnung": {
-    "sa": "10:00-17:00"
-   },
-   "dauer_min": 40,
-   "tags": [
-    "drinnen",
-    "warm",
-    "eintritt",
-    "aufwaermen"
-   ],
-   "text": "Kleines, helles Museum im Kurgarten mit Zeichnungen und Karikaturen des Simplicissimus-Künstlers Olaf Gulbransson und Wechselausstellungen.",
-   "quellen": [
-    {
-     "titel": "Museum",
-     "url": "https://www.olaf-gulbransson-museum.de/%C3%B6ffnungszeiten-und-eintrittspreise"
-    }
-   ],
-   "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tegernsee%2C%20Olaf-Gulbransson-Museum%202026.jpg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Tegernsee%2C%20Olaf-Gulbransson-Museum%202026.jpg",
-    "quelle": "Wikimedia Commons",
-    "urheber": "Catatine",
-    "lizenz": "CC0"
-   },
-   "telefon": "08022 3338",
-   "kosten": "15 €, unter 18 Jahren frei",
-   "hinweis": "Geschlossen ist laut Museum nur am 24. und 25.12. Der 26.12. ist nicht eigens erwähnt."
-  },
-  {
-   "id": "schiff",
-   "name": "Schiff (immer um xx:50)",
+   "id": "quirinus",
+   "name": "Pfarrkirche St. Quirinus im Schloss",
    "typ": "sehenswuerdigkeit",
-   "lat": 47.70905,
-   "lon": 11.75283,
-   "adresse": "Tegernsee Rathaus, Steg 2, 83684 Tegernsee",
+   "lat": 47.70731,
+   "lon": 11.75633,
+   "adresse": "Schlossplatz 2, 83684 Tegernsee",
    "oeffnung": {
-    "sa": "11:50-16:50"
+    "sa": "tagsüber, außer bei Gottesdiensten"
    },
-   "dauer_min": 80,
+   "dauer_min": 10,
    "tags": [
     "drinnen",
-    "warm",
-    "aussicht",
-    "eintritt",
-    "kinder"
+    "gratis",
+    "kurz"
    ],
-   "text": "Südliche Rundfahrt über Bad Wiessee und Rottach-Egern, rund eine Stunde. Abfahrt um 11:50, 12:50, 13:50, 14:50 und 15:50 Uhr. Das Schiff um 16:50 Uhr fährt nur noch bis Bad Wiessee und nicht mehr zurück. Man kann unterwegs auch aussteigen und später weiterfahren, bitte beim Ticketkauf sagen.",
+   "text": "Kirche des ehemaligen Benediktinerklosters, dessen Geschichte bis ins 8. Jahrhundert reicht. 1684 bis 1688 barock umgebaut. Sie liegt mitten im Schloss, direkt neben dem Bräustüberl.",
    "quellen": [
     {
-     "titel": "Winterfahrplan",
-     "url": "https://www.seenschifffahrt.de/fileadmin/user_upload/Fahrplaene/TS/TS_Fahrplan_Winter.pdf"
-    },
-    {
-     "titel": "Preise ab 01.12.2026",
-     "url": "https://www.seenschifffahrt.de/fileadmin/user_upload/Preislisten/TS_prices.pdf"
+     "titel": "Kloster Tegernsee",
+     "url": "https://en.wikipedia.org/wiki/Tegernsee_Abbey"
     }
    ],
    "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A4hrschiff%20Rottach-Egern%20auf%20dem%20Tegernsee%20Bild%201%202024-12-08.jpg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:F%C3%A4hrschiff%20Rottach-Egern%20auf%20dem%20Tegernsee%20Bild%201%202024-12-08.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kloster%20Tegernsee%20vom%20See%20aus.jpeg?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Kloster%20Tegernsee%20vom%20See%20aus.jpeg",
     "quelle": "Wikimedia Commons",
-    "urheber": "Strubbl",
+    "urheber": "Lm 1909",
     "lizenz": "CC BY-SA 4.0"
    },
-   "kosten": "Runde 15,30 €, Kinder 6–17 Jahre 7,70 €, bis 5 Jahre frei",
-   "hinweis": "Etwa 10 Minuten vorher am Steg sein. Bei Sturm kann der Verkehr ausfallen."
+   "telefon": "08022 4640",
+   "hinweis": "Am Feiertag kann Gottesdienst sein, dann bitte nur leise hineinschauen."
   },
   {
    "id": "eis",
@@ -583,72 +477,12 @@
     "urheber": "Wikitarisch",
     "lizenz": "CC BY 4.0"
    },
-   "kosten": "4 €, bis 14 Jahre frei, Schlittschuhe 5 €"
-  },
-  {
-   "id": "kurgarten",
-   "name": "Spielplatz im Kurgarten",
-   "typ": "spielplatz",
-   "lat": 47.70991,
-   "lon": 11.75432,
-   "adresse": "Kurgarten, 83684 Tegernsee",
-   "oeffnung": {
-    "sa": "00:00-24:00"
-   },
-   "dauer_min": 20,
-   "tags": [
-    "draussen",
-    "kinder",
-    "spielplatz",
-    "gratis",
-    "kurz"
-   ],
-   "text": "Spielplatz mit Kletteranlage, mitten im Ort neben dem Gulbransson Museum.",
-   "quellen": [
-    {
-     "titel": "Stadt Tegernsee",
-     "url": "https://www.stadt.tegernsee.de/Leben-in-Tegernsee/Kinder-und-Jugend/Spielpl%C3%A4tze/"
-    }
-   ],
-   "bild": null
-  },
-  {
-   "id": "paraplui",
-   "name": "Aussichtspunkt Großes Paraplui",
-   "typ": "sehenswuerdigkeit",
-   "lat": 47.70344,
-   "lon": 11.76224,
-   "adresse": "Leeberg, 83684 Tegernsee",
-   "oeffnung": {
-    "sa": "00:00-24:00"
-   },
-   "dauer_min": 20,
-   "tags": [
-    "draussen",
-    "aussicht",
-    "gratis",
-    "weit",
-    "treppen"
-   ],
-   "text": "Pavillon am Leeberg mit freiem Blick über den See nach Rottach-Egern. Vom Bräustüberl etwa 30 Minuten und 100 Höhenmeter.",
-   "quellen": [
-    {
-     "titel": "Servus Tegernsee",
-     "url": "https://servus-tegernsee.de/sehenswuerdigkeiten/grosses-paraplui/"
-    }
-   ],
-   "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ausblick%20v%20Gr%20Paraplui%20a%20Rottach-Egern.jpg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Ausblick%20v%20Gr%20Paraplui%20a%20Rottach-Egern.jpg",
-    "quelle": "Wikimedia Commons",
-    "urheber": "Ricardalovesmonuments",
-    "lizenz": "CC BY-SA 4.0"
-   },
-   "hinweis": "Nach Regen oder Frost kann der Waldweg rutschig sein."
+   "kosten": "4 €, bis 14 Jahre frei, Schlittschuhe 5 €",
+   "hinweis": "Mit ganz kleinen Kindern eher zum Zuschauen. Bitte mit dem Auto fahren, zu Fuß geht es bergauf."
   },
   {
    "id": "point",
-   "name": "Abendsonne an der Point",
+   "name": "Halbinsel Point",
    "typ": "sehenswuerdigkeit",
    "lat": 47.70108,
    "lon": 11.75899,
@@ -656,12 +490,14 @@
    "oeffnung": {
     "sa": "00:00-24:00"
    },
-   "dauer_min": 25,
+   "dauer_min": 20,
    "tags": [
     "draussen",
     "aussicht",
     "gratis",
-    "windig"
+    "windig",
+    "kinderwagen",
+    "weit"
    ],
    "text": "Grüne Halbinsel mit weitem Blick über den See. Sonnenuntergang ist gegen 16:25 Uhr, wegen der Berge ist die Sonne schon etwas früher weg.",
    "quellen": [
@@ -677,150 +513,138 @@
     "urheber": "Sebastian Grünwald",
     "lizenz": "CC BY 3.0",
     "umgebung": "Umgebung: Tegernsee am Abend"
-   }
+   },
+   "hinweis": "Mit kleinen Kindern besser mit dem Auto zum Parkplatz Point fahren."
   },
   {
-   "id": "neureuth",
-   "name": "Wanderung zum Berggasthof Neureuth",
-   "typ": "wirtshaus",
-   "lat": 47.72857,
-   "lon": 11.77195,
-   "adresse": "Neureuth, 83684 Tegernsee",
+   "id": "stielerhaus",
+   "name": "Westerhof-Café im Stieler-Haus",
+   "typ": "cafe",
+   "lat": 47.70214,
+   "lon": 11.76055,
+   "adresse": "Seestraße 74, 83684 Tegernsee",
    "oeffnung": {
-    "sa": "08:30-18:00"
+    "sa": "12:00-20:00"
    },
-   "dauer_min": 60,
+   "dauer_min": 45,
    "tags": [
     "drinnen",
     "warm",
     "essen",
-    "mittag",
-    "aussicht",
-    "weit",
-    "treppen",
-    "bargeld"
+    "aufwaermen",
+    "toilette",
+    "cafe"
    ],
-   "text": "Hausberg auf 1.264 m mit großem Panorama. Aufstieg etwa 1,5 Stunden, für den Rückweg mindestens eine Stunde vor Dunkelheit loslaufen. Warme Küche 11:30–14:30 Uhr.",
+   "text": "Café im früheren Haus des Malers Joseph Karl Stieler, gleich bei der Halbinsel Point.",
    "quellen": [
     {
-     "titel": "tegernsee.com",
-     "url": "https://www.tegernsee.com/a-berggasthof-neureuth"
+     "titel": "Gastroguide",
+     "url": "https://www.gastroguide.de/restaurant/228251/westerhof-cafe-im-stieler-haus/tegernsee/"
     }
    ],
-   "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Berggasthof%20Neureuth%20von%20der%20Neureuth-Kapelle%202023-10-18.jpg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Berggasthof%20Neureuth%20von%20der%20Neureuth-Kapelle%202023-10-18.jpg",
-    "quelle": "Wikimedia Commons",
-    "urheber": "Strubbl",
-    "lizenz": "CC BY-SA 4.0"
+   "bild": null,
+   "telefon": "08022 7040343",
+   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
+  },
+  {
+   "id": "piraten",
+   "name": "Piratenschiff-Spielplatz am See",
+   "typ": "spielplatz",
+   "lat": 47.69517,
+   "lon": 11.74257,
+   "adresse": "Weißachdamm 33, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "00:00-24:00"
    },
-   "telefon": "08022 4408",
-   "hinweis": "Nur Barzahlung. Betriebsferien bis einschließlich 25.12. Oben kann es eisig sein."
+   "dauer_min": 60,
+   "tags": [
+    "draussen",
+    "kinder",
+    "spielplatz",
+    "gratis",
+    "kinderwagen",
+    "toilette"
+   ],
+   "text": "Großer Spielplatz am Ufer mit Klettern, Seilbahn und Schaukeln. Parkplatz und Toiletten direkt daneben.",
+   "quellen": [
+    {
+     "titel": "Tegernsee mit Kindern",
+     "url": "https://www.ichspringimdreieck.de/ausflug-tegernsee-spielplatz-rottach-egern-mit-kindern/"
+    }
+   ],
+   "bild": null,
+   "hinweis": "Liegt direkt am Ufer. Bei Hochwasser kann der Platz nass oder gesperrt sein.",
+   "kindertipp": "Laut Erfahrungsbericht gut für Kinder von etwa 2 bis 8 Jahren. Nach dem Regen Matschhosen mitnehmen."
   }
  ],
  "plan": [
   {
    "ort": "p-zentral",
-   "an": "11:00"
-  },
-  {
-   "ort": "quirinus",
-   "an": "11:05"
-  },
-  {
-   "ort": "braeustueberl",
    "an": "11:30"
   },
   {
-   "ort": "gulbransson",
-   "an": "12:50"
+   "ort": "kurgarten",
+   "an": "11:33"
   },
   {
-   "ort": "schiff",
-   "an": "13:35"
+   "ort": "braeustueberl",
+   "an": "12:10"
   },
   {
-   "ort": "lengmueller",
-   "an": "14:55"
+   "ort": "quirinus",
+   "an": "13:20"
   },
   {
-   "ort": "point",
-   "an": "16:00"
+   "ort": "seehaus",
+   "an": "13:45"
   },
   {
    "ort": "p-zentral",
-   "an": "16:45"
+   "an": "14:35"
   }
  ],
  "alternativen": {
-  "quirinus": [
+  "kurgarten": [
    {
-    "ziel": "kurgarten",
-    "etikett": "Kinder",
-    "grund": "Kurz austoben, wenige Minuten entfernt"
+    "ziel": "piraten",
+    "etikett": "Größer",
+    "grund": "Großer Piratenspielplatz in Rottach-Egern, mit dem Auto"
    },
    {
-    "ziel": "paraplui",
-    "etikett": "Aussicht",
-    "grund": "Statt Kirche hinauf zum Seeblick, etwa 30 Min."
-   },
-   {
-    "ziel": "neureuth",
-    "etikett": "Bergtour",
-    "grund": "Statt der ganzen Vormittagsrunde: 1,5 Std. Aufstieg mit Einkehr"
+    "ziel": "seehaus",
+    "etikett": "Regen",
+    "grund": "Gleich ins Café am See"
    }
   ],
   "braeustueberl": [
    {
     "ziel": "schlosswirtschaft",
-    "etikett": "Voll",
+    "etikett": "Zu voll",
     "grund": "Direkt nebenan und meist ruhiger"
    },
    {
     "ziel": "steg1",
-    "etikett": "Am See",
-    "grund": "Restaurant auf dem Weg zum Schiff, ab 12 Uhr"
-   },
-   {
-    "ziel": "leeberghof",
-    "etikett": "Aussicht",
-    "grund": "Oberhalb des Sees, mit dem Auto einfacher"
+    "etikett": "Kürzer",
+    "grund": "Näher am Parkplatz, ab 12 Uhr"
    }
   ],
-  "gulbransson": [
-   {
-    "ziel": "kurgarten",
-    "etikett": "Kinder",
-    "grund": "Spielplatz gleich nebenan"
-   },
+  "quirinus": [
    {
     "ziel": "eis",
-    "etikett": "Aktiv",
-    "grund": "Eislaufen von 13 bis 15:30 Uhr"
+    "etikett": "Zuschauen",
+    "grund": "Eislaufen von 13 bis 15:30 Uhr, mit dem Auto"
    },
    {
-    "ziel": "paraplui",
-    "etikett": "Sonne",
-    "grund": "Bei klarer Sicht lieber der Seeblick"
+    "ziel": "piraten",
+    "etikett": "Noch fit",
+    "grund": "Großer Piratenspielplatz, mit dem Auto"
    }
   ],
-  "schiff": [
+  "seehaus": [
    {
-    "ziel": "eis",
-    "etikett": "Aktiv",
-    "grund": "Eislaufen bis 15:30 Uhr"
-   },
-   {
-    "ziel": "paraplui",
-    "etikett": "Kostenlos",
-    "grund": "Seeblick von oben statt vom Schiff"
-   }
-  ],
-  "lengmueller": [
-   {
-    "ziel": "seehaus",
-    "etikett": "Am See",
-    "grund": "Direkt am Anleger mit Seeblick"
+    "ziel": "lengmueller",
+    "etikett": "Kuchen",
+    "grund": "Konditorei-Café, ein Stück die Hauptstraße hinauf"
    },
    {
     "ziel": "krupp-tegernsee",
@@ -828,30 +652,15 @@
     "grund": "Etwas Süßes auf die Hand"
    },
    {
-    "ziel": "stielerhaus",
-    "etikett": "Weiter südlich",
-    "grund": "Liegt schon bei der Point, spart Weg vor dem Sonnenuntergang"
-   }
-  ],
-  "point": [
-   {
-    "ziel": "stielerhaus",
-    "etikett": "Kalt",
-    "grund": "Café nebenan, bis 20 Uhr"
-   },
-   {
-    "ziel": "leeberghof",
-    "etikett": "Abendessen",
-    "grund": "Mit Blick auf den See"
-   },
-   {
-    "ziel": "schlosswirtschaft",
-    "etikett": "Abendessen",
-    "grund": "Auf dem Rückweg zum Auto"
+    "ziel": "point",
+    "etikett": "Noch fit",
+    "grund": "Wiese am See, am besten mit dem Auto"
    }
   ]
  },
  "hinweise": [
+  "Die Tegernsee-Schiffe fahren wegen Hochwasser bis einschließlich 27.12.2026 nicht. Uferwege können nass oder gesperrt sein, bitte die Schilder vor Ort beachten.",
+  "Kleinkindgerecht geplant: kurze Wege, langsames Gehtempo, viele Pausen und ein Spielplatz am Anfang.",
   "Stand der Recherche: 26.12.2026 vormittags. Wo keine Zeit für den Feiertag zu finden war, steht es beim Ort.",
   "Die Weihnachtsmärkte am Tegernsee sind seit 20.12. vorbei. Alle Rodelbahnen im Tal sind heute geschlossen.",
   "Bilder: freie Fotos von Wikimedia Commons, Urheber und Lizenz stehen beim Bild. Koordinaten: Overture Maps und OpenStreetMap-Mitwirkende."

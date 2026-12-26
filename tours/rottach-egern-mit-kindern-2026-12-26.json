@@ -3,21 +3,21 @@
  "erstellt": "2026-12-26",
  "erstellt_von": "Claude",
  "tour": {
-  "titel": "Rottach-Egern: Promenade, Malerwinkel und Schiff",
-  "stadt": "Rottach-Egern",
+  "titel": "Rottach-Egern: Spielplatz, Wirtshaus und Kuchen",
+  "stadt": "Rottach-Egern, kleinkindgerecht",
   "datum": "2026-12-26",
   "wochentag": "sa",
   "wetter": "6–10 °C, vormittags noch etwas Regen möglich, nachmittags sonnig, Sonnenuntergang ca. 16:25",
-  "gehtempo_kmh": 4.0,
+  "gehtempo_kmh": 3.0,
   "umweg_faktor": 1.3,
   "karte": {
    "zentrum": [
-    47.6945,
-    11.766
+    47.695,
+    11.767
    ],
    "zoom": 15
   },
-  "id": "tegernsee-rottach-egern-2026-12-26"
+  "id": "rottach-egern-mit-kindern-2026-12-26"
  },
  "filter": [
   {
@@ -74,6 +74,30 @@
  ],
  "orte": [
   {
+   "id": "p-kuranlage",
+   "name": "Parkplatz an der Kuranlage",
+   "typ": "parken",
+   "lat": 47.69415,
+   "lon": 11.76869,
+   "adresse": "Nördliche Hauptstraße, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 0,
+   "tags": [
+    "parken"
+   ],
+   "text": "Am nächsten zur Seepromenade, aber klein und bei Sonne schnell voll.",
+   "quellen": [
+    {
+     "titel": "Lage: OpenStreetMap",
+     "url": "https://www.openstreetmap.org/#map=18/47.69415/11.76869"
+    }
+   ],
+   "bild": null,
+   "kosten": "Laut OpenStreetMap Mo–Sa 8–18 Uhr kostenpflichtig, Schild beachten"
+  },
+  {
    "id": "p-rottach",
    "name": "Zentralparkplatz Rottach-Egern (P1)",
    "typ": "parken",
@@ -98,28 +122,28 @@
    "kosten": "Gebührenpflichtig, Tarif am Automaten"
   },
   {
-   "id": "p-kuranlage",
-   "name": "Parkplatz an der Kuranlage",
+   "id": "p-piraten",
+   "name": "Parkplatz am Piratenspielplatz",
    "typ": "parken",
-   "lat": 47.69415,
-   "lon": 11.76869,
-   "adresse": "Nördliche Hauptstraße, 83700 Rottach-Egern",
+   "lat": 47.69486,
+   "lon": 11.74279,
+   "adresse": "Weißachdamm 33, 83700 Rottach-Egern",
    "oeffnung": {
     "sa": "00:00-24:00"
    },
    "dauer_min": 0,
    "tags": [
-    "parken"
+    "parken",
+    "kinderwagen"
    ],
-   "text": "Am nächsten zur Seepromenade, aber klein und bei Sonne schnell voll.",
+   "text": "Direkt neben dem Spielplatz, mit Toiletten. Gebühr am Schild prüfen.",
    "quellen": [
     {
-     "titel": "Lage: OpenStreetMap",
-     "url": "https://www.openstreetmap.org/#map=18/47.69415/11.76869"
+     "titel": "Tegernsee mit Kindern",
+     "url": "https://www.ichspringimdreieck.de/ausflug-tegernsee-spielplatz-rottach-egern-mit-kindern/"
     }
    ],
-   "bild": null,
-   "kosten": "Laut OpenStreetMap Mo–Sa 8–18 Uhr kostenpflichtig, Schild beachten"
+   "bild": null
   },
   {
    "id": "p-egern-tg",
@@ -146,54 +170,85 @@
    "kosten": "Gebührenpflichtig"
   },
   {
-   "id": "kurpark",
-   "name": "Seepromenade und Kurpark",
-   "typ": "sehenswuerdigkeit",
-   "lat": 47.69459,
-   "lon": 11.76793,
-   "adresse": "Kurpark, 83700 Rottach-Egern",
+   "id": "schwaighof",
+   "name": "Spielplatz Schwaighofanlage",
+   "typ": "spielplatz",
+   "lat": 47.69569,
+   "lon": 11.77239,
+   "adresse": "Schwaighofanlage, 83684 Tegernsee",
    "oeffnung": {
     "sa": "00:00-24:00"
    },
-   "dauer_min": 20,
+   "dauer_min": 40,
    "tags": [
     "draussen",
+    "kinder",
+    "spielplatz",
     "gratis",
-    "aussicht",
     "kinderwagen"
    ],
-   "text": "Flacher Weg am Ufer mit Blick über den See. Von hier läuft man am Wasser entlang Richtung Egern.",
+   "text": "Spielplatz in der Parkanlage zwischen Tegernsee und Rottach-Egern.",
+   "quellen": [
+    {
+     "titel": "Stadt Tegernsee",
+     "url": "https://www.stadt.tegernsee.de/Leben-in-Tegernsee/Kinder-und-Jugend/Spielpl%C3%A4tze/"
+    },
+    {
+     "titel": "Lage: OpenStreetMap",
+     "url": "https://www.openstreetmap.org/#map=18/47.69569/11.77239"
+    }
+   ],
+   "bild": null,
+   "kindertipp": "Zum Austoben vor dem Essen. Nach dem Regen Matschhosen mitnehmen."
+  },
+  {
+   "id": "piraten",
+   "name": "Piratenschiff-Spielplatz am See",
+   "typ": "spielplatz",
+   "lat": 47.69517,
+   "lon": 11.74257,
+   "adresse": "Weißachdamm 33, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 60,
+   "tags": [
+    "draussen",
+    "kinder",
+    "spielplatz",
+    "gratis",
+    "kinderwagen",
+    "toilette"
+   ],
+   "text": "Großer Spielplatz am Ufer mit Klettern, Seilbahn und Schaukeln. Parkplatz und Toiletten direkt daneben.",
    "quellen": [
     {
      "titel": "Tegernsee mit Kindern",
      "url": "https://www.ichspringimdreieck.de/ausflug-tegernsee-spielplatz-rottach-egern-mit-kindern/"
     }
    ],
-   "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rottach-Egern%20Tegernsee%20824.jpg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Rottach-Egern%20Tegernsee%20824.jpg",
-    "quelle": "Wikimedia Commons",
-    "urheber": "GFreihalter",
-    "lizenz": "CC BY-SA 4.0"
-   }
+   "bild": null,
+   "hinweis": "Liegt direkt am Ufer. Bei Hochwasser kann der Platz nass oder gesperrt sein.",
+   "kindertipp": "Laut Erfahrungsbericht gut für Kinder von etwa 2 bis 8 Jahren. Nach dem Regen Matschhosen mitnehmen."
   },
   {
-   "id": "laurentius",
-   "name": "St. Laurentius und Egerner Friedhof",
+   "id": "bucht",
+   "name": "Egerner Bucht am Malerwinkel",
    "typ": "sehenswuerdigkeit",
-   "lat": 47.69558,
-   "lon": 11.76196,
-   "adresse": "Seestraße 57, 83700 Rottach-Egern",
+   "lat": 47.69588,
+   "lon": 11.76148,
+   "adresse": "Seestraße, Egern, 83700 Rottach-Egern",
    "oeffnung": {
-    "sa": "tagsüber, außer bei Gottesdiensten"
+    "sa": "00:00-24:00"
    },
-   "dauer_min": 25,
+   "dauer_min": 15,
    "tags": [
-    "drinnen",
     "draussen",
-    "gratis"
+    "gratis",
+    "aussicht",
+    "kinderwagen"
    ],
-   "text": "Kirche mit spitzem Turm am See, um 1111 erstmals erwähnt, mit einem Altarbild von Hans Georg Asam. Auf dem Friedhof liegen Ludwig Thoma, Ludwig Ganghofer und Leo Slezak.",
+   "text": "Die Bucht mit Kirche und Wallberg war ein beliebtes Motiv der Maler. Kleine Runde nach dem Essen.",
    "quellen": [
     {
      "titel": "Wikivoyage",
@@ -201,14 +256,14 @@
     }
    ],
    "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Egern%20St.%20Laurentius%201.jpg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Egern%20St.%20Laurentius%201.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rottach-Egern%20St.%20Laurentius%20Kirche%20vor%20Wallberg.JPG?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Rottach-Egern%20St.%20Laurentius%20Kirche%20vor%20Wallberg.JPG",
     "quelle": "Wikimedia Commons",
-    "urheber": "Edelmauswaldgeist",
-    "lizenz": "CC0"
+    "urheber": "Tegsee",
+    "lizenz": "CC BY-SA 4.0"
    },
-   "telefon": "08022 92760",
-   "hinweis": "Am Feiertag kann Gottesdienst sein."
+   "hinweis": "Bei Hochwasser vom Weg oben schauen und Absperrungen beachten.",
+   "kindertipp": "Enten und Boote schauen. Am Wasser an die Hand nehmen."
   },
   {
    "id": "mesner",
@@ -220,7 +275,7 @@
    "oeffnung": {
     "sa": "11:00-22:00"
    },
-   "dauer_min": 75,
+   "dauer_min": 70,
    "tags": [
     "drinnen",
     "warm",
@@ -272,77 +327,6 @@
    "bild": null,
    "telefon": "08022 24064",
    "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
-  },
-  {
-   "id": "bucht",
-   "name": "Egerner Bucht am Malerwinkel",
-   "typ": "sehenswuerdigkeit",
-   "lat": 47.69588,
-   "lon": 11.76148,
-   "adresse": "Seestraße, Egern, 83700 Rottach-Egern",
-   "oeffnung": {
-    "sa": "00:00-24:00"
-   },
-   "dauer_min": 30,
-   "tags": [
-    "draussen",
-    "gratis",
-    "aussicht",
-    "kinderwagen"
-   ],
-   "text": "Die Bucht mit Kirche und Wallberg war ein beliebtes Motiv der Maler. Am Ufer entlang zum Schiffsanleger Überfahrt schlendern.",
-   "quellen": [
-    {
-     "titel": "Wikivoyage",
-     "url": "https://de.wikivoyage.org/wiki/Rottach-Egern"
-    }
-   ],
-   "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rottach-Egern%20St.%20Laurentius%20Kirche%20vor%20Wallberg.JPG?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Rottach-Egern%20St.%20Laurentius%20Kirche%20vor%20Wallberg.JPG",
-    "quelle": "Wikimedia Commons",
-    "urheber": "Tegsee",
-    "lizenz": "CC BY-SA 4.0"
-   }
-  },
-  {
-   "id": "schiff-rottach",
-   "name": "Schiff (immer um xx:26)",
-   "typ": "sehenswuerdigkeit",
-   "lat": 47.69667,
-   "lon": 11.75904,
-   "adresse": "Anleger Überfahrt, 83700 Rottach-Egern",
-   "oeffnung": {
-    "sa": "11:26-16:26"
-   },
-   "dauer_min": 90,
-   "tags": [
-    "drinnen",
-    "warm",
-    "aussicht",
-    "eintritt",
-    "kinder"
-   ],
-   "text": "Südliche Rundfahrt über Tegernsee und Bad Wiessee, rund eine Stunde. Ab Überfahrt um 11:26, 12:26, 13:26, 14:26 und 15:26 Uhr. Das Schiff um 16:26 Uhr fährt keine volle Runde mehr.",
-   "quellen": [
-    {
-     "titel": "Winterfahrplan",
-     "url": "https://www.seenschifffahrt.de/fileadmin/user_upload/Fahrplaene/TS/TS_Fahrplan_Winter.pdf"
-    },
-    {
-     "titel": "Preise ab 01.12.2026",
-     "url": "https://www.seenschifffahrt.de/fileadmin/user_upload/Preislisten/TS_prices.pdf"
-    }
-   ],
-   "bild": {
-    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blick%20auf%20Tegernsee%20mit%20St.%20Laurentius%20von%20F%C3%A4hren-Anlaufstelle%20Rottach-Egern%20aus%202022-11-20.jpg?width=800",
-    "seite": "https://commons.wikimedia.org/wiki/File:Blick%20auf%20Tegernsee%20mit%20St.%20Laurentius%20von%20F%C3%A4hren-Anlaufstelle%20Rottach-Egern%20aus%202022-11-20.jpg",
-    "quelle": "Wikimedia Commons",
-    "urheber": "Strubbl",
-    "lizenz": "CC BY-SA 4.0"
-   },
-   "kosten": "Runde 15,30 €, Kinder 6–17 Jahre 7,70 €, bis 5 Jahre frei",
-   "hinweis": "Etwa 10 Minuten vorher am Steg sein. Bei Sturm kann der Verkehr ausfallen."
   },
   {
    "id": "krupp-rottach",
@@ -404,120 +388,136 @@
    "hinweis": "Öffnet je nach Wetter, vorher anrufen."
   },
   {
-   "id": "gaeuwagerl",
-   "name": "Café Gäuwagerl",
-   "typ": "cafe",
-   "lat": 47.68384,
-   "lon": 11.78258,
-   "adresse": "Feldstraße 16, 83700 Rottach-Egern",
+   "id": "laurentius",
+   "name": "St. Laurentius und Egerner Friedhof",
+   "typ": "sehenswuerdigkeit",
+   "lat": 47.69558,
+   "lon": 11.76196,
+   "adresse": "Seestraße 57, 83700 Rottach-Egern",
    "oeffnung": {
-    "sa": "11:00-17:00"
+    "sa": "tagsüber, außer bei Gottesdiensten"
    },
-   "dauer_min": 45,
+   "dauer_min": 25,
    "tags": [
     "drinnen",
-    "warm",
-    "essen",
-    "aufwaermen",
-    "cafe",
-    "weit"
+    "draussen",
+    "gratis"
    ],
-   "text": "Café im Gsotthaber Hof, abseits vom Seetrubel. Das Kutschenmuseum im selben Haus ist an Feiertagen zu.",
+   "text": "Kirche mit spitzem Turm am See, um 1111 erstmals erwähnt, mit einem Altarbild von Hans Georg Asam. Auf dem Friedhof liegen Ludwig Thoma, Ludwig Ganghofer und Leo Slezak.",
    "quellen": [
     {
-     "titel": "Gastroguide",
-     "url": "https://www.gastroguide.de/restaurant/243336/cafe-gaeuwagerl/rottach-egern/oeffnungszeiten"
+     "titel": "Wikivoyage",
+     "url": "https://de.wikivoyage.org/wiki/Rottach-Egern"
     }
    ],
-   "bild": null,
-   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
+   "bild": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Egern%20St.%20Laurentius%201.jpg?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Egern%20St.%20Laurentius%201.jpg",
+    "quelle": "Wikimedia Commons",
+    "urheber": "Edelmauswaldgeist",
+    "lizenz": "CC0"
+   },
+   "telefon": "08022 92760",
+   "hinweis": "Am Feiertag kann Gottesdienst sein."
   },
   {
-   "id": "piraten",
-   "name": "Piratenschiff-Spielplatz am See",
-   "typ": "spielplatz",
-   "lat": 47.69517,
-   "lon": 11.74257,
-   "adresse": "Weißachdamm 33, 83700 Rottach-Egern",
+   "id": "kurpark",
+   "name": "Seepromenade und Kurpark",
+   "typ": "sehenswuerdigkeit",
+   "lat": 47.69459,
+   "lon": 11.76793,
+   "adresse": "Kurpark, 83700 Rottach-Egern",
    "oeffnung": {
     "sa": "00:00-24:00"
    },
-   "dauer_min": 40,
+   "dauer_min": 20,
    "tags": [
     "draussen",
-    "kinder",
-    "spielplatz",
     "gratis",
-    "kinderwagen",
-    "weit"
+    "aussicht",
+    "kinderwagen"
    ],
-   "text": "Großer Spielplatz am Ufer mit Klettern, Seilbahn und Schaukeln. Parkplatz und Toiletten direkt daneben.",
+   "text": "Flacher Weg am Ufer mit Blick über den See. Bei Hochwasser kann der Uferweg gesperrt sein.",
    "quellen": [
     {
      "titel": "Tegernsee mit Kindern",
      "url": "https://www.ichspringimdreieck.de/ausflug-tegernsee-spielplatz-rottach-egern-mit-kindern/"
     }
    ],
-   "bild": null
+   "bild": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rottach-Egern%20Tegernsee%20824.jpg?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Rottach-Egern%20Tegernsee%20824.jpg",
+    "quelle": "Wikimedia Commons",
+    "urheber": "GFreihalter",
+    "lizenz": "CC BY-SA 4.0"
+   }
+  },
+  {
+   "id": "kurgarten",
+   "name": "Spielplatz im Kurgarten",
+   "typ": "spielplatz",
+   "lat": 47.70991,
+   "lon": 11.75432,
+   "adresse": "Kurgarten, 83684 Tegernsee",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 30,
+   "tags": [
+    "draussen",
+    "kinder",
+    "spielplatz",
+    "gratis",
+    "kurz"
+   ],
+   "text": "Spielplatz mit Kletteranlage, mitten im Ort neben dem Gulbransson Museum.",
+   "quellen": [
+    {
+     "titel": "Stadt Tegernsee",
+     "url": "https://www.stadt.tegernsee.de/Leben-in-Tegernsee/Kinder-und-Jugend/Spielpl%C3%A4tze/"
+    }
+   ],
+   "bild": null,
+   "kindertipp": "Nahe am Parkplatz: Erst austoben, dann sitzt es sich beim Mittagessen leichter. Nach dem Regen Matschhosen und ein Handtuch für die Rutsche mitnehmen."
   }
  ],
  "plan": [
   {
-   "ort": "p-rottach",
-   "an": "11:00"
+   "ort": "p-kuranlage",
+   "an": "11:30"
   },
   {
-   "ort": "kurpark",
-   "an": "11:10"
-  },
-  {
-   "ort": "laurentius",
-   "an": "11:40"
+   "ort": "schwaighof",
+   "an": "11:38"
   },
   {
    "ort": "mesner",
-   "an": "12:05"
+   "an": "12:35"
   },
   {
    "ort": "bucht",
-   "an": "13:25"
-  },
-  {
-   "ort": "schiff-rottach",
-   "an": "14:00"
+   "an": "13:50"
   },
   {
    "ort": "krupp-rottach",
-   "an": "15:35"
+   "an": "14:15"
   },
   {
-   "ort": "p-rottach",
-   "an": "16:15"
+   "ort": "p-kuranlage",
+   "an": "15:05"
   }
  ],
  "alternativen": {
-  "kurpark": [
-   {
-    "ziel": "franzl",
-    "etikett": "Kalt",
-    "grund": "Kaffee an der Seestraße, ab 11 Uhr"
-   },
+  "schwaighof": [
    {
     "ziel": "piraten",
-    "etikett": "Kinder",
-    "grund": "Großer Spielplatz, zu Fuß weit, besser mit dem Auto"
-   }
-  ],
-  "laurentius": [
-   {
-    "ziel": "bucht",
-    "etikett": "Sonne",
-    "grund": "Erst das Ufer genießen"
+    "etikett": "Größer",
+    "grund": "Großer Piratenspielplatz am See, mit dem Auto"
    },
    {
     "ziel": "krupp-rottach",
-    "etikett": "Kalt",
-    "grund": "Konditorei wenige Minuten entfernt"
+    "etikett": "Regen",
+    "grund": "Gleich ins Warme mit Kuchen"
    }
   ],
   "mesner": [
@@ -534,21 +534,14 @@
   ],
   "bucht": [
    {
-    "ziel": "piraten",
-    "etikett": "Kinder",
-    "grund": "Am Ufer weiter bis zum Spielplatz, etwa 30 Min."
-   }
-  ],
-  "schiff-rottach": [
-   {
-    "ziel": "piraten",
-    "etikett": "Kinder",
-    "grund": "Spielplatz am See statt Schiff"
+    "ziel": "laurentius",
+    "etikett": "Nasses Ufer",
+    "grund": "Kirche oberhalb der Bucht"
    },
    {
-    "ziel": "kurpark",
-    "etikett": "Kostenlos",
-    "grund": "Am Ufer zurückspazieren"
+    "ziel": "piraten",
+    "etikett": "Noch fit",
+    "grund": "Mit dem Auto zum großen Spielplatz"
    }
   ],
   "krupp-rottach": [
@@ -558,18 +551,15 @@
     "grund": "Café ein paar Häuser weiter"
    },
    {
-    "ziel": "gaeuwagerl",
-    "etikett": "Ruhiger",
-    "grund": "Abseits im Ortsteil Hagrain, bis 17 Uhr"
-   },
-   {
-    "ziel": "rosser",
-    "etikett": "Abendessen",
-    "grund": "Gasthof nahe am Parkplatz"
+    "ziel": "piraten",
+    "etikett": "Noch fit",
+    "grund": "Mit dem Auto zum großen Spielplatz"
    }
   ]
  },
  "hinweise": [
+  "Die Tegernsee-Schiffe fahren wegen Hochwasser bis einschließlich 27.12.2026 nicht. Uferwege können nass oder gesperrt sein, bitte die Schilder vor Ort beachten.",
+  "Kleinkindgerecht geplant: kurze Wege, langsames Gehtempo, viele Pausen und ein Spielplatz am Anfang.",
   "Stand der Recherche: 26.12.2026 vormittags. Wo keine Zeit für den Feiertag zu finden war, steht es beim Ort.",
   "Die Weihnachtsmärkte am Tegernsee sind seit 20.12. vorbei. Alle Rodelbahnen im Tal sind heute geschlossen.",
   "Bilder: freie Fotos von Wikimedia Commons, Urheber und Lizenz stehen beim Bild. Koordinaten: Overture Maps und OpenStreetMap-Mitwirkende."
