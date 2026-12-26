@@ -712,6 +712,7 @@ function initMap() {
   map = L.map('map', { zoomControl: false, attributionControl: true, zoomSnap: 0.25 }).setView([tour.tour.start.lat, tour.tour.start.lon], 15);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   layer = L.layerGroup().addTo(map);
+  map.on('zoomend', () => { if (mapFocus) spreadMarkers(); });
   map.on('click', () => { if (selId) { selId = null; if (mapFocus) renderMap(schedule()); else renderMapCard(schedule()); } });
   $('#b-me').onclick = () => { if (me) map.setView([me.lat, me.lon], 17); else { toast('Standort noch nicht verfügbar'); startGeo(true); } };
   $('#b-all').onclick = () => { if (mapFocus) { mapFocus = null; focusBack = null; selId = null; fitted = false; renderMap(schedule()); } else fitAll(); };
@@ -722,6 +723,21 @@ function fitAll() {
   map.fitBounds(pts, { padding: [40, 40], maxZoom: 17 });
 }
 /* ---------- Fokus-Karte: eine Station mit ihren Alternativen ---------- */
+// Punkte, die sich auf der Karte überdecken, leicht auseinanderschieben (nur Anzeige)
+let spreadMk = [];
+function spreadMarkers() {
+  if (!map || !spreadMk.length) return;
+  const MIN = 34, P = spreadMk.map(x => ({ x, p: map.latLngToLayerPoint(x.ll) }));
+  for (let it = 0; it < 12; it++) for (let a = 0; a < P.length; a++) for (let b = a + 1; b < P.length; b++) {
+    const A = P[a], B = P[b]; let dx = B.p.x - A.p.x, dy = B.p.y - A.p.y, d = Math.hypot(dx, dy);
+    if (d >= MIN) continue; if (d < 0.5) { dx = 1; dy = 0.6; d = Math.hypot(dx, dy); }
+    const push = (MIN - d), ux = dx / d, uy = dy / d;
+    const ma = A.x.move, mb = B.x.move; if (!ma && !mb) continue;
+    const fa = ma && mb ? push / 2 : ma ? push : 0, fb = ma && mb ? push / 2 : mb ? push : 0;
+    A.p = L.point(A.p.x - ux * fa, A.p.y - uy * fa); B.p = L.point(B.p.x + ux * fb, B.p.y + uy * fb);
+  }
+  P.forEach(o => { if (o.x.move) o.x.m.setLatLng(map.layerPointToLatLng(o.p)); });
+}
 let mapFocus = null, focusBack = null, focusStack = [];
 function wmin(a, b) { needRoute(a, b); const r = cachedRoute(a, b); return r ? Math.max(1, Math.round(r.d / (tour.tour.tempo_m_pro_min || 60))) : walkMin(dist(a, b)); }
 function focusSet(rows) {
@@ -737,7 +753,7 @@ function focusSet(rows) {
   return { F, origin, next, alts, k };
 }
 function renderFocus(rows) {
-  const f = focusSet(rows), F = f.F;
+  const f = focusSet(rows), F = f.F; spreadMk = [];
   const ic = (cls, txt) => L.divIcon({ className: '', html: '<div class="mk ' + cls + '">' + txt + '</div>', iconSize: [34, 34], iconAnchor: [17, 17] });
   const lab = (m, t) => m.bindTooltip(t, { permanent: true, direction: 'right', offset: [16, 0], className: 'mlab' });
   const pts = [[F.lat, F.lon]];
@@ -760,11 +776,11 @@ function renderFocus(rows) {
       if (O !== me) L.marker([O.lat, O.lon], { icon: ic(O.id === 'start' ? 'start' : 'done', O.id === 'start' ? (isPark() ? 'P' : '▶') : (seqNo(O.id) || '•')) }).addTo(layer);
       pts.push([O.lat, O.lon]);
     }
-    if (f.next) { L.polyline(legPts(F, f.next), { color: '#9aa3ad', weight: 4, dashArray: '2 7', interactive: false }).addTo(layer); const mn = L.marker([f.next.lat, f.next.lon], { icon: ic('', seqNo(f.next.id)) }).on('click', () => selectMarker(f.next.id)).addTo(layer); lab(mn, 'danach'); pts.push([f.next.lat, f.next.lon]); }
-    const mf = L.marker([F.lat, F.lon], { icon: ic('cur sel', seqNo(F.id) || rubIco(F.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: 1000 }).on('click', () => selectMarker(F.id)).addTo(layer);
+    if (f.next) { L.polyline(legPts(F, f.next), { color: '#9aa3ad', weight: 4, dashArray: '2 7', interactive: false }).addTo(layer); const mn = L.marker([f.next.lat, f.next.lon], { icon: ic('', seqNo(f.next.id)) }).on('click', () => selectMarker(f.next.id)).addTo(layer); spreadMk.push({ m: mn, ll: L.latLng(f.next.lat, f.next.lon) }); lab(mn, 'danach'); pts.push([f.next.lat, f.next.lon]); }
+    const mf = L.marker([F.lat, F.lon], { icon: ic('cur sel', seqNo(F.id) || rubIco(F.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: 1000 }).on('click', () => selectMarker(F.id)).addTo(layer); spreadMk.push({ m: mf, ll: L.latLng(F.lat, F.lon) });
     if (O) lab(mf, wmin(O, F) + ' Min');
     f.alts.forEach((x, i) => {
-      L.marker([x.o.lat, x.o.lon], { icon: ic('alt' + (selId === x.o.id ? ' sel' : ''), rubIco(x.o.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: selId === x.o.id ? 1500 : 0 }).on('click', () => selectMarker(x.o.id)).addTo(layer);
+      const am = L.marker([x.o.lat, x.o.lon], { icon: ic('alt' + (selId === x.o.id ? ' sel' : ''), rubIco(x.o.typ).replace('width="14" height="14"', 'width="17" height="17"')), zIndexOffset: selId === x.o.id ? 1500 : 0 }).on('click', () => selectMarker(x.o.id)).addTo(layer); spreadMk.push({ m: am, ll: L.latLng(x.o.lat, x.o.lon), move: true });
       pts.push([x.o.lat, x.o.lon]);
     });
     $('#m-info').textContent = shortName(F) + ' · ' + (f.alts.length ? f.alts.length + ' Alternative' + (f.alts.length > 1 ? 'n' : '') : 'keine Alternativen');
@@ -773,6 +789,8 @@ function renderFocus(rows) {
   if (!fitted) { fitted = true; const fit = () => map.fitBounds(pts, { paddingTopLeft: [30, 120], paddingBottomRight: [60, 190], maxZoom: 18 }); map.invalidateSize(); fit(); setTimeout(() => { map.invalidateSize(); fit(); }, 300); }
   drawMe();
   renderFocusCard(rows, f);
+  const cd = $('#m-card'); $('#m-alts').style.bottom = cd.classList.contains('hidden') ? '' : 'calc(var(--sb) + ' + (20 + cd.offsetHeight + 8) + 'px)';
+  spreadMarkers();
 }
 function renderFocusCard(rows, f) {
   const el = $('#m-card'), ch = $('#m-alts');
