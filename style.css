@@ -211,3 +211,4 @@ body.onmap #clock, body.det #clock { display: none; }
 .rubhd { font-size: 12.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--mut); padding: 12px 2px 4px; }
 .rico { vertical-align: -2px; margin-right: 5px; flex: 0 0 auto; }
 .chip .rico { margin-right: 2px; }
+.mk .rico { margin: 0; vertical-align: 0; display: block; }
