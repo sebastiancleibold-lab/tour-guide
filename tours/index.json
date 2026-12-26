@@ -1,8 +1,8 @@
 {
   "touren": [
-    { "id": "tegernsee-schloss-schiff-2026-12-26", "titel": "Tegernsee: Schloss, Schiff und Bräustüberl", "datum": "2026-12-26", "datei": "tegernsee-schloss-schiff-2026-12-26.json" },
-    { "id": "tegernsee-rottach-egern-2026-12-26", "titel": "Rottach-Egern: Promenade, Malerwinkel und Schiff", "datum": "2026-12-26", "datei": "tegernsee-rottach-egern-2026-12-26.json" },
-    { "id": "tegernsee-wallberg-2026-12-26", "titel": "Wallberg und Naturkäserei", "datum": "2026-12-26", "datei": "tegernsee-wallberg-2026-12-26.json" },
+    { "id": "tegernsee-mit-kindern-2026-12-26", "titel": "Tegernsee: Spielplatz, Schloss und Bräustüberl", "datum": "2026-12-26", "datei": "tegernsee-mit-kindern-2026-12-26.json" },
+    { "id": "rottach-egern-mit-kindern-2026-12-26", "titel": "Rottach-Egern: Spielplatz, Wirtshaus und Kuchen", "datum": "2026-12-26", "datei": "rottach-egern-mit-kindern-2026-12-26.json" },
+    { "id": "wallberg-mit-kindern-2026-12-26", "titel": "Wallberg und Käserei", "datum": "2026-12-26", "datei": "wallberg-mit-kindern-2026-12-26.json" },
     { "id": "regensburg-2026-12-20", "titel": "Regensburg am 4. Advent", "datum": "2026-12-20", "datei": "regensburg-2026-12-20.json" }
   ]
 }
