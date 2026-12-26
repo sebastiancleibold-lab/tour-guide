@@ -1,5 +1,8 @@
 {
   "touren": [
+    { "id": "tegernsee-schloss-schiff-2026-12-26", "titel": "Tegernsee: Schloss, Schiff und Bräustüberl", "datum": "2026-12-26", "datei": "tegernsee-schloss-schiff-2026-12-26.json" },
+    { "id": "tegernsee-rottach-egern-2026-12-26", "titel": "Rottach-Egern: Promenade, Malerwinkel und Schiff", "datum": "2026-12-26", "datei": "tegernsee-rottach-egern-2026-12-26.json" },
+    { "id": "tegernsee-wallberg-2026-12-26", "titel": "Wallberg und Naturkäserei", "datum": "2026-12-26", "datei": "tegernsee-wallberg-2026-12-26.json" },
     { "id": "regensburg-2026-12-20", "titel": "Regensburg am 4. Advent", "datum": "2026-12-20", "datei": "regensburg-2026-12-20.json" }
   ]
 }

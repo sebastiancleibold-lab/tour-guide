@@ -1,0 +1,499 @@
+{
+ "format": "tour-guide/1.0",
+ "erstellt": "2026-12-26",
+ "erstellt_von": "Claude",
+ "tour": {
+  "titel": "Wallberg und Naturkäserei",
+  "stadt": "Rottach-Egern und Kreuth",
+  "datum": "2026-12-26",
+  "wochentag": "sa",
+  "wetter": "6–10 °C, vormittags noch etwas Regen möglich, nachmittags sonnig, Sonnenuntergang ca. 16:25",
+  "gehtempo_kmh": 4.0,
+  "umweg_faktor": 1.3,
+  "karte": {
+   "zentrum": [
+    47.6752,
+    11.769
+   ],
+   "zoom": 15
+  },
+  "id": "tegernsee-wallberg-2026-12-26"
+ },
+ "filter": [
+  {
+   "id": "kalt",
+   "label": "Mir ist kalt",
+   "bevorzugt": [
+    "aufwaermen",
+    "drinnen",
+    "warm"
+   ],
+   "meidet": [
+    "windig"
+   ]
+  },
+  {
+   "id": "hunger",
+   "label": "Hunger",
+   "bevorzugt": [
+    "essen"
+   ]
+  },
+  {
+   "id": "aussicht",
+   "label": "Schöne Aussicht",
+   "bevorzugt": [
+    "aussicht"
+   ]
+  },
+  {
+   "id": "kinder",
+   "label": "Etwas für Kinder",
+   "bevorzugt": [
+    "spielplatz",
+    "kinder"
+   ]
+  },
+  {
+   "id": "toilette",
+   "label": "Toilette",
+   "bevorzugt": [
+    "toilette"
+   ]
+  },
+  {
+   "id": "gratis",
+   "label": "Ohne Eintritt",
+   "bevorzugt": [
+    "gratis"
+   ],
+   "meidet": [
+    "eintritt"
+   ]
+  }
+ ],
+ "orte": [
+  {
+   "id": "p-wallberg",
+   "name": "Parkplatz Wallbergbahn",
+   "typ": "parken",
+   "lat": 47.67549,
+   "lon": 11.77689,
+   "adresse": "Wallbergstraße 26, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 0,
+   "tags": [
+    "parken"
+   ],
+   "text": "Direkt an der Talstation. Für Parken und Ticketkauf etwa eine halbe Stunde einplanen.",
+   "quellen": [
+    {
+     "titel": "Wallbergbahn",
+     "url": "https://www.wallbergbahn.de/en/betriebszeiten-2.html"
+    }
+   ],
+   "bild": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parkplatz%20bei%20der%20Wallbergbahn%20Talstation%20Rottach-Egern%202025-04-16.jpg?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Parkplatz%20bei%20der%20Wallbergbahn%20Talstation%20Rottach-Egern%202025-04-16.jpg",
+    "quelle": "Wikimedia Commons",
+    "urheber": "Strubbl",
+    "lizenz": "CC BY-SA 4.0"
+   },
+   "kosten": "Gebührenpflichtig, Tarif am Automaten"
+  },
+  {
+   "id": "p-wallberg-gross",
+   "name": "Großraumparkplatz Wallbergbahn",
+   "typ": "parken",
+   "lat": 47.67642,
+   "lon": 11.77872,
+   "adresse": "Wallbergstraße, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 0,
+   "tags": [
+    "parken"
+   ],
+   "text": "Etwas unterhalb, meist noch Platz, wenn es vorne voll ist.",
+   "quellen": [
+    {
+     "titel": "Lage: OpenStreetMap",
+     "url": "https://www.openstreetmap.org/#map=18/47.67642/11.77872"
+    }
+   ],
+   "bild": null,
+   "kosten": "Gebührenpflichtig, Tarif am Automaten"
+  },
+  {
+   "id": "p-kaeserei",
+   "name": "Parkplatz Naturkäserei (für Gäste)",
+   "typ": "parken",
+   "lat": 47.67526,
+   "lon": 11.7607,
+   "adresse": "Reißenbichlweg 1, 83708 Kreuth",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 0,
+   "tags": [
+    "parken"
+   ],
+   "text": "Nur für Gäste der Käserei. Sinnvoll, wenn ihr dort startet.",
+   "quellen": [
+    {
+     "titel": "Lage: OpenStreetMap",
+     "url": "https://www.openstreetmap.org/#map=18/47.67526/11.7607"
+    }
+   ],
+   "bild": null,
+   "kosten": "Laut OpenStreetMap gebührenpflichtig"
+  },
+  {
+   "id": "wallberg",
+   "name": "Wallberg mit der Bahn",
+   "typ": "sehenswuerdigkeit",
+   "lat": 47.67509,
+   "lon": 11.77666,
+   "adresse": "Wallbergstraße 26, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "08:45-16:30"
+   },
+   "dauer_min": 165,
+   "tags": [
+    "aussicht",
+    "eintritt",
+    "draussen",
+    "kinder"
+   ],
+   "text": "15 Minuten Gondelfahrt auf gut 1.600 m. Oben kurzer Spaziergang zum Wallbergkircherl und Mittagessen im Panoramarestaurant (warme Küche 11:30–15:30 Uhr, Tel. 08022 6800). Die Zeit hier gilt für Hin- und Rückfahrt samt Essen.",
+   "quellen": [
+    {
+     "titel": "Betriebszeiten",
+     "url": "https://www.wallbergbahn.de/en/betriebszeiten-2.html"
+    },
+    {
+     "titel": "Aktueller Betrieb",
+     "url": "https://sdds4.intermaps.com/alpenplus/detail_wallbergbahn.aspx"
+    },
+    {
+     "titel": "Preise",
+     "url": "https://www.wallbergbahn.de/en/uphill-and-downhill-ride.html"
+    }
+   ],
+   "bild": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wallbergkirchlein%20Heilig%20Kreuz%20mit%20Alpenpanorama%202025-04-16.jpg?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Wallbergkirchlein%20Heilig%20Kreuz%20mit%20Alpenpanorama%202025-04-16.jpg",
+    "quelle": "Wikimedia Commons",
+    "urheber": "Strubbl",
+    "lizenz": "CC BY-SA 4.0"
+   },
+   "telefon": "08022 705370",
+   "kosten": "Berg- und Talfahrt 28 €, Kinder 6–15 Jahre 15 €, Familie 70 €",
+   "hinweis": "Gestern stand die Bahn wegen Sturm still. Vor der Abfahrt unbedingt den aktuellen Betrieb prüfen. Die Rodelbahn ist zu. Oben ist es teils eisig, feste Schuhe anziehen."
+  },
+  {
+   "id": "kaeserei",
+   "name": "Naturkäserei TegernseerLand",
+   "typ": "wirtshaus",
+   "lat": 47.67503,
+   "lon": 11.76043,
+   "adresse": "Reißenbichlweg 1, 83708 Kreuth",
+   "oeffnung": {
+    "sa": "09:00-17:00"
+   },
+   "dauer_min": 60,
+   "tags": [
+    "drinnen",
+    "warm",
+    "essen",
+    "mittag",
+    "aufwaermen",
+    "kinder",
+    "toilette"
+   ],
+   "text": "Schaukäserei mit Heumilchkäse, Laden und Brotzeitstube. Gut für eine Käseplatte und ein Mitbringsel.",
+   "quellen": [
+    {
+     "titel": "ADAC Maps",
+     "url": "https://maps.adac.de/poi/naturkaeserei-tegernseerland-kreuth"
+    }
+   ],
+   "bild": null,
+   "telefon": "08022 1883520",
+   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
+  },
+  {
+   "id": "gaeuwagerl",
+   "name": "Café Gäuwagerl",
+   "typ": "cafe",
+   "lat": 47.68384,
+   "lon": 11.78258,
+   "adresse": "Feldstraße 16, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "11:00-17:00"
+   },
+   "dauer_min": 45,
+   "tags": [
+    "drinnen",
+    "warm",
+    "essen",
+    "aufwaermen",
+    "cafe",
+    "weit"
+   ],
+   "text": "Café im Gsotthaber Hof, abseits vom Seetrubel. Das Kutschenmuseum im selben Haus ist an Feiertagen zu.",
+   "quellen": [
+    {
+     "titel": "Gastroguide",
+     "url": "https://www.gastroguide.de/restaurant/243336/cafe-gaeuwagerl/rottach-egern/oeffnungszeiten"
+    }
+   ],
+   "bild": null,
+   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
+  },
+  {
+   "id": "rosser",
+   "name": "Gasthof zum Rosser",
+   "typ": "wirtshaus",
+   "lat": 47.69244,
+   "lon": 11.77036,
+   "adresse": "Nördliche Hauptstraße 25, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "10:00-22:00"
+   },
+   "dauer_min": 75,
+   "tags": [
+    "drinnen",
+    "warm",
+    "essen",
+    "mittag",
+    "abendessen",
+    "aufwaermen",
+    "toilette"
+   ],
+   "text": "Bayerischer Gasthof im Ortszentrum, nahe am Zentralparkplatz.",
+   "quellen": [
+    {
+     "titel": "Gastroguide",
+     "url": "https://www.gastroguide.de/restaurant/175038/zum-rosser/rottach-egern/oeffnungszeiten"
+    }
+   ],
+   "bild": null,
+   "telefon": "08022 24064",
+   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
+  },
+  {
+   "id": "mesner",
+   "name": "Mesner Gütl",
+   "typ": "wirtshaus",
+   "lat": 47.69568,
+   "lon": 11.76295,
+   "adresse": "Seestraße 53, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "11:00-22:00"
+   },
+   "dauer_min": 75,
+   "tags": [
+    "drinnen",
+    "warm",
+    "essen",
+    "mittag",
+    "abendessen",
+    "aufwaermen",
+    "kinder",
+    "toilette"
+   ],
+   "text": "Uriges bayerisches Wirtshaus gleich neben der Kirche. Samstags durchgehend geöffnet.",
+   "quellen": [
+    {
+     "titel": "tegernsee.com",
+     "url": "https://www.tegernsee.com/en/a-mesner-guetl"
+    }
+   ],
+   "bild": null,
+   "telefon": "08022 6655882",
+   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
+  },
+  {
+   "id": "krupp-rottach",
+   "name": "Konditorei-Café Krupp am See",
+   "typ": "cafe",
+   "lat": 47.69538,
+   "lon": 11.76441,
+   "adresse": "Seestraße 43, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "07:00-18:00"
+   },
+   "dauer_min": 40,
+   "tags": [
+    "drinnen",
+    "warm",
+    "essen",
+    "aufwaermen",
+    "cafe",
+    "toilette"
+   ],
+   "text": "Konditorei mit Kuchen und Torten an der Seestraße.",
+   "quellen": [
+    {
+     "titel": "Krupp",
+     "url": "https://krupp-tegernsee.de/pages/contact"
+    }
+   ],
+   "bild": null,
+   "telefon": "08022 706479",
+   "hinweis": "Eine eigene Zeit für den 26.12. war nicht zu finden. Kurz anrufen lohnt sich."
+  },
+  {
+   "id": "laurentius",
+   "name": "St. Laurentius und Egerner Friedhof",
+   "typ": "sehenswuerdigkeit",
+   "lat": 47.69558,
+   "lon": 11.76196,
+   "adresse": "Seestraße 57, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "tagsüber, außer bei Gottesdiensten"
+   },
+   "dauer_min": 25,
+   "tags": [
+    "drinnen",
+    "draussen",
+    "gratis"
+   ],
+   "text": "Kirche mit spitzem Turm am See, um 1111 erstmals erwähnt, mit einem Altarbild von Hans Georg Asam. Auf dem Friedhof liegen Ludwig Thoma, Ludwig Ganghofer und Leo Slezak.",
+   "quellen": [
+    {
+     "titel": "Wikivoyage",
+     "url": "https://de.wikivoyage.org/wiki/Rottach-Egern"
+    }
+   ],
+   "bild": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Egern%20St.%20Laurentius%201.jpg?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Egern%20St.%20Laurentius%201.jpg",
+    "quelle": "Wikimedia Commons",
+    "urheber": "Edelmauswaldgeist",
+    "lizenz": "CC0"
+   },
+   "telefon": "08022 92760",
+   "hinweis": "Am Feiertag kann Gottesdienst sein."
+  },
+  {
+   "id": "bucht",
+   "name": "Egerner Bucht am Malerwinkel",
+   "typ": "sehenswuerdigkeit",
+   "lat": 47.69588,
+   "lon": 11.76148,
+   "adresse": "Seestraße, Egern, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 30,
+   "tags": [
+    "draussen",
+    "gratis",
+    "aussicht",
+    "kinderwagen"
+   ],
+   "text": "Die Bucht mit Kirche und Wallberg war ein beliebtes Motiv der Maler. Am Ufer entlang zum Schiffsanleger Überfahrt schlendern.",
+   "quellen": [
+    {
+     "titel": "Wikivoyage",
+     "url": "https://de.wikivoyage.org/wiki/Rottach-Egern"
+    }
+   ],
+   "bild": {
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rottach-Egern%20St.%20Laurentius%20Kirche%20vor%20Wallberg.JPG?width=800",
+    "seite": "https://commons.wikimedia.org/wiki/File:Rottach-Egern%20St.%20Laurentius%20Kirche%20vor%20Wallberg.JPG",
+    "quelle": "Wikimedia Commons",
+    "urheber": "Tegsee",
+    "lizenz": "CC BY-SA 4.0"
+   }
+  },
+  {
+   "id": "piraten",
+   "name": "Piratenschiff-Spielplatz am See",
+   "typ": "spielplatz",
+   "lat": 47.69517,
+   "lon": 11.74257,
+   "adresse": "Weißachdamm 33, 83700 Rottach-Egern",
+   "oeffnung": {
+    "sa": "00:00-24:00"
+   },
+   "dauer_min": 40,
+   "tags": [
+    "draussen",
+    "kinder",
+    "spielplatz",
+    "gratis",
+    "kinderwagen",
+    "weit"
+   ],
+   "text": "Großer Spielplatz am Ufer mit Klettern, Seilbahn und Schaukeln. Parkplatz und Toiletten direkt daneben.",
+   "quellen": [
+    {
+     "titel": "Tegernsee mit Kindern",
+     "url": "https://www.ichspringimdreieck.de/ausflug-tegernsee-spielplatz-rottach-egern-mit-kindern/"
+    }
+   ],
+   "bild": null
+  }
+ ],
+ "plan": [
+  {
+   "ort": "p-wallberg",
+   "an": "11:00"
+  },
+  {
+   "ort": "wallberg",
+   "an": "11:05"
+  },
+  {
+   "ort": "kaeserei",
+   "an": "14:10"
+  },
+  {
+   "ort": "p-wallberg",
+   "an": "15:30"
+  }
+ ],
+ "alternativen": {
+  "wallberg": [
+   {
+    "ziel": "kaeserei",
+    "etikett": "Bahn zu",
+    "grund": "Gleich zur Käserei, etwa 25 Min. zu Fuß"
+   },
+   {
+    "ziel": "bucht",
+    "etikett": "Bahn zu",
+    "grund": "An den See nach Egern, mit dem Auto wenige Minuten"
+   }
+  ],
+  "kaeserei": [
+   {
+    "ziel": "gaeuwagerl",
+    "etikett": "Kuchen",
+    "grund": "Café in Hagrain, bis 17 Uhr"
+   },
+   {
+    "ziel": "bucht",
+    "etikett": "See",
+    "grund": "Mit dem Auto zum Abschluss ans Wasser"
+   },
+   {
+    "ziel": "rosser",
+    "etikett": "Abendessen",
+    "grund": "Gasthof im Ortszentrum"
+   }
+  ]
+ },
+ "hinweise": [
+  "Die Wallbergbahn stand am 25.12. wegen Sturm still. Vor der Abfahrt den Betrieb prüfen. Wege ohne Hinweis „mit dem Auto“ sind zu Fuß gerechnet.",
+  "Stand der Recherche: 26.12.2026 vormittags. Wo keine Zeit für den Feiertag zu finden war, steht es beim Ort.",
+  "Die Weihnachtsmärkte am Tegernsee sind seit 20.12. vorbei. Alle Rodelbahnen im Tal sind heute geschlossen.",
+  "Bilder: freie Fotos von Wikimedia Commons, Urheber und Lizenz stehen beim Bild. Koordinaten: Overture Maps und OpenStreetMap-Mitwirkende."
+ ]
+}
